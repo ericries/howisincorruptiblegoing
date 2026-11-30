@@ -26,7 +26,8 @@
   "image": null,
   "attribution_image": null,
   "type_metadata": {
-    "signup_url": "https://luma.com/nw9lul2h"
+    "signup_url": "https://luma.com/nw9lul2h",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,
