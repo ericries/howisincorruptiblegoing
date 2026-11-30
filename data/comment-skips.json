@@ -7293,5 +7293,65 @@
     "identifier": "tweet:2124453343422541875",
     "reason": "about The Lean Startup",
     "skipped_at": "2026-11-28T02:35:45Z"
+  },
+  {
+    "identifier": "activity:7533127324725084161",
+    "reason": "quoting Eric's own line back rather than observing",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7532958189831573504",
+    "reason": "shipped as an entry today",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533100023690223616",
+    "reason": "a three-book reading list for PhD researchers",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533134644389560320",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533025490903887872",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533086227760218113",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7532892329284796416",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533024509721989120",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533086252439371776",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7532915256793341952",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7533045747122847744",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
+  },
+  {
+    "identifier": "activity:7532939498834456576",
+    "reason": "word collision — scripture, French public administration, AI security",
+    "skipped_at": "2026-11-30T17:39:35Z"
   }
 ]
