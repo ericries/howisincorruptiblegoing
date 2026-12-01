@@ -7433,5 +7433,35 @@
     "identifier": "comment:7533172689881088000",
     "reason": "no praise and no observation of its own about the book",
     "skipped_at": "2026-11-30T19:20:45Z"
+  },
+  {
+    "identifier": "activity:7533283268700356608",
+    "reason": "a bakery update citing The Lean Startup",
+    "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "activity:7533268363851264001",
+    "reason": "a pharma career post citing the Lean Startup feedback loop",
+    "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "activity:7533294275757883393",
+    "reason": "about whether the MVP is dead, not the book",
+    "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "activity:7533230961514381312",
+    "reason": "LTSE's own account; shipped as the milestone today",
+    "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "tweet:2127529653615153205",
+    "reason": "a reply inside a thirty-name tag list",
+    "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "tweet:2127515385306206525",
+    "reason": "a thirty-name cc list with no words about the book",
+    "skipped_at": "2026-12-01T02:36:08Z"
   }
 ]
