@@ -356,6 +356,14 @@ a different thing and stay separate.
   `HIGHLIGHT_ELIGIBLE_ENDORSERS` — adding one is Eric's call, asked via
   AskUserQuestion, never in prose.
 
+### Blockquote length
+
+Prefer the longer quote when that is what carries the endorser's warmth
+(Eric, 2026-12-02). The instinct is to trim to the sharpest sentence, and
+the sentence saying they rated the book is usually the one that gets cut.
+Put the sharp fragment in the title and the judgement in the quote. Full
+rule and three repaired examples in docs/DRAFTING.md.
+
 ## 5. Archive, verify, ship
 
 ```

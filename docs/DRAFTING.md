@@ -176,6 +176,47 @@ is directly underneath on the entry page.
 - **Uniform rhythm.** Three sentences of the same length in a row is the
   [rhythm tell][oliviacal]. Vary deliberately.
 
+## Blockquote length: long enough to carry the tone
+
+Eric, 2026-12-02: prefer the longer quote when that is what it takes to get
+the endorser's warmth across.
+
+The pull toward a short quote is real and usually wrong. A sharp fragment
+looks better on a card, so the span gets trimmed to its most quotable
+sentence — and the sentence that actually says the person liked the book
+gets left behind. Three entries were repaired the day this was written, and
+in all three the praise was in the part that had been cut:
+
+- Donna Weber ran 59 characters on "Good intentions fade under pressure,
+  but good design holds." Two sentences earlier she had written
+  "Incorruptible is required reading" and called the guidance simple enough
+  to act on this quarter. 59 -> 296.
+- Michael Hartmann ran 33 characters on "Build for handover. Not for exit."
+  — his own slogan, with nothing about the book in it at all. The warmth was
+  "It is refreshing to discover how much his thinking resonates with the
+  principles that have shaped my own work... over the past two decades."
+  33 -> 239.
+- Stephen Johnston ran 71 characters on the rules-versus-rulers line and
+  dropped "a surprisingly readable exploration of corporate governance
+  issues". 71 -> 218.
+
+So: find the sentence where the person says what they thought of the book,
+and keep the span that contains it, even when a tighter line sits nearby.
+The title can carry the sharp fragment — that is what a title is for — while
+the blockquote carries the judgement. Weber and Hartmann both keep their
+best line in the title and their regard in the quote.
+
+Length is not the goal; tone is. A short quote that already carries the
+regard stays short — Adam Hansen's "This is the best general business book I
+have read in many years" needs nothing added. Do not pad a span to reach a
+number, and do not join two spans that are not contiguous without marking
+the cut with ` … `.
+
+SLICE, NEVER RETYPE. A longer span is a longer chance to introduce a
+character the source does not have. Take it out of the capture by index.
+112 entries in the corpus currently pass the quote gate only after
+normalisation, and every one began as a retyped quote.
+
 ## When the only source is the blockquote
 
 Blurb endorsements — Sutton, O'Reilly, Levine, Blumberg and the rest of the
