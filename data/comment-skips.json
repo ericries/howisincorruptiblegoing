@@ -7463,5 +7463,75 @@
     "identifier": "tweet:2127515385306206525",
     "reason": "a thirty-name cc list with no words about the book",
     "skipped_at": "2026-12-01T02:36:08Z"
+  },
+  {
+    "identifier": "activity:7533525097039716353",
+    "reason": "an AI reading list where the book is one of four",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533535154913476608",
+    "reason": "already on the timeline; same author, recent",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533252523747422208",
+    "reason": "an externship completion — belongs in the rolling entry",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533590857120272384",
+    "reason": "Eric's own account",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533425038562287617",
+    "reason": "a reshare of Pim de Morree's eight-book list, already shipped",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7532346261815914496",
+    "reason": "Spanish, generic purpose language with no tie to the book",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533449821081378817",
+    "reason": "the Sisodia episode, already represented by his 10-29 entry",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7532969314652532736",
+    "reason": "a TUM incubator mentoring post citing Lean Startup",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533866339896193024",
+    "reason": "Spanish, about intrapreneurship structure",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533560730550210560",
+    "reason": "quoting Eric's TikTok question back",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533567107968573440",
+    "reason": "shipped as an entry today",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7532748207102291968",
+    "reason": "a summit recap naming several speakers",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533451142014627840",
+    "reason": "Spanish, about El método Lean Startup",
+    "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "activity:7533829568433147906",
+    "reason": "a December reading list across several fields",
+    "skipped_at": "2026-12-02T14:34:35Z"
   }
 ]
