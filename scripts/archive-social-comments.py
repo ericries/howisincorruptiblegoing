@@ -461,6 +461,20 @@ def _apply_verdicts_mode(verdicts_path: Path) -> int:
         if v.get("decision") == "skip" and v.get("identifier")
     ]
     recorded_skips = _record_skips(skip_rows)
+    # Keep the whole judged set, skips included: the watermark decision below
+    # needs to know which LANE fed these, and `verdicts` is about to lose the
+    # skips.
+    verdicts_seen = list(verdicts)
+    # Read the queue's lane map NOW: the queue file is deleted further down,
+    # and the watermark decision at the end of this function needs it.
+    lanes: dict[str, str] = {}
+    if LLM_QUEUE_PATH.exists():
+        try:
+            for item in json.loads(LLM_QUEUE_PATH.read_text()):
+                if item.get("identifier"):
+                    lanes[item["identifier"]] = str(item.get("source_scan") or "")
+        except (json.JSONDecodeError, OSError):
+            lanes = {}
     verdicts = [v for v in verdicts if v.get("decision") != "skip"]
 
     added = 0
@@ -538,7 +552,26 @@ def _apply_verdicts_mode(verdicts_path: Path) -> int:
     # Evidence that judgment happened, which a keeper is only one form of. An
     # all-skip cycle is a completed cycle and the common case for this lane; an
     # empty verdicts file is not, and still claims nothing about the window.
-    if added or recorded_skips:
+    # ...but only when the judgment came from the comment-archive lanes. The
+    # daily scans also feed this queue with comments found incidentally on
+    # keyword and mention posts, and those are a shallower thing: they say
+    # nothing about whether the Mon/Wed/Fri author-feed pull happened. Letting
+    # them write this watermark hid a missed Friday pull on 2026-11-27 and a
+    # missed Wednesday pull on 2026-12-02, both found by listing the archive
+    # files rather than by scan_catchup, which is the check that exists to
+    # find them.
+    # The queue carries source_scan on every item, skips included, so look the
+    # lane up there rather than on the verdict rows -- a hand-written skip row
+    # is usually just {identifier, decision, reason}. When the queue cannot say
+    # (no queue on disk, as in tests), fall through to writing: a missing
+    # watermark reports the lane overdue forever, which is the worse failure.
+    judged = [v.get("identifier") for v in verdicts_seen if v.get("identifier")]
+    resolved = [lanes[i] for i in judged if i in lanes]
+    from_comment_archive = (
+        not resolved
+        or any(l.startswith("linkedin-comments") for l in resolved)
+    )
+    if (added or recorded_skips) and from_comment_archive:
         write_watermark(
             "linkedin-comments",
             datetime.datetime.now(datetime.UTC)

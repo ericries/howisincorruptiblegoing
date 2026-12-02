@@ -7533,5 +7533,185 @@
     "identifier": "activity:7533829568433147906",
     "reason": "a December reading list across several fields",
     "skipped_at": "2026-12-02T14:34:35Z"
+  },
+  {
+    "identifier": "comment:7533928239971540993",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "activity:7533908053616693248",
+    "reason": "Eric's own account",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533901454206541825",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533908432890798081",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533510651151822849",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "post:7533586873953419264",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533679603719270400",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "post:7533586691945738240",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533561476327079936",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533620787694718976",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533894733971161089",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533584532017704960",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533864741778128896",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533571264431525888",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533571318282186752",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533576951001677824",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533676437602701312",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533568360509263872",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533580325973708801",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "post:7533301102725832704",
+    "reason": "an organisation's own account",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533645861738741761",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533528062416695296",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533428373625311233",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533429401573638144",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533472693313220608",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533523094242562049",
+    "reason": "an organisation's own account",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533557004922003458",
+    "reason": "a congratulation or tag, no observation",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:7533712093972246528",
+    "reason": "no praise and no observation of its own about the book",
+    "skipped_at": "2026-12-02T16:50:04Z"
+  },
+  {
+    "identifier": "comment:1",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:50:24Z"
+  },
+  {
+    "identifier": "comment:2",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:50:47Z"
+  },
+  {
+    "identifier": "comment:shallow-a08035e9",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:04Z"
+  },
+  {
+    "identifier": "comment:shallow-0bad2a6e",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:09Z"
+  },
+  {
+    "identifier": "comment:shallow-c9f5b21c",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:26Z"
+  },
+  {
+    "identifier": "comment:deep-f25ce036",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:26Z"
+  },
+  {
+    "identifier": "comment:shallow-0f47f7dd",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:31Z"
+  },
+  {
+    "identifier": "comment:deep-ecfa32c6",
+    "reason": "no observation",
+    "skipped_at": "2026-12-02T16:52:31Z"
   }
 ]

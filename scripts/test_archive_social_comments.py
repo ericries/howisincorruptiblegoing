@@ -22,6 +22,7 @@ a 500-like "congrats!" is not.
 
 import importlib.util
 import json
+import uuid
 from pathlib import Path
 
 import pytest
@@ -514,3 +515,50 @@ def test_a_goodreads_review_can_enter_the_archive(tmp_path, monkeypatch):
     assert rec["item_kind"] == "review"
     assert rec["pull_quote"] == "My best read on entrepreneurship in recent times."
     assert rec["pull_quote"] in rec["full_text"]
+
+
+def test_scan_side_judgments_do_not_satisfy_the_comment_archive_clock(tmp_path, monkeypatch):
+    """A shallow lane must not advance the deep lane's watermark.
+
+    scan_catchup keys the Mon/Wed/Fri comment-archive job on the
+    `linkedin-comments` watermark. That watermark was written whenever
+    --apply-verdicts recorded ANY judgment, including comments found
+    incidentally on keyword and mention posts by the daily scans. So a
+    morning scan judging a few stray replies told catch-up the deep
+    author-feed pull had happened.
+
+    It cost the Friday pull on 2026-11-27 and the Wednesday pull on
+    2026-12-02, a week apart, both found by listing the archive files
+    rather than by the check that exists to find them.
+
+    The lane is read from the queue, not the verdict rows, because a
+    hand-written skip row is usually just {identifier, decision, reason}.
+    """
+    written = {}
+    monkeypatch.setattr(asc, "write_watermark",
+                        lambda src, when: written.__setitem__(src, when))
+    monkeypatch.setattr(asc, "ARCHIVE_DIR", tmp_path)
+    queue_path = tmp_path / ".llm-queue.json"
+    monkeypatch.setattr(asc, "LLM_QUEUE_PATH", queue_path)
+
+    # A morning scan judging a reply it found on a keyword post.
+    shallow_id = f"comment:shallow-{uuid.uuid4().hex[:8]}"
+    queue_path.write_text(json.dumps(
+        [{"identifier": shallow_id, "source_scan": "linkedin-keyword"}]))
+    p = tmp_path / "scan.json"
+    p.write_text(json.dumps([{"identifier": shallow_id, "decision": "skip",
+                              "reason": "no observation"}]))
+    assert asc._apply_verdicts_mode(p) == 0
+    assert "linkedin-comments" not in written, (
+        "a linkedin-keyword judgment advanced the comment-archive clock")
+
+    # The deep author-feed pull, all skips, which is this lane's common case.
+    deep_id = f"comment:deep-{uuid.uuid4().hex[:8]}"
+    queue_path.write_text(json.dumps(
+        [{"identifier": deep_id, "source_scan": "linkedin-comments-author"}]))
+    p2 = tmp_path / "deep.json"
+    p2.write_text(json.dumps([{"identifier": deep_id, "decision": "skip",
+                               "reason": "no observation"}]))
+    assert asc._apply_verdicts_mode(p2) == 0
+    assert "linkedin-comments" in written, (
+        "an all-skip comment-archive cycle failed to advance its own clock")
