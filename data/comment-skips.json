@@ -7713,5 +7713,30 @@
     "identifier": "comment:deep-ecfa32c6",
     "reason": "no observation",
     "skipped_at": "2026-12-02T16:52:31Z"
+  },
+  {
+    "identifier": "activity:7534052911782449152",
+    "reason": "quoting The Lean Startup",
+    "skipped_at": "2026-12-03T02:34:44Z"
+  },
+  {
+    "identifier": "activity:7533986960462282752",
+    "reason": "quoting Eric's line from Lenny's Newsletter back",
+    "skipped_at": "2026-12-03T02:34:44Z"
+  },
+  {
+    "identifier": "activity:7533998326346719232",
+    "reason": "an AI product-management rubric citing Lean Startup",
+    "skipped_at": "2026-12-03T02:34:44Z"
+  },
+  {
+    "identifier": "activity:7533966847612956672",
+    "reason": "already on the timeline from 10-02; same idea, same author",
+    "skipped_at": "2026-12-03T02:34:44Z"
+  },
+  {
+    "identifier": "activity:7533972008955723776",
+    "reason": "Finnish, a university library display of entrepreneurship titles",
+    "skipped_at": "2026-12-03T02:34:44Z"
   }
 ]
