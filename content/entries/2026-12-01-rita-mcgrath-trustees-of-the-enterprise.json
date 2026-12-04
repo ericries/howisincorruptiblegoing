@@ -22,7 +22,8 @@
   "image": null,
   "attribution_image": null,
   "type_metadata": {
-    "audience": "28 reactions on LinkedIn"
+    "audience": "28 reactions on LinkedIn",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,

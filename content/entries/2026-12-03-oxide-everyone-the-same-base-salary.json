@@ -1,0 +1,29 @@
+{
+  "id": "2026-12-03-oxide-everyone-the-same-base-salary",
+  "date": "2026-12-03",
+  "type": "podcast",
+  "title": "Oxide pays everyone the same base salary, founders included",
+  "summary": "Cantrill and Steve Tuck built a hardware company when investors assumed everything was moving to the public cloud, and took three years to ship their first rack. Publishing the salary policy turned out to help them recruit.",
+  "attribution": "Bryan Cantrill and Steve Tuck",
+  "attribution_title": "Co-founders, Oxide Computer Company",
+  "tags": [
+    "podcast",
+    "oxide",
+    "compensation",
+    "structure",
+    "adoption"
+  ],
+  "blockquote": "They also made an unusual decision about the company itself: everyone, including the founders, would earn the same base salary.",
+  "blockquote_source": "The Eric Ries Show, episode description",
+  "source_url": "https://www.youtube.com/watch?v=8_tAFsId97I",
+  "source_urls": [],
+  "video_url": "https://www.youtube.com/watch?v=8_tAFsId97I",
+  "image": null,
+  "attribution_image": null,
+  "type_metadata": {
+    "audience": "The Eric Ries Show"
+  },
+  "scanner_source": "web-search",
+  "verified": false,
+  "created_at": "2026-12-04T17:05:00Z"
+}

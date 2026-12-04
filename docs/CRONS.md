@@ -140,28 +140,6 @@ Report which crons you restored, the roll lines "<name>: <old-id> -> <new-id>" f
 ```
 Morning content scan. Follow docs/SCAN-PROTOCOL.md in the repo for the full standing rules (Apify call pattern, inclusion bar, TikTok blocking rule, entry/image/verify/ship steps, reporting format). Read it first.
 
-DEFERRED WORK, FIRST THING, both due 2026-12-03 and both to be DELETED from
-this file once done:
-
-1. YALE SOM 50 POST-EVENT. Eric spoke at Evans Hall on the afternoon of
-   2026-12-02 with Judy Samuelson and Josh Geballe. The evening scan that day
-   found only Eric's own pre-event post -- the session had ended about five
-   hours earlier and attendee posts had not landed yet. Run the targeted query
-   ("Yale SOM Eric Ries", 24h) before the regular lanes, and look for
-   attendees, Yale Ventures and SOM accounts. The entry is
-   2026-12-02-yale-som-50-mission-driven-company; reactions attach to it, and
-   it rotates off the rail today, so anything found enriches a past event
-   rather than a future one.
-
-2. THE OXIDE EPISODE of The Eric Ries Show, with co-founders Bryan Cantrill
-   and Steve Tuck, trailed on TikTok on 12-02 as dropping "tomorrow". The
-   teaser carries the fact worth the entry: at Oxide the CEO and the customer
-   support team earn the same base salary. The teaser itself was NOT shipped
-   -- 20 seconds of promo for an episode that does not exist yet is weaker
-   than the episode. Check whether it is out, and if it is, judge it on the
-   same terms as any Eric Ries Show episode: the news has to be the guest's
-   act, not the airing. The thoughtbot precedent on 2026-11-20 is the shape.
-
 DEFERRED WORK: none outstanding. The Berkeley Newton post-event upgrade, carried here with a deadline on 2026-10-27, was completed on the 28th — summary moved to past tense, "upcoming" tag dropped — and the entry rotated off the rail on the 28th reading correctly. The pattern is worth keeping even with nothing in it: when another job defers work here, it arrives as a FIRST-THING block with its deadline stated, and it gets deleted from this file once done rather than re-run forever.
 
 Sources this cycle — run each with waitSecs:0, then scan-triage.py per the protocol:
