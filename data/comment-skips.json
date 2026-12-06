@@ -8103,5 +8103,90 @@
     "identifier": "activity:7534548188440002560",
     "reason": "word collision — 'incorruptible' as an ordinary adjective",
     "skipped_at": "2026-12-05T17:39:33Z"
+  },
+  {
+    "identifier": "tweet:2129018164633551250",
+    "reason": "Intel Capital relaying the Oxide episode, already an entry",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2128379521816723810",
+    "reason": "one-word reply",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2128236787076370921",
+    "reason": "conversational reply",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2128228801393963103",
+    "reason": "newsletter funnel",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2128156111392149820",
+    "reason": "conversational reply",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2128148694952280400",
+    "reason": "a reply about Oxide support staff, no observation about the book",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2127922367821464051",
+    "reason": "thread continuation with no reference to the book",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2127794383164768613",
+    "reason": "Chinese-language summary of the Lenny's episode, quoting the book back",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2127788139595145396",
+    "reason": "Chinese-language summary of the eCorner talk, quoting the book back",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2127665008058527820",
+    "reason": "a bare tag list",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "tweet:2127597068109971751",
+    "reason": "a bare tag list",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534886965297643520",
+    "reason": "Stanford ETL notes on The Lean Startup, not this book",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534211755338657792",
+    "reason": "cites The Lean Startup on rapid iteration, not this book",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534292950504116224",
+    "reason": "rereading The Lean Startup in Spanish, not this book",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534665214089289730",
+    "reason": "shipped as an entry today",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534783605957414912",
+    "reason": "Intel Capital relaying the Oxide episode, already an entry",
+    "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7534283766203293696",
+    "reason": "Rita McGrath Group, already an entry on 12-01",
+    "skipped_at": "2026-12-06T02:45:35Z"
   }
 ]
