@@ -8188,5 +8188,135 @@
     "identifier": "activity:7534283766203293696",
     "reason": "Rita McGrath Group, already an entry on 12-01",
     "skipped_at": "2026-12-06T02:45:35Z"
+  },
+  {
+    "identifier": "activity:7535174994314833920",
+    "reason": "a gift-guide mention with no observation",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7535281890832871424",
+    "reason": "Spanish-language theatre, word collision",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7535086327491391488",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7534613177045598209",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7535361309861855232",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "post:7534416020652896257",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533806299050831872",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533790593798541312",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533442847338033152",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533264722335453185",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533853115620708352",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533700235940978688",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533457377342144513",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533411780501626880",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533435576021098497",
+    "reason": "a different book entirely - Le Succes Incorruptible by Hasimahery Randrianasolo, his own Madagascar edition",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533827900115083264",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533715367723016192",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533402090853875712",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533238643298058241",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533614941849911296",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533308918320496640",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533964930803331072",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533883930693869568",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533934266313801728",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533396195042422784",
+    "reason": "word collision - 'incorruptible' as an ordinary adjective",
+    "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "activity:7533984969069707264",
+    "reason": "'structurally incorruptible' as an ordinary adjective for his own platform",
+    "skipped_at": "2026-12-06T22:33:44Z"
   }
 ]

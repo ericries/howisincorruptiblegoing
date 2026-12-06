@@ -3,7 +3,7 @@
   "date": "2026-12-02",
   "type": "event",
   "title": "Yale SOM 50: how to build and sustain a mission-driven company",
-  "summary": "Yale School of Management is marking its 50th anniversary with a session featuring Eric alongside two SOM alumni, Judy Samuelson of the Aspen Institute's Business and Society Program and Josh Geballe of Yale Ventures. Yale frames it around whether governance structures can be built to sustain mission-driven companies, and is holding it during SOM Social Impact Week.",
+  "summary": "Yale School of Management marked its 50th anniversary with a session featuring Eric alongside two SOM alumni, Judy Samuelson of the Aspen Institute's Business and Society Program and Josh Geballe of Yale Ventures. The full hour is now published.",
   "attribution": "Yale School of Management",
   "attribution_title": "Yale SOM 50 · Evans Hall, 165 Whitney Avenue, New Haven · Wednesday December 2, 2026 · 4:00–5:20 pm EST",
   "tags": [
@@ -12,7 +12,6 @@
     "new-haven",
     "som-50",
     "social-impact-week",
-    "upcoming",
     "governance",
     "in-person"
   ],
@@ -27,10 +26,14 @@
     {
       "url": "https://www.linkedin.com/posts/yaleventures_three-yale-alumni-one-question-%F0%9D%97%B5%F0%9D%97%BC%F0%9D%98%84-%F0%9D%97%B1%F0%9D%97%BC-activity-7531012538138902528-V54D",
       "label": "Yale Ventures' own announcement"
+    },
+    {
+      "url": "https://www.youtube.com/watch?v=wYV076vQp78",
+      "label": "Yale School of Management — full session video"
     }
   ],
-  "video_url": null,
-  "image": null,
+  "video_url": "https://www.youtube.com/watch?v=wYV076vQp78",
+  "image": "/images/events/yale-som-50-mission-driven.jpg",
   "attribution_image": null,
   "type_metadata": {
     "audience": "open to the Yale and SOM communities",
