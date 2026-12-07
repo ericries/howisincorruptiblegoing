@@ -64,6 +64,20 @@ marks, whether they sit in a blockquote or a title.
 
 ## Open items
 
-- **91 legacy title fragments** are reported by `title_quotes.py --report`.
-  The gate stops new ones. Triage is in progress: near-misses get an exact
-  replacement, and quotes from a spoken medium wait for transcripts.
+None. The 91 legacy title fragments were worked to **0**:
+- **22** were the check's own false positives. Quote marks a title cannot nest
+  and punctuation it adds are editing, so titles are now held to the **words
+  in their order** (three tests, including one that "It" for "which" still
+  fails).
+- **8** were episode or video titles, quoted correctly, which no capture held.
+  YouTube's oEmbed endpoint now fills `page_title` on captures for free
+  (`backfill_source_text.py --youtube-titles`, 86 filled), and
+  `capture_item()` keeps it going forward.
+- **15** were stitched phrases, rebuilt from exact source words with the gaps marked.
+- **46** were rewritten by hand. A quote that could be checked became the
+  exact source words. One that could not (a LinkedIn Live headline, an English
+  rendering of a Portuguese phrase, a label read off a graphic recording) lost
+  its quotation marks and became a plain description. Two were paraphrases
+  presented as quotes: Reid Hoffman's "a work of business philosophy" was in
+  fact "it also becomes philosophical", and Gil Friend's line had a word
+  changed. Every rewrite was verified by the gate before it was written.

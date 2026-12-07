@@ -2,21 +2,31 @@
   "id": "2026-05-06-north-bay-next",
   "date": "2026-05-06",
   "type": "event",
-  "title": "North Bay NEXT: Eric Ries on civic engagement — 'I travel the world over and people would kill for the combination of resources we have here'",
+  "title": "North Bay NEXT: Eric Ries on civic engagement — 'I travel the world over and people would kill for the combination of resources … we have here'",
   "summary": "Eric closes the fifth annual North Bay NEXT (350+ founders, investors, operators in Marin/Sonoma) in conversation with Semafor's Reed Albergotti — three weeks before Incorruptible's public release. MSIV founder Zachary Kushel's post-event recap surfaces Eric's challenge to the region's civic engagement.",
   "blockquote": "I travel the world over and people would kill for the combination of resources that we have here [in the North Bay]... [yet] the level of civic engagement and … idea that we should want to leave this place bigger, more inclusive, more of an economic engine than where we inherited it, I don't encounter that a lot … [and] that's a shame.",
   "blockquote_source": "Eric Ries, quoted by Zachary Kushel on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/zachary-kushel-0390393_msiv-northbaynext-activity-7459628704558845952-EVJ6",
   "source_urls": [
-    {"url": "https://www.linkedin.com/posts/zachary-kushel-0390393_msiv-northbaynext-activity-7445215400235274240-4_ID", "label": "Original event announcement"}
+    {
+      "url": "https://www.linkedin.com/posts/zachary-kushel-0390393_msiv-northbaynext-activity-7445215400235274240-4_ID",
+      "label": "Original event announcement"
+    }
   ],
   "video_url": "https://www.youtube.com/watch?v=BYBC_Xc-tTA",
   "image": null,
   "attribution": null,
   "attribution_title": null,
   "attribution_image": null,
-  "tags": ["event", "novato-california", "marin-county", "conference"],
-  "type_metadata": { "city": "Novato, CA" },
+  "tags": [
+    "event",
+    "novato-california",
+    "marin-county",
+    "conference"
+  ],
+  "type_metadata": {
+    "city": "Novato, CA"
+  },
   "scanner_source": "social-scan",
   "verified": true,
   "created_at": "2026-04-13T18:00:00Z"

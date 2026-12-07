@@ -46,3 +46,37 @@ def test_an_apostrophe_inside_a_quote_does_not_end_it():
     src = "Don't simply build to make a sale. Build something worth protecting!"
     assert tq.unsourced("Cian McLoughlin: 'Build something worth protecting!'", src) == []
     assert tq.unsourced("'Don't simply build to make a sale'", src) == []
+
+
+# --- a title is held to the WORDS, in order --------------------------------------
+# Measured 2026-12-07: of 91 flagged fragments, many differed only by quote
+# marks a title cannot nest ("Ries calls 'false proxies,' where" quoted inside
+# a single-quoted title) or punctuation the title added ("traffic — you are
+# traffic" where the speaker paused). Those are editing. A changed word is not.
+
+def test_nested_quote_marks_dropped_by_the_title_pass():
+    src = "The most interesting analytic is what Ries calls 'false proxies,' where metrics like hold time rise"
+    assert tq.unsourced("'The most interesting analytic is what Ries calls false proxies, where metrics'", src) == []
+
+
+def test_punctuation_the_title_added_passes():
+    assert tq.unsourced("'You're not stuck in traffic — you are traffic'",
+                        "You're not stuck in traffic you are traffic. Every transaction") == []
+
+
+def test_a_changed_word_still_fails_under_the_word_rule():
+    assert tq.unsourced("'It gets to the heart of what I call digging'",
+                        "which gets to the heart of what I call digging your own grave") == \
+        ["It gets to the heart of what I call digging"]
+
+
+def test_a_quoted_episode_title_is_grounded_by_the_captured_page_title(tmp_path, monkeypatch):
+    # A podcast entry's title often quotes the episode's own title, which the
+    # show notes in full_text do not repeat. Captures now keep page_title.
+    caps = tmp_path / "caps"; caps.mkdir()
+    (caps / "e.json").write_text('{"full_text": "Show notes about governance.", '
+                                 '"page_title": "The Lean Startup: Eric Ries Reveals the #1 Mistake New Founders Make"}')
+    monkeypatch.setattr(tq, "CAPTURES", caps)
+    monkeypatch.setattr(tq, "TRANSCRIPTS", tmp_path / "none")
+    entry = {"id": "e", "blockquote": "", "title": "Leap Academy — 'Eric Ries Reveals the #1 Mistake New Founders Make'"}
+    assert tq.unsourced(entry["title"], tq._source(entry)) == []

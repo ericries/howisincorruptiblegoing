@@ -238,3 +238,17 @@ def test_linkedin_batch_uses_the_feed_update_form():
     assert bst.linkedin_feed_url(es[0]["source_url"]) == "https://www.linkedin.com/feed/update/urn:li:activity:111/"
     assert bst.linkedin_feed_url(es[1]["source_url"]) == "https://www.linkedin.com/feed/update/urn:li:ugcPost:222/"
     assert bst.linkedin_feed_url(es[2]["source_url"]) is None
+
+
+# --- a YouTube capture keeps the video's own title -------------------------------
+# Entry titles often quote the episode's title ("The Man Who Wrote the Startup
+# Bible Has a WARNING for Every Founder"). The show notes do not repeat it, so
+# title_quotes.py could not ground it. YouTube's oEmbed endpoint returns it
+# with no key, and works while the transcript route is IP-blocked.
+
+def test_youtube_oembed_url():
+    assert bst.youtube_oembed_url("https://www.youtube.com/watch?v=nN96nUEgfsI") == \
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=nN96nUEgfsI&format=json"
+    assert bst.youtube_oembed_url("https://youtu.be/nN96nUEgfsI") == \
+        "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=nN96nUEgfsI&format=json"
+    assert bst.youtube_oembed_url("https://x.com/a/status/1") is None

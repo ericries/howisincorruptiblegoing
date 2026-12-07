@@ -38,6 +38,8 @@ export function normalize(text: string): string {
     // symbols with their variation selector, markdown emphasis asterisks.
     // Mirrors quote_integrity.normalise; the shared corpus pins both.
     .replace(/[\p{Cf}\p{So}\uFE0F*]/gu, '')
+    // Underscore emphasis at a word's edge; not an underscore inside a word.
+    .replace(/(?<!\w)_+|_+(?!\w)/g, '')
     .toLowerCase()
     // Any quote mark — single or double, curly or straight — becomes one
     // marker, and any dash or run of dashes becomes one hyphen. Folding only

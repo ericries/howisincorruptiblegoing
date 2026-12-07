@@ -364,6 +364,41 @@ def linkedin_feed_url(source_url: str | None) -> str | None:
     return None
 
 
+_YT_RE = re.compile(r"(?:youtube\.com/watch\?v=|youtu\.be/)([\w-]{11})")
+
+
+def youtube_oembed_url(url: str | None) -> str | None:
+    m = _YT_RE.search(url or "")
+    if not m:
+        return None
+    return f"https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v={m.group(1)}&format=json"
+
+
+def run_youtube_titles(entries: list[dict]) -> tuple[int, int]:
+    """Fill page_title on captured YouTube entries from oEmbed, free."""
+    added = failed = 0
+    for e in entries:
+        api = youtube_oembed_url(e.get("source_url")) or youtube_oembed_url(e.get("video_url"))
+        f = SOURCE_TEXTS / f"{e.get('id')}.json"
+        if not api or not f.exists():
+            continue
+        rec = json.loads(f.read_text())
+        if rec.get("page_title"):
+            continue
+        try:
+            with urllib.request.urlopen(urllib.request.Request(api, headers={"User-Agent": UA}), timeout=20) as r:
+                title = json.loads(r.read().decode()).get("title")
+        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+            title = None
+        if not title:
+            failed += 1
+            continue
+        rec["page_title"] = title
+        f.write_text(json.dumps(rec, ensure_ascii=False, indent=1))
+        added += 1
+    return added, failed
+
+
 def run_from_dataset(entries: list[dict], dataset_id: str, platform: str) -> tuple[int, int]:
     """Ingest an Apify dataset keyed by post url — the auth-walled route.
 
@@ -412,6 +447,7 @@ def _main() -> int:
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--from-dataset")
     ap.add_argument("--x", action="store_true", help="X posts by status id via api.fxtwitter.com (free)")
+    ap.add_argument("--youtube-titles", action="store_true", help="fill page_title on YouTube captures via oEmbed (free)")
     ap.add_argument("--linkedin-batch", type=int, metavar="N",
                     help="print the next N uncaptured LinkedIn posts as feed/update urls, as JSON, "
                          "for supreme_coder/linkedin-post; run batches ONE AT A TIME")
@@ -421,7 +457,7 @@ def _main() -> int:
 
     entries = gap_entries()
 
-    if args.plan or not (args.local or args.fetch or args.from_dataset or args.x or args.linkedin_batch):
+    if args.plan or not (args.local or args.fetch or args.from_dataset or args.x or args.linkedin_batch or args.youtube_titles):
         _plan(entries)
         return 0
     if args.local:
@@ -430,6 +466,11 @@ def _main() -> int:
     if args.fetch:
         saved, shells, failed = run_fetch(entries, args.limit)
         print(f"\nfetch: saved {saved}, rejected {shells} shells, {failed} unreachable")
+    if args.youtube_titles:
+        # Every captured entry, not gap_entries(): titles go on captures that exist.
+        added, failed = run_youtube_titles(load_entries())
+        print(f"youtube titles: added {added}, {failed} not found")
+        return 0
     if args.linkedin_batch:
         gaps = set(missing_capture(entries))
         urls = [linkedin_feed_url(e.get("source_url")) for e in entries

@@ -110,8 +110,16 @@ def capture_item(entry_id: str, item: dict, *, platform: str) -> Path:
     url = item.get("linkedinUrl") or item.get("url") or item.get("postUrl") or ""
     headline = (author.get("info") or author.get("headline") or author.get("occupation")
                 or author.get("description"))
-    return capture(entry_id, source_url=str(url).split("?")[0], full_text=text,
+    path = capture(entry_id, source_url=str(url).split("?")[0], full_text=text,
                    author=author.get("name"), author_headline=headline, platform=platform)
+    # The page's own title -- an episode or video title -- which entry titles
+    # often quote. title_quotes.py grounds against it.
+    if item.get("title"):
+        rec = json.loads(path.read_text())
+        if not rec.get("page_title"):
+            rec["page_title"] = item["title"]
+            path.write_text(json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    return path
 
 
 def missing(entries: list[dict]) -> list[str]:

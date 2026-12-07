@@ -195,6 +195,18 @@
       "quote": "if purpose-based companies really worked better",
       "text": "if purpose‐based companies really worked better",
       "expect": "found"
+    },
+    {
+      "name": "markdown underscore emphasis (2026-06-10 hacker-news-ama, live HN page)",
+      "quote": "you may remember me from such books as The Lean Startup and The Startup Way",
+      "text": "you may remember me from such books as _The Lean Startup_ and _The Startup Way_.",
+      "expect": "found"
+    },
+    {
+      "name": "an underscore inside a word is part of the word",
+      "quote": "set the username field",
+      "text": "set the user_name field",
+      "expect": "absent"
     }
   ]
 }

@@ -44,15 +44,25 @@ def fragments(title: str) -> list[str]:
     return [m for m in _QUOTED.findall(title or "") if len(m.split()) >= MIN_WORDS]
 
 
+def _words(text: str) -> str:
+    """The word sequence, punctuation and quote marks gone.
+
+    A title is held to the words in their order. Quote marks a title cannot
+    nest and punctuation it adds are editing; a changed word is a misquote.
+    Padded with spaces so membership is a whole-word match.
+    """
+    toks = re.findall(r"\w+", normalise(text).replace("'", ""))
+    return " " + " ".join(toks) + " "
+
+
 def unsourced(title: str, source: str) -> list[str]:
-    hay = normalise(source or "")
+    hay = _words(source or "")
     bad = []
     for frag in fragments(title):
         # Split on cuts BEFORE normalising, as the quote gate does: normalise
         # folds " … " into "..." with no space, which no cut pattern matches.
-        parts = [normalise(p).strip(" .!?,;:'") for p in _CUT.split(frag)]
-        parts = [p.removeprefix("...").removesuffix("...").strip(" .!?,;:'") for p in parts]
-        if any(p and p not in hay for p in parts):
+        parts = [_words(p) for p in _CUT.split(frag)]
+        if any(p.strip() and p not in hay for p in parts):
             bad.append(frag)
     return bad
 
@@ -64,7 +74,10 @@ def _source(entry: dict) -> str | None:
         return None
     parts = [str(entry.get("blockquote") or "")]
     if cap.exists():
-        parts.append(json.loads(cap.read_text()).get("full_text") or "")
+        rec = json.loads(cap.read_text())
+        # page_title: an episode or article's own title, which a title often
+        # quotes and the body text rarely repeats.
+        parts += [rec.get("full_text") or "", rec.get("page_title") or ""]
     if tr.exists():
         parts.append(tr.read_text(encoding="utf-8", errors="replace"))
     return "\n".join(parts)

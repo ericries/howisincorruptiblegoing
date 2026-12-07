@@ -2,7 +2,7 @@
   "id": "2026-05-28-balancing-act-247-andrew-temte",
   "date": "2026-05-28",
   "type": "podcast",
-  "title": "The Balancing Act #247 (Andrew Temte) — 'corporate corruption is not primarily ethical — it is structural'",
+  "title": "The Balancing Act #247 (Andrew Temte) — Eric: 'the forces that we're up against are structural'",
   "summary": "Andrew Temte runs Eric on The Balancing Act #247, framing Incorruptible's central reframe — that the corruption of great companies is a design problem, not an ethics problem — for an executive and capital-markets audience.",
   "blockquote": "What if the corruption of great companies isn't an ethics problem at all — but a design problem?",
   "blockquote_source": "The Balancing Act episode 247 YouTube description",
@@ -13,7 +13,11 @@
   "attribution": "The Balancing Act",
   "attribution_title": "Podcast hosted by Andrew Temte, PhD, CFA",
   "attribution_image": "/images/podcasts/balancing-act.jpg",
-  "tags": ["podcast", "launch-week", "executive"],
+  "tags": [
+    "podcast",
+    "launch-week",
+    "executive"
+  ],
   "type_metadata": {},
   "scanner_source": "social-scan",
   "verified": false,

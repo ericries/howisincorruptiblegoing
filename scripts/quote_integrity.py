@@ -111,6 +111,9 @@ def normalise(text: str) -> str:
     # still fails, which the shared corpus pins.
     text = "".join(ch for ch in text
                    if _ud.category(ch) not in ("Cf", "So") and ch not in "\ufe0f*")
+    # Underscore emphasis (_The Lean Startup_, as Hacker News shows it) sits at
+    # a word's edge; an underscore inside a word (user_name) is part of it.
+    text = re.sub(r"(?<!\w)_+|_+(?!\w)", "", text)
     text = text.lower()
     # Any quote mark — single or double, curly or straight — becomes one marker.
     text = re.sub(r"['‘’‛`´′\"“”„‟″]", "'", text)
