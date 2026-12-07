@@ -182,3 +182,17 @@ def test_vs_head_scope_existing_entry_leaves_summary_rewrites_to_drift():
     assert sg.fields_to_check(new={"summary": "CHANGED", "attribution_title": "b"}, old=old) == ()
     assert sg.fields_to_check(new={"summary": "a", "attribution_title": "CHANGED"}, old=old) == \
         ("attribution_title",)
+
+
+def test_the_scraped_author_replaces_the_typed_attribution_when_captured():
+    # attribution is typed by hand from the scraped name. When the capture
+    # carries the scraped name itself, the typed copy must not vouch for
+    # anything -- a typo would otherwise ground itself.
+    entry = {"summary": "x", "attribution": "Jeff Cherri", "blockquote": "y"}
+    src = sg.grounding_text(entry, {"full_text": "body", "author": "Jeff Cherry"})
+    assert "Jeff Cherry" in src and "Cherri" not in src
+
+
+def test_older_captures_without_an_author_fall_back_to_attribution():
+    entry = {"summary": "x", "attribution": "Jeff Cherry", "blockquote": "y"}
+    assert "Jeff Cherry" in sg.grounding_text(entry, {"full_text": "body"})

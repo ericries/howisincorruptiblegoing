@@ -155,9 +155,14 @@ def ungrounded(text: str, sources: str, ordinary: Callable[[str], bool],
 
 
 def grounding_text(entry: dict, capture, transcript: Optional[str] = None) -> str:
+    # The author's name: the SCRAPED one when the capture holds it, since
+    # `attribution` is typed by hand and a typo would ground itself. Older
+    # captures carry no author, so those fall back to the typed field.
+    author = str(entry.get("attribution") or "")
     if isinstance(capture, dict):
+        author = str(capture.get("author") or "") or author
         capture = "\n".join(str(capture.get(k) or "") for k in ("full_text", "author_headline"))
-    parts = [capture or "", transcript or "", str(entry.get("attribution") or ""),
+    parts = [capture or "", transcript or "", author,
              str(entry.get("blockquote") or ""), str(entry.get("source_url") or "")]
     return "\n".join(parts)
 

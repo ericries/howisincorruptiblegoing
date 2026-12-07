@@ -8318,5 +8318,45 @@
     "identifier": "activity:7533984969069707264",
     "reason": "'structurally incorruptible' as an ordinary adjective for his own platform",
     "skipped_at": "2026-12-06T22:33:44Z"
+  },
+  {
+    "identifier": "comment:shallow-6f441b96",
+    "reason": "no observation",
+    "skipped_at": "2026-12-07T16:50:13Z"
+  },
+  {
+    "identifier": "comment:deep-d41632cd",
+    "reason": "no observation",
+    "skipped_at": "2026-12-07T16:50:13Z"
+  },
+  {
+    "identifier": "comment:shallow-fca58c40",
+    "reason": "no observation",
+    "skipped_at": "2026-12-07T16:53:55Z"
+  },
+  {
+    "identifier": "comment:deep-9d8ec320",
+    "reason": "no observation",
+    "skipped_at": "2026-12-07T16:53:56Z"
+  },
+  {
+    "identifier": "activity:7535722792931995649",
+    "reason": "cites The Lean Startup, not this book",
+    "skipped_at": "2026-12-07T16:54:30Z"
+  },
+  {
+    "identifier": "activity:7535610307415691264",
+    "reason": "shipped as an entry today",
+    "skipped_at": "2026-12-07T16:54:30Z"
+  },
+  {
+    "identifier": "activity:7535693379599482880",
+    "reason": "a name-list of featured authors",
+    "skipped_at": "2026-12-07T16:54:30Z"
+  },
+  {
+    "identifier": "activity:7535667454119702528",
+    "reason": "a ten-book list naming The Lean Startup, not this book",
+    "skipped_at": "2026-12-07T16:54:30Z"
   }
 ]
