@@ -608,3 +608,10 @@ def test_skip_rows_now_carry_the_url(tmp_path, monkeypatch):
                           now_iso="2026-12-07T00:00:00Z")
     assert rows == [{"identifier": "activity:1", "url": "https://www.linkedin.com/posts/a-activity-1-x",
                      "reason": "r", "skipped_at": "2026-12-07T00:00:00Z"}]
+
+
+@pytest.fixture(autouse=True)
+def _comment_skips_in_a_temp_dir(tmp_path, monkeypatch):
+    # These tests used to write the committed data/comment-skips.json; 30
+    # fixture records reached the repo before conftest's session guard caught it.
+    monkeypatch.setattr(asc, "SKIPPED_PATH", tmp_path / "comment-skips.json")

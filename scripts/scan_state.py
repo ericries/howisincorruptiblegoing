@@ -116,12 +116,14 @@ def choose_posted_limit(last_scan: str | None, now: str) -> str:
     return "3months"
 
 
-def read_watermark(source: str, path: Path = STATE_PATH) -> str | None:
+def read_watermark(source: str, path: Path | None = None) -> str | None:
+    path = path or STATE_PATH  # resolved at call time so tests can redirect it
     """Last successful scan timestamp for `source`, or None if never scanned."""
     return _load(Path(path), {}).get(source)
 
 
-def write_watermark(source: str, when: str, path: Path = STATE_PATH) -> None:
+def write_watermark(source: str, when: str, path: Path | None = None) -> None:
+    path = path or STATE_PATH  # resolved at call time so tests can redirect it
     """Record a successful scan. Call only after the dataset is archived."""
     state = _load(Path(path), {})
     state[source] = when
@@ -131,7 +133,8 @@ def write_watermark(source: str, when: str, path: Path = STATE_PATH) -> None:
 # --- orphaned run recovery ---------------------------------------------------------
 
 def record_run(dataset_id: str, *, actor: str, label: str, launched_at: str,
-               path: Path = PENDING_PATH) -> None:
+               path: Path | None = None) -> None:
+    path = path or PENDING_PATH  # resolved at call time so tests can redirect it
     """Note a launched Apify run on disk, immediately after launching it.
 
     If the turn dies before triage, the next turn can still find the dataset.
@@ -144,13 +147,15 @@ def record_run(dataset_id: str, *, actor: str, label: str, launched_at: str,
     _save(Path(path), runs)
 
 
-def list_pending(path: Path = PENDING_PATH) -> list[dict]:
+def list_pending(path: Path | None = None) -> list[dict]:
+    path = path or PENDING_PATH  # resolved at call time so tests can redirect it
     """Runs launched but not yet marked triaged."""
     runs = _load(Path(path), [])
     return runs if isinstance(runs, list) else []
 
 
-def clear_run(dataset_id: str, path: Path = PENDING_PATH) -> None:
+def clear_run(dataset_id: str, path: Path | None = None) -> None:
+    path = path or PENDING_PATH  # resolved at call time so tests can redirect it
     """Mark a run triaged. Unknown ids are ignored."""
     runs = [r for r in list_pending(path) if r.get("dataset_id") != dataset_id]
     _save(Path(path), runs)
@@ -221,7 +226,8 @@ def coverage_gaps(archive_dir, start: str, end: str, sources: dict
 # stops being read — the same way a flag firing on a third of rows stops being
 # seen. Acknowledgement keeps the historical record while clearing the signal.
 
-def ack_gap(source: str, date: str, *, note: str, path: Path = ACKS_PATH) -> None:
+def ack_gap(source: str, date: str, *, note: str, path: Path | None = None) -> None:
+    path = path or ACKS_PATH  # resolved at call time so tests can redirect it
     """Record that a coverage gap has been backfilled, and how."""
     acks = _load(Path(path), [])
     if not isinstance(acks, list):
@@ -232,11 +238,13 @@ def ack_gap(source: str, date: str, *, note: str, path: Path = ACKS_PATH) -> Non
     _save(Path(path), acks)
 
 
-def list_acked_gaps(path: Path = ACKS_PATH) -> list[dict]:
+def list_acked_gaps(path: Path | None = None) -> list[dict]:
+    path = path or ACKS_PATH  # resolved at call time so tests can redirect it
     acks = _load(Path(path), [])
     return acks if isinstance(acks, list) else []
 
 
-def is_gap_acked(source: str, date: str, path: Path = ACKS_PATH) -> bool:
+def is_gap_acked(source: str, date: str, path: Path | None = None) -> bool:
+    path = path or ACKS_PATH  # resolved at call time so tests can redirect it
     return any(a.get("source") == source and a.get("date") == date
                for a in list_acked_gaps(path))

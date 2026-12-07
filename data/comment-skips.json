@@ -7685,36 +7685,6 @@
     "skipped_at": "2026-12-02T16:50:47Z"
   },
   {
-    "identifier": "comment:shallow-a08035e9",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:04Z"
-  },
-  {
-    "identifier": "comment:shallow-0bad2a6e",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:09Z"
-  },
-  {
-    "identifier": "comment:shallow-c9f5b21c",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:26Z"
-  },
-  {
-    "identifier": "comment:deep-f25ce036",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:26Z"
-  },
-  {
-    "identifier": "comment:shallow-0f47f7dd",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:31Z"
-  },
-  {
-    "identifier": "comment:deep-ecfa32c6",
-    "reason": "no observation",
-    "skipped_at": "2026-12-02T16:52:31Z"
-  },
-  {
     "identifier": "activity:7534052911782449152",
     "reason": "quoting The Lean Startup",
     "skipped_at": "2026-12-03T02:34:44Z"
@@ -8320,26 +8290,6 @@
     "skipped_at": "2026-12-06T22:33:44Z"
   },
   {
-    "identifier": "comment:shallow-6f441b96",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T16:50:13Z"
-  },
-  {
-    "identifier": "comment:deep-d41632cd",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T16:50:13Z"
-  },
-  {
-    "identifier": "comment:shallow-fca58c40",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T16:53:55Z"
-  },
-  {
-    "identifier": "comment:deep-9d8ec320",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T16:53:56Z"
-  },
-  {
     "identifier": "activity:7535722792931995649",
     "reason": "cites The Lean Startup, not this book",
     "skipped_at": "2026-12-07T16:54:30Z"
@@ -8358,105 +8308,5 @@
     "identifier": "activity:7535667454119702528",
     "reason": "a ten-book list naming The Lean Startup, not this book",
     "skipped_at": "2026-12-07T16:54:30Z"
-  },
-  {
-    "identifier": "comment:shallow-0a8eaee3",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:04:12Z"
-  },
-  {
-    "identifier": "comment:deep-5b9ef002",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:04:12Z"
-  },
-  {
-    "identifier": "comment:shallow-b92e4f42",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:15:08Z"
-  },
-  {
-    "identifier": "comment:deep-1cc3b909",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:15:08Z"
-  },
-  {
-    "identifier": "comment:shallow-e04d224f",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:18:50Z"
-  },
-  {
-    "identifier": "comment:deep-9952e215",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:18:50Z"
-  },
-  {
-    "identifier": "comment:shallow-024d5f9b",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:19:14Z"
-  },
-  {
-    "identifier": "comment:deep-53f92ca6",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:19:14Z"
-  },
-  {
-    "identifier": "comment:shallow-224f74a3",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:20:08Z"
-  },
-  {
-    "identifier": "comment:deep-bb7b954e",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:20:08Z"
-  },
-  {
-    "identifier": "comment:shallow-456f90e7",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:22:46Z"
-  },
-  {
-    "identifier": "comment:deep-19f2c1de",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:22:46Z"
-  },
-  {
-    "identifier": "comment:shallow-72d90130",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:22:53Z"
-  },
-  {
-    "identifier": "comment:deep-2921095e",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:22:53Z"
-  },
-  {
-    "identifier": "comment:shallow-51cfacdd",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:30:59Z"
-  },
-  {
-    "identifier": "comment:deep-5de8132d",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:30:59Z"
-  },
-  {
-    "identifier": "comment:shallow-a795dc6f",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:41:42Z"
-  },
-  {
-    "identifier": "comment:deep-93a36298",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:41:42Z"
-  },
-  {
-    "identifier": "comment:shallow-0a696a3c",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:50:46Z"
-  },
-  {
-    "identifier": "comment:deep-352c8f1e",
-    "reason": "no observation",
-    "skipped_at": "2026-12-07T17:50:46Z"
   }
 ]
