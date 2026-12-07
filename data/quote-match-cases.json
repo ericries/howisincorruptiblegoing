@@ -159,6 +159,42 @@
       "quote": "purpose-not because of bad people",
       "text": "<p>purpose — not because of bad people</p>",
       "expect": "found"
+    },
+    {
+      "name": "invisible Unicode isolates around a handle (2026-05-30 bilal-zuberi)",
+      "quote": "Weekend reading: Incorruptible by @ericries",
+      "text": "Weekend reading: Incorruptible by ⁦⁦@ericries⁩",
+      "expect": "found"
+    },
+    {
+      "name": "an emoji the post put mid-sentence (2026-05-13 berkeley-skydeck)",
+      "quote": "a great conversation. that's also the thesis behind his new book",
+      "text": "a great conversation. 💡 that's also the thesis behind his new book",
+      "expect": "found"
+    },
+    {
+      "name": "markdown emphasis asterisks (2026-06-09 ben-adida)",
+      "quote": "what does that have to do with companies at all",
+      "text": "what does that have to do with *companies* at all",
+      "expect": "found"
+    },
+    {
+      "name": "a bullet symbol with its variation selector",
+      "quote": "three lessons. good values are not enough",
+      "text": "three lessons. ▪️ good values are not enough",
+      "expect": "found"
+    },
+    {
+      "name": "folding symbols never rescues a substituted word",
+      "quote": "the mission is the asset",
+      "text": "the mission is the 💡 liability",
+      "expect": "absent"
+    },
+    {
+      "name": "Unicode hyphen U+2010 and non-breaking hyphen U+2011 (2026-08-03 jim-ritchie-dunham)",
+      "quote": "if purpose-based companies really worked better",
+      "text": "if purpose‐based companies really worked better",
+      "expect": "found"
     }
   ]
 }

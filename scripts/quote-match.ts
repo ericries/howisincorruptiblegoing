@@ -34,6 +34,10 @@ export function normalize(text: string): string {
     // transcribed in plain letters; compared raw they look like different
     // sentences. Mirrors `normalise` in scripts/quote_integrity.py.
     .normalize('NFKC')
+    // Not words: invisible format marks (isolates around @handles), emoji and
+    // symbols with their variation selector, markdown emphasis asterisks.
+    // Mirrors quote_integrity.normalise; the shared corpus pins both.
+    .replace(/[\p{Cf}\p{So}\uFE0F*]/gu, '')
     .toLowerCase()
     // Any quote mark — single or double, curly or straight — becomes one
     // marker, and any dash or run of dashes becomes one hyphen. Folding only
@@ -46,7 +50,7 @@ export function normalize(text: string): string {
     // Spaces around a dash are typography too: a quote transcribed as
     // 'levers - governance' could not match a page rendering
     // 'levers-governance', which failed two sound entries on its own.
-    .replace(/\s*[-—–‒―−]+\s*/g, '-')
+    .replace(/\s*[-\u2010\u2011—–‒―−]+\s*/g, '-')
     // Folded AFTER the cut split in findQuoteInPage, so a spaced ' … ' is
     // already gone and only an author's own trailing-off ellipsis reaches
     // here. quote_integrity.py folds it too, and the shared corpus holds the

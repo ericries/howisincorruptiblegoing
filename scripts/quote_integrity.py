@@ -104,12 +104,19 @@ def normalise(text: str) -> str:
     # shared corpus in data/quote-match-cases.json pins both.
     text = _html.unescape(text)
     text = _ud.normalize("NFKC", text)
+    # Characters that are not words: invisible format marks (LinkedIn wraps
+    # @handles in U+2066..2069 isolates), emoji and symbols (a post's 💡 or ▪️
+    # mid-sentence) with their variation selector, and markdown emphasis
+    # asterisks. Each failed a sound entry on 2026-12-07; a substituted word
+    # still fails, which the shared corpus pins.
+    text = "".join(ch for ch in text
+                   if _ud.category(ch) not in ("Cf", "So") and ch not in "\ufe0f*")
     text = text.lower()
     # Any quote mark — single or double, curly or straight — becomes one marker.
     text = re.sub(r"['‘’‛`´′\"“”„‟″]", "'", text)
     # Any dash, or run of dashes, becomes one hyphen — and so do the spaces
     # around it: "levers - governance" and "levers-governance" read the same.
-    text = re.sub(r"\s*[-—–‒―−]+\s*", "-", text)
+    text = re.sub(r"\s*[-\u2010\u2011—–‒―−]+\s*", "-", text)
     text = text.replace("…", "...").replace(" ", " ")
     text = re.sub(r"\s+", " ", text).strip()
     # Space before punctuation, and after an opening bracket, is typography

@@ -119,6 +119,17 @@ if [ -n "$CHANGED_ENTRIES" ]; then
   # changed attribution_title. No --no-verify hint below, on purpose: an
   # escape hatch printed in an error message becomes the default
   # (docs/postmortems/2026-10-28-the-quote-gate-verified-three-percent.md).
+  # Titles lead with what people said, and nothing checked them until
+  # 2026-12-07: three misquoted their own sources, and 91 of 568 quoted
+  # fragments were absent from capture, blockquote and transcript. Same
+  # standard as a blockquote, applied to new or changed titles.
+  echo "Checking quoted words in titles against their sources..."
+  python3 scripts/title_quotes.py --vs-head $CHANGED_ENTRIES || {
+    echo ""
+    echo "⚠️  A title quotes words its source does not contain."
+    exit 1
+  }
+
   echo "Checking new summaries name only what their sources name..."
   python3 scripts/summary_grounding.py --vs-head $CHANGED_ENTRIES
   GROUND_EXIT=$?

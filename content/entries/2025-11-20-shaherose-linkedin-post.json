@@ -4,7 +4,7 @@
   "type": "social",
   "title": "Shaherose Charania: 15 Years in the Making",
   "summary": "Unshackled Ventures partner Shaherose Charania writes a deeply personal LinkedIn post tracing her 15-year relationship with Eric — from the early Lean Startup days and Women 2.0 / Founder Labs to this new partnership. She frames the collaboration around a conviction that purpose and performance are mutually reinforcing, not in tension.",
-  "blockquote": "I am excited to share that Eric Ries is joining us at Unshackled Ventures as an 'Incorruptible' Partner. Companies anchored in mission, not just metrics, are six times more likely to survive and thrive over time. Purpose and performance are not in tension. They are mutually reinforcing.",
+  "blockquote": "I am excited to share that Eric Ries is joining us at Unshackled Ventures as an \"Incorruptible\" Partner. … companies anchored in mission, not just metrics, are six times more likely to survive and thrive over time. … purpose and performance are not in tension. They are mutually reinforcing.",
   "blockquote_source": "Shaherose Charania on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/shaherose_in-every-era-of-company-building-there-are-activity-7397298154859266048-PkTq",
   "source_urls": null,
@@ -13,7 +13,11 @@
   "attribution": "Shaherose Charania",
   "attribution_title": "Partner, Unshackled Ventures",
   "attribution_image": "/images/people/shaherose-charania.jpg",
-  "tags": ["social", "linkedin", "venture-capital"],
+  "tags": [
+    "social",
+    "linkedin",
+    "venture-capital"
+  ],
   "type_metadata": {},
   "scanner_source": "social-scan",
   "verified": true,

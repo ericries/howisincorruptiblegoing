@@ -4,7 +4,7 @@
   "type": "social",
   "title": "Eric Ries on Shareholder Primacy",
   "summary": "Eric posts a short video on LinkedIn critiquing shareholder primacy.",
-  "blockquote": "The era of shareholder primacy is actually already over. It's an idea that has basically caused its own intellectual collapse.",
+  "blockquote": "The civilization-level wrong turn? You can't put profits over people. \nThe shareholder primacy mindset made us believe in one exploitative metric. We've internalized that profit is all that matters, by any means.",
   "blockquote_source": "Eric Ries on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/eries_incorruptible-businessethics-corporateresponsibility-activity-7442016174986432512-SQnZ",
   "source_urls": null,
@@ -13,8 +13,15 @@
   "attribution": null,
   "attribution_title": null,
   "attribution_image": null,
-  "tags": ["social", "linkedin", "video", "shareholder-primacy"],
-  "type_metadata": { "weight": 1 },
+  "tags": [
+    "social",
+    "linkedin",
+    "video",
+    "shareholder-primacy"
+  ],
+  "type_metadata": {
+    "weight": 1
+  },
   "scanner_source": "social-scan",
   "verified": true,
   "created_at": "2026-04-12T23:00:00Z"
