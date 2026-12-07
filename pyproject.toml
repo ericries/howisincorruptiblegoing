@@ -1,0 +1,22 @@
+# The Python this repo's scripts need. Until 2026-12-07 nothing declared it:
+# `python3` resolved to another project's virtualenv, which happened to hold
+# Pillow (every quote card) and did not hold the YouTube transcript library.
+# `uv sync` builds ./.venv from this file; the pre-commit hook and the scan
+# scripts use that environment. scripts/test_dependencies_declared.py fails
+# on any third-party import not listed here.
+[project]
+name = "howisincorruptiblegoing"
+version = "0.0.0"
+requires-python = ">=3.12"
+dependencies = [
+    "pillow==12.3.0",
+    # review_bot/verify_quotes.py; CI installs it separately in review-bot.yml
+    "requests>=2.31",
+    "youtube-transcript-api>=1.0",
+]
+
+[dependency-groups]
+dev = ["pytest==9.1.1"]
+
+[tool.uv]
+package = false

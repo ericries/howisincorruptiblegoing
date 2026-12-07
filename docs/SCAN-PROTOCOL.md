@@ -430,7 +430,15 @@ none — never store a bare domain root, because the homepage served today is no
 the page the entry quoted months ago.
 
 For YouTube entries also save the transcript to
-`data/archive/transcripts/<entry-id>.txt`.
+`data/archive/transcripts/<entry-id>.txt`, with
+`.venv/bin/python3 scripts/archive-youtube-transcripts.py`. Two things broke
+this route at once, found 2026-12-07: the library was never installed in any
+environment this repo controlled (it is now in `pyproject.toml`), and YouTube
+was blocking this IP outright (`IpBlocked`, 25 of 25). The script now stops on
+the FIRST block and exits 3, because each further request extends a block. An
+exit 3 means retry next cycle, not loop. If a block outlasts two days and an
+episode is worth a real quote, one Apify subtitle pull for that single video is
+cheaper than shipping its show notes as the blockquote.
 
 Occasionally: `python3 scripts/backfill-source-texts.py --audit` flags published
 blockquotes that no longer appear verbatim in the stored source. It deliberately

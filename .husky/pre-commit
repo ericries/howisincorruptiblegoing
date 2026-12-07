@@ -1,6 +1,16 @@
 #!/bin/sh
 export PATH="/opt/homebrew/opt/node@23/bin:$PATH"
 
+# Python: this repo's own environment, built by `uv sync` from pyproject.toml.
+# Until 2026-12-07 `python3` here was another project's virtualenv, and the
+# gates ran on whatever it happened to hold. Refuse rather than fall back:
+# a gate run on the wrong interpreter is a gate nobody can reason about.
+if [ ! -x .venv/bin/python3 ]; then
+  echo "⚠️  No repo Python environment. Run: uv sync"
+  exit 1
+fi
+export PATH="$PWD/.venv/bin:$PATH"
+
 # Schema + injection validation (fast, no network)
 npx tsx scripts/lint-entries.ts
 

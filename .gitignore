@@ -40,3 +40,6 @@ __pycache__/
 # reactions, specific concepts) without re-scraping.
 data/archive/
 /data/social-cards/
+
+# Python environment built by `uv sync` from pyproject.toml
+.venv/

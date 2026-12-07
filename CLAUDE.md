@@ -5,6 +5,7 @@ Timeline website tracking momentum for Eric Ries's book *Incorruptible* (May 26,
 ## Environment
 
 - **Node.js:** Requires >=22.12 (Astro 6). Use `/opt/homebrew/opt/node@23/bin` — set `export PATH="/opt/homebrew/opt/node@23/bin:$PATH"` before running npm/npx commands. System default node (v18) is too old.
+- **Python:** the repo's own environment, from `pyproject.toml`. Run `uv sync` once, then `export PATH="$PWD/.venv/bin:$PATH"` before running scripts. Bare `python3` on this machine is another project's virtualenv; the scripts ran on whatever it held until 2026-12-07. The pre-commit hook refuses to run without `.venv`, and `scripts/test_dependencies_declared.py` fails on any undeclared third-party import.
 
 ## Project Overview
 

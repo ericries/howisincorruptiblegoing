@@ -16,8 +16,10 @@ from pathlib import Path
 try:
     from youtube_transcript_api import YouTubeTranscriptApi
     from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound, VideoUnavailable
+    from youtube_transcript_api._errors import IpBlocked, RequestBlocked
 except ImportError:
-    sys.stderr.write("Install youtube-transcript-api first: pip install youtube-transcript-api\n")
+    sys.stderr.write("youtube-transcript-api is missing from this interpreter. Run `uv sync`, "
+                     "then use .venv/bin/python3 (see pyproject.toml).\n")
     sys.exit(1)
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -40,9 +42,13 @@ def fetch_transcript(vid):
     api = YouTubeTranscriptApi()
     try:
         segments = api.fetch(vid, languages=["en"])
+    except (IpBlocked, RequestBlocked):
+        raise  # the network, not the video: retrying in another language is a second hit
     except Exception:
         try:
             segments = api.fetch(vid)
+        except (IpBlocked, RequestBlocked):
+            raise
         except Exception as e:
             return None, str(e)
     text = " ".join(s.text for s in segments)
@@ -71,7 +77,15 @@ def main():
                 break
         if not vid:
             continue
-        text, err = fetch_transcript(vid)
+        try:
+            text, err = fetch_transcript(vid)
+        except (IpBlocked, RequestBlocked):
+            # A block is a property of this IP, not of a video. Every further
+            # request extends it, so stop the batch and say so. Retry later,
+            # or from another network; nothing per-video will help.
+            sys.stderr.write(f"\n⛔ YouTube is blocking this IP (stopped at {entry_id}). "
+                             f"{fetched} fetched before the block. Retry later; do not loop.\n")
+            sys.exit(3)
         if text is None:
             failed += 1
             failures.append((entry_id, vid, err[:120] if err else "unknown"))
