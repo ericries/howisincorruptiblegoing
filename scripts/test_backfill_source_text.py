@@ -166,3 +166,75 @@ def test_a_url_with_a_path_still_routes_to_fetch():
     from backfill_source_text import route_for
 
     assert route_for({"source_url": "https://kpmg.com/news/some-article"}) == "fetch"
+
+
+# --- backfilled captures keep the author's headline -----------------------------
+# Two writers made capture records: lib.source_texts.capture() at ship time and
+# build_record() here. On 2026-12-07 the first learned to keep author_headline,
+# the only source attribution_title is ever written from. This one had to too,
+# or every backfilled entry's attribution_title would stay uncheckable.
+import backfill_source_text as bst  # noqa: E402
+
+
+def test_the_dataset_index_keeps_text_and_headline():
+    data = [{"linkedinUrl": "https://www.linkedin.com/posts/a_b-activity-1-x",
+             "content": "A post long enough to be the document, about governance and mission.",
+             "author": {"name": "Ann", "info": "CEO, Example Co"}},
+            {"url": "https://x.com/u/status/9", "text": "A tweet long enough to be kept as the document here.",
+             "author": {"name": "U", "description": "Investor"}}]
+    idx = bst.index_dataset(data)
+    li = idx[bst._url_key("https://www.linkedin.com/posts/a_b-activity-1-x")]
+    assert li == ("A post long enough to be the document, about governance and mission.", "CEO, Example Co")
+    assert idx[bst._url_key("https://x.com/u/status/9")][1] == "Investor"
+
+
+def test_build_record_carries_the_headline():
+    rec = bst.build_record({"id": "e", "source_url": "u"}, "text", platform="linkedin",
+                           captured_at="t", author_headline="CEO, Example Co")
+    assert rec["author_headline"] == "CEO, Example Co"
+
+
+def test_supreme_coder_keeps_the_headline_under_occupation():
+    # supreme_coder/linkedin-post names it author.occupation, not info.
+    data = [{"url": "https://www.linkedin.com/posts/a_b-activity-7-x?utm_source=share",
+             "text": "A post long enough to be the document, about governance and mission.",
+             "author": {"firstName": "A", "occupation": "Partner, Example"}}]
+    assert list(bst.index_dataset(data).values())[0][1] == "Partner, Example"
+
+
+def test_a_posts_url_and_its_feed_update_form_share_a_key():
+    a = bst._url_key("https://www.linkedin.com/posts/chris-ertel_x-activity-7488975491710803968-lZDf")
+    b = bst._url_key("https://www.linkedin.com/feed/update/urn:li:activity:7488975491710803968/")
+    assert a == b
+
+
+# --- X posts by status id, free --------------------------------------------------
+# 2026-12-07: apidojo/tweet-scraper returned nothing for single tweets -- by
+# startUrls, by conversationIds (replies only, never the root), and by a
+# since_id/max_id search -- each run exiting in ~3s. api.fxtwitter.com returns
+# one tweet's full text and its author's bio by status id, without auth.
+
+def test_fxtwitter_url_from_an_x_or_twitter_status_url():
+    assert bst.fxtwitter_url("https://x.com/garrytan/status/2050602968526020843") == \
+        "https://api.fxtwitter.com/garrytan/status/2050602968526020843"
+    assert bst.fxtwitter_url("https://twitter.com/sgblank/status/2073089903865315793?s=20") == \
+        "https://api.fxtwitter.com/sgblank/status/2073089903865315793"
+    assert bst.fxtwitter_url("https://www.linkedin.com/posts/x-activity-1") is None
+
+
+def test_parse_fxtwitter_returns_text_and_bio():
+    payload = {"code": 200, "tweet": {"id": "1", "text": "the tweet",
+                                      "author": {"name": "G", "description": "President & CEO @ycombinator"}}}
+    assert bst.parse_fxtwitter(payload) == ("the tweet", "President & CEO @ycombinator")
+    assert bst.parse_fxtwitter({"code": 404, "message": "NOT_FOUND"}) is None
+
+
+def test_linkedin_batch_uses_the_feed_update_form():
+    # supreme_coder/linkedin-post returned 1 of 159 /posts/<slug> URLs and 3 of
+    # 3 feed/update URLs on 2026-12-07. Emit the form that works.
+    es = [{"id": "a", "source_url": "https://www.linkedin.com/posts/x_y-activity-111-AbCd"},
+          {"id": "b", "source_url": "https://www.linkedin.com/posts/z-ugcPost-222-xx"},
+          {"id": "c", "source_url": "https://www.linkedin.com/pulse/an-article-abc"}]
+    assert bst.linkedin_feed_url(es[0]["source_url"]) == "https://www.linkedin.com/feed/update/urn:li:activity:111/"
+    assert bst.linkedin_feed_url(es[1]["source_url"]) == "https://www.linkedin.com/feed/update/urn:li:ugcPost:222/"
+    assert bst.linkedin_feed_url(es[2]["source_url"]) is None

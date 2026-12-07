@@ -108,7 +108,7 @@ def should_save_known_url(entry: dict, text: str) -> bool:
 
 
 def build_record(entry: dict, text: str, *, platform: str, captured_at: str,
-                 backfilled: bool = False) -> dict:
+                 backfilled: bool = False, author_headline: str | None = None) -> dict:
     """The capture record, in the shape quote_integrity reads."""
     rec = {
         "entry_id": entry.get("id", ""),
@@ -118,6 +118,9 @@ def build_record(entry: dict, text: str, *, platform: str, captured_at: str,
         "chars": len(text),
         "full_text": text,
     }
+    if author_headline:
+        # attribution_title is written from this; see lib/source_texts.capture.
+        rec["author_headline"] = author_headline
     if backfilled:
         # Weaker evidence than a ship-time capture: the page may have changed
         # in the months since. Worth knowing when a mismatch turns up later.
@@ -277,6 +280,90 @@ def run_fetch(entries: list[dict], limit: int | None = None) -> tuple[int, int, 
     return saved, shells, failed
 
 
+def index_dataset(data) -> dict[str, tuple[str, str | None]]:
+    """url key -> (longest text, author headline) for every post-like node."""
+    idx: dict[str, tuple[str, str | None]] = {}
+    for node in _walk(data):
+        u = next((node[k] for k in URL_FIELDS
+                  if isinstance(node.get(k), str) and node[k].startswith("http")), None)
+        if not u:
+            continue
+        text = max((node.get(k) or "" for k in TEXT_FIELDS), key=len)
+        if len(text) < 40:
+            continue
+        author = node.get("author") if isinstance(node.get("author"), dict) else {}
+        headline = (author.get("info") or author.get("headline") or author.get("occupation")
+                    or author.get("description") or None)
+        key = _url_key(u)
+        if key not in idx or len(text) > len(idx[key][0]):
+            idx[key] = (text, headline)
+    return idx
+
+
+_FX_RE = re.compile(r"(?:x|twitter)\.com/([^/?#]+)/status/(\d+)", re.IGNORECASE)
+
+
+def fxtwitter_url(source_url: str | None) -> str | None:
+    """The free api.fxtwitter.com JSON url for an X status, or None."""
+    m = _FX_RE.search(source_url or "")
+    return f"https://api.fxtwitter.com/{m.group(1)}/status/{m.group(2)}" if m else None
+
+
+def parse_fxtwitter(payload: dict) -> tuple[str, str | None] | None:
+    if not isinstance(payload, dict) or payload.get("code") != 200:
+        return None
+    tweet = payload.get("tweet") or {}
+    text = tweet.get("text") or ""
+    if not text:
+        return None
+    return text, ((tweet.get("author") or {}).get("description") or None)
+
+
+def run_x_fxtwitter(entries: list[dict]) -> tuple[int, int, int]:
+    """X posts by status id, free. apidojo/tweet-scraper returns nothing for a
+    single tweet by any input tried on 2026-12-07; this does."""
+    gaps = set(missing_capture(entries))
+    saved = skipped = failed = 0
+    for e in entries:
+        if e.get("id") not in gaps:
+            continue
+        api = fxtwitter_url(e.get("source_url"))
+        if not api:
+            continue
+        try:
+            req = urllib.request.Request(api, headers={"User-Agent": UA})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                got = parse_fxtwitter(json.loads(r.read().decode()))
+        except (urllib.error.URLError, json.JSONDecodeError, TimeoutError):
+            got = None
+        if not got:
+            failed += 1
+            continue
+        text, headline = got
+        if not should_save_known_url(e, text):
+            skipped += 1
+            continue
+        save_record(build_record(e, text, platform="twitter", captured_at=_now(),
+                                 backfilled=True, author_headline=headline))
+        saved += 1
+    return saved, skipped, failed
+
+
+def linkedin_feed_url(source_url: str | None) -> str | None:
+    """The /feed/update/urn:li:<kind>:<id>/ form of a LinkedIn post url.
+
+    supreme_coder/linkedin-post resolves this form and not the /posts/<slug>
+    form: 3 of 3 against 1 of 159 on 2026-12-07. Pulse articles have no id.
+    """
+    u = source_url or ""
+    for pat, kind in ((r"activity[-:](\d+)", "activity"), (r"ugcPost[-:](\d+)", "ugcPost"),
+                      (r"share[-:](\d+)", "share")):
+        m = re.search(pat, u)
+        if m and "linkedin.com" in u:
+            return f"https://www.linkedin.com/feed/update/urn:li:{kind}:{m.group(1)}/"
+    return None
+
+
 def run_from_dataset(entries: list[dict], dataset_id: str, platform: str) -> tuple[int, int]:
     """Ingest an Apify dataset keyed by post url — the auth-walled route.
 
@@ -287,27 +374,17 @@ def run_from_dataset(entries: list[dict], dataset_id: str, platform: str) -> tup
     url = f"https://api.apify.com/v2/datasets/{dataset_id}/items?format=json&clean=true"
     with urllib.request.urlopen(url, timeout=120) as r:
         data = json.loads(r.read().decode())
-    idx: dict[str, str] = {}
-    for node in _walk(data):
-        u = next((node[k] for k in URL_FIELDS
-                  if isinstance(node.get(k), str) and node[k].startswith("http")), None)
-        if not u:
-            continue
-        text = max((node.get(k) or "" for k in TEXT_FIELDS), key=len)
-        if len(text) >= 40:
-            key = _url_key(u)
-            if key not in idx or len(text) > len(idx[key]):
-                idx[key] = text
+    idx = index_dataset(data)
     saved = skipped = 0
     for e in entries:
-        text = idx.get(_url_key(e.get("source_url")))
+        text, headline = idx.get(_url_key(e.get("source_url")), (None, None))
         if not text:
             continue
         if not should_save_known_url(e, text):
             skipped += 1
             continue
-        save_record(build_record(e, text, platform=platform,
-                                 captured_at=_now(), backfilled=True))
+        save_record(build_record(e, text, platform=platform, captured_at=_now(),
+                                 backfilled=True, author_headline=headline))
         saved += 1
         print(f"  saved {e['id']}")
     return saved, skipped
@@ -334,13 +411,17 @@ def _main() -> int:
     ap.add_argument("--local", action="store_true")
     ap.add_argument("--fetch", action="store_true")
     ap.add_argument("--from-dataset")
+    ap.add_argument("--x", action="store_true", help="X posts by status id via api.fxtwitter.com (free)")
+    ap.add_argument("--linkedin-batch", type=int, metavar="N",
+                    help="print the next N uncaptured LinkedIn posts as feed/update urls, as JSON, "
+                         "for supreme_coder/linkedin-post; run batches ONE AT A TIME")
     ap.add_argument("--platform", default="linkedin")
     ap.add_argument("--limit", type=int)
     args = ap.parse_args()
 
     entries = gap_entries()
 
-    if args.plan or not (args.local or args.fetch or args.from_dataset):
+    if args.plan or not (args.local or args.fetch or args.from_dataset or args.x or args.linkedin_batch):
         _plan(entries)
         return 0
     if args.local:
@@ -349,6 +430,17 @@ def _main() -> int:
     if args.fetch:
         saved, shells, failed = run_fetch(entries, args.limit)
         print(f"\nfetch: saved {saved}, rejected {shells} shells, {failed} unreachable")
+    if args.linkedin_batch:
+        gaps = set(missing_capture(entries))
+        urls = [linkedin_feed_url(e.get("source_url")) for e in entries
+                if e.get("id") in gaps and route_for(e) == "apify:linkedin"]
+        urls = [u for u in urls if u]
+        print(json.dumps(urls[: args.linkedin_batch]))
+        print(f"# {len(urls)} uncaptured LinkedIn posts in all", file=sys.stderr)
+        return 0
+    if args.x:
+        saved, skipped, failed = run_x_fxtwitter(entries)
+        print(f"\nx: saved {saved}, rejected {skipped} as not-the-document, {failed} not found")
     if args.from_dataset:
         saved, skipped = run_from_dataset(entries, args.from_dataset, args.platform)
         print(f"\ndataset: saved {saved}, rejected {skipped} as not-the-document")

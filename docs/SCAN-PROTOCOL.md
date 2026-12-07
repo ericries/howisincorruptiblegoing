@@ -429,6 +429,14 @@ load, so teaching one language and not the other fails the other's tests. A bad 
 none — never store a bare domain root, because the homepage served today is not
 the page the entry quoted months ago.
 
+For entries that shipped without a capture, `scripts/backfill_source_text.py`
+recovers them cheapest route first: `--x` for X posts (free, api.fxtwitter.com,
+since apidojo/tweet-scraper returns nothing for a single tweet by any input),
+and `--linkedin-batch 20` for LinkedIn, whose posts only resolve in
+supreme_coder/linkedin-post as /feed/update/urn:li:activity:<id>/ urls. Run
+those batches one at a time: concurrent runs exhaust its shared account pool
+("no available accounts found"), which means stop until tomorrow.
+
 For YouTube entries also save the transcript to
 `data/archive/transcripts/<entry-id>.txt`, with
 `.venv/bin/python3 scripts/archive-youtube-transcripts.py`. Two things broke

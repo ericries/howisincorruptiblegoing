@@ -108,7 +108,8 @@ def capture_item(entry_id: str, item: dict, *, platform: str) -> Path:
     author = item.get("author") or {}
     text = item.get("content") or item.get("text") or item.get("full_text") or ""
     url = item.get("linkedinUrl") or item.get("url") or item.get("postUrl") or ""
-    headline = author.get("info") or author.get("headline") or author.get("description")
+    headline = (author.get("info") or author.get("headline") or author.get("occupation")
+                or author.get("description"))
     return capture(entry_id, source_url=str(url).split("?")[0], full_text=text,
                    author=author.get("name"), author_headline=headline, platform=platform)
 

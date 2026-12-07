@@ -263,12 +263,32 @@ def load_source_text(entry_id: str, archive_dir: Path = SOURCE_TEXTS) -> str | N
         return None
 
 
+_LI_ACTIVITY_RE = re.compile(r"linkedin\.com/.*?activity[-:](\d+)", re.IGNORECASE)
+_X_STATUS_KEY_RE = re.compile(r"(?:x|twitter)\.com/[^/?#]+/status/(\d+)", re.IGNORECASE)
+
+
 def _url_key(u: str | None) -> str:
-    """Scheme/www/trailing-slash-insensitive url identity."""
+    """Scheme/www/trailing-slash-insensitive url identity.
+
+    A LinkedIn post IS its activity id, and an X post its status id: the same
+    post arrives as /posts/<slug>-activity-<id>-xxxx, as
+    /feed/update/urn:li:activity:<id>/, and with ?utm_ tracking appended, and
+    until 2026-12-07 each of those was a different key here. Share links
+    carry tracking queries, so LinkedIn and X drop the query; other hosts keep
+    it (a YouTube watch url IS its ?v=).
+    """
     if not u:
         return ""
+    m = _LI_ACTIVITY_RE.search(u)
+    if m:
+        return f"linkedin.com/activity/{m.group(1)}"
+    m = _X_STATUS_KEY_RE.search(u)
+    if m:
+        return f"x.com/status/{m.group(1)}"
     u = re.sub(r"^https?://", "", u.strip())
     u = re.sub(r"^www\.", "", u)
+    if u.lower().startswith(("linkedin.com/", "x.com/", "twitter.com/")):
+        u = u.split("?")[0]
     return u.split("#")[0].rstrip("/").lower()
 
 
