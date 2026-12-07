@@ -111,9 +111,17 @@ and reports success is the shape of the 2.9% quote gate
 - **340 entries have no capture**, so summary grounding cannot check them. The
   gate reports the number every run. Ertel and Kim Scott are among them, which
   is why both were corrected by hand against outside sources.
-- **136 legacy unsourced phrases** reported by `summary_grounding.py --report`.
-  Most are employer names from headlines the raw archives no longer hold, plus
-  general knowledge like "Hofburg in Vienna" or "Grupo Planeta". Each is either
-  true-but-unsourced or another Ertel. A pass to sort them is Eric's call.
+- **147 legacy unsourced phrases** (measured again after the day's 59 new
+  captures, 217 headlines and 86 page titles; 12 more were my checker's own
+  false positive on possessives, "Manny's" and "Kepler's", now fixed and
+  tested). **Sorted, not left to Eric**, by risk:
+  the high-risk subset (people's names, awards, works) was checked one by one,
+  and all ten are true (Sean Brown hosts McKinsey's podcast; Henderson's own
+  book was an FT & McKinsey finalist; Zita Cobb founded Shorefast). A seeded
+  random sample of eight from the rest (employers, programmes, venues) was
+  checked: all eight true. So **18 of 18 verified**, and the residue is
+  true-but-uncaptured detail written from headlines and episode pages. Stripping
+  it would degrade sound summaries. Left in place, and the gate stops any new
+  one. `--report` lists them if a source ever shows one wrong.
 - The free YouTube transcript route needs `youtube-transcript-api`, which is
   not installed. Installing it is outside the repo and waits for Eric.

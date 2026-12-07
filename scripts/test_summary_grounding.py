@@ -196,3 +196,10 @@ def test_the_scraped_author_replaces_the_typed_attribution_when_captured():
 def test_older_captures_without_an_author_fall_back_to_attribution():
     entry = {"summary": "x", "attribution": "Jeff Cherry", "blockquote": "y"}
     assert "Jeff Cherry" in sg.grounding_text(entry, {"full_text": "body"})
+
+
+def test_a_possessive_place_name_matches_its_source():
+    # "Manny's" and "Kepler's Books" were flagged as unsourced on 2026-12-07:
+    # the phrase lost its "'s" and the source kept it.
+    assert bad("An evening at Manny's.", "Join us at Manny's tonight") == []
+    assert bad("A reading at Kepler's Books.", "Kepler’s Books, Menlo Park") == []

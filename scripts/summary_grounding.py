@@ -75,7 +75,10 @@ def _norm(s: str) -> str:
 
 
 def _has(phrase: str, src: str) -> bool:
-    return _norm(phrase) in src
+    # A possessive is stripped from the phrase ("Manny's" -> "Manny") but kept in
+    # the source, so try the phrase with it as well.
+    n = _norm(phrase)
+    return n in src or (n.rstrip() + "'s ") in src
 
 
 def _words(phrase: str) -> list[str]:
