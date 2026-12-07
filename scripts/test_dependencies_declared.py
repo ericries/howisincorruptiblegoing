@@ -66,3 +66,61 @@ def test_every_third_party_import_is_declared():
 
 def test_the_transcript_route_the_prompts_rely_on_is_importable():
     import youtube_transcript_api  # noqa: F401
+
+
+# --- scripts that need a third-party library run on the repo's Python ------------
+# Declaring a dependency is half of it; the other half is running where it is
+# installed. Bare `python3` here is another project's virtualenv, so a script
+# that needs Pillow re-launches itself on ./.venv before importing it.
+
+import os  # noqa: E402
+
+THIRD = {"PIL", "requests", "youtube_transcript_api"}
+
+
+def _guard_line(tree: ast.Module) -> int | None:
+    for node in tree.body:
+        for sub in ast.walk(node):
+            if (isinstance(sub, ast.Call) and isinstance(sub.func, ast.Attribute)
+                    and sub.func.attr == "ensure"
+                    and isinstance(sub.func.value, ast.Name) and sub.func.value.id == "repo_python"):
+                return node.lineno
+    return None
+
+
+def test_every_third_party_importer_switches_to_the_repo_python_first():
+    offenders = []
+    for f in _sources():
+        if f.name.startswith("test_") or f.name == "repo_python.py":
+            continue
+        tree = ast.parse(f.read_text(errors="replace"))
+        first = min((n.lineno for n in ast.walk(tree)
+                     if isinstance(n, (ast.Import, ast.ImportFrom))
+                     and ((n.names[0].name if isinstance(n, ast.Import) else (n.module or "")).split(".")[0] in THIRD)),
+                    default=None)
+        if first is None:
+            continue
+        g = _guard_line(tree)
+        if g is None or g > first:
+            offenders.append(f.name)
+    assert not offenders, f"call repo_python.ensure() before the third-party import in: {offenders}"
+
+
+def test_ensure_reexecs_onto_the_repo_venv(monkeypatch, tmp_path):
+    from lib import repo_python
+    venv = tmp_path / ".venv" / "bin"; venv.mkdir(parents=True)
+    (venv / "python3").write_text("")
+    calls = []
+    monkeypatch.setattr(repo_python, "VENV", tmp_path / ".venv")
+    monkeypatch.setattr(repo_python.os, "execv", lambda p, a: calls.append((p, a)))
+    monkeypatch.delenv("REPO_PYTHON_REEXEC", raising=False)
+    monkeypatch.setattr(repo_python.sys, "argv", ["scripts/generate_ig_card.py", "--x"])
+    repo_python.ensure(_under_test=False)
+    assert calls and calls[0][1][1:] == ["scripts/generate_ig_card.py", "--x"]
+
+
+def test_ensure_is_a_no_op_without_a_venv(monkeypatch, tmp_path):
+    from lib import repo_python
+    monkeypatch.setattr(repo_python, "VENV", tmp_path / "absent")   # CI: review-bot has no .venv
+    monkeypatch.setattr(repo_python.os, "execv", lambda *a: (_ for _ in ()).throw(AssertionError("execv")))
+    repo_python.ensure(_under_test=False)

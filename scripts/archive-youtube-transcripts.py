@@ -13,6 +13,10 @@ import re
 import sys
 from pathlib import Path
 
+import sys as _sys, pathlib as _pl  # noqa: E401
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from lib import repo_python  # noqa: E402 -- run on ./.venv, see lib/repo_python.py
+repo_python.ensure()
 try:
     from youtube_transcript_api import YouTubeTranscriptApi
     from youtube_transcript_api._errors import TranscriptsDisabled, NoTranscriptFound, VideoUnavailable

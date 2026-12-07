@@ -96,6 +96,10 @@ def to_quote(rec: dict) -> dict:
     }
 
 
+import sys as _sys, pathlib as _pl  # noqa: E401
+_sys.path.insert(0, str(_pl.Path(__file__).resolve().parent))
+from lib import repo_python  # noqa: E402 -- run on ./.venv, see lib/repo_python.py
+repo_python.ensure()
 def fetch_avatar(q: dict) -> str | None:
     """Pull the reader's photo from their public LinkedIn profile and save a
     small square to public/images/readers/. Returns the site-relative path, or
