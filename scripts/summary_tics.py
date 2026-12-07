@@ -397,7 +397,10 @@ def _main() -> int:
     failed = warned = skipped = 0
     for p in args.files:
         if not p.exists():
-            continue
+            # The hook filters deletions, so a missing path is a caller's
+            # mistake. Reading nothing and exiting 0 is how a gate lies.
+            print(f"❌ {p}: no such file — refusing to report it as checked", file=sys.stderr)
+            return 2
         found = check_file_vs_head(p) if args.vs_head else check_entry(p)
         if found is None:
             skipped += 1

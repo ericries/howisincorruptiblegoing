@@ -92,6 +92,26 @@ if [ -n "$CHANGED_ENTRIES" ]; then
     exit 1
   fi
 
+  # summary_drift returns None for a NEW entry by design, so until 2026-12-07
+  # no new summary was ever checked. That is how "Elizabeth Loftus and Hugo
+  # Mercier" got written as the authors of a book whose post named none, and
+  # how "co-author of Moves that Matter" sat in an attribution_title for four
+  # months. This gate takes exactly what drift skips: new entries, and any
+  # changed attribution_title. No --no-verify hint below, on purpose: an
+  # escape hatch printed in an error message becomes the default
+  # (docs/postmortems/2026-10-28-the-quote-gate-verified-three-percent.md).
+  echo "Checking new summaries name only what their sources name..."
+  python3 scripts/summary_grounding.py --vs-head $CHANGED_ENTRIES
+  GROUND_EXIT=$?
+  if [ $GROUND_EXIT -ne 0 ]; then
+    echo ""
+    echo "⚠️  A summary or attribution_title names something its source does not."
+    echo "   Cut the name, or capture the page that names it with"
+    echo "   lib.source_texts.capture_item(), which keeps the author's headline."
+    echo "   See docs/postmortems/2026-12-07-a-summary-named-what-its-source-did-not.md"
+    exit 1
+  fi
+
   # Then the network check, for the changed entries only.
   echo "Verifying quotes against live source pages..."
   npx tsx scripts/verify-quotes.ts $CHANGED_ENTRIES

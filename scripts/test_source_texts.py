@@ -140,3 +140,47 @@ def test_contains_blockquote_ignores_whitespace_differences():
     source_texts.capture("e1", source_url="https://x.test/1",
                          full_text="the quick\n\nbrown   fox")
     assert source_texts.contains_blockquote("e1", "quick brown fox") is True
+
+
+# --- the author's headline -------------------------------------------------------
+# attribution_title is written from the author's scraped headline. Until
+# 2026-12-07 no capture kept the headline, so nothing could check that field,
+# and "co-author of Moves that Matter" sat in one for four months. See
+# docs/postmortems/2026-12-07-a-summary-named-what-its-source-did-not.md.
+
+LI_ITEM = {"linkedinUrl": "https://www.linkedin.com/posts/x_1", "content": LONG,
+           "author": {"name": "Jeff Cherry",
+                      "info": "Managing General Partner: Conscious Venture Partners"}}
+X_ITEM = {"url": "https://x.com/sxicex/status/1", "text": LONG,
+          "author": {"name": "sxicex", "userName": "sxicex",
+                     "description": "Investment x Technology x Psychology"}}
+
+
+def test_capture_keeps_the_author_headline():
+    p = source_texts.capture("e1", source_url="u", full_text=LONG,
+                             author="Jeff Cherry", author_headline="MGP, CVP")
+    assert json.loads(p.read_text())["author_headline"] == "MGP, CVP"
+
+
+def test_a_headline_upgrades_an_existing_capture_of_the_same_text():
+    # The no-shrink rule returns early on equal text. That must not stop a
+    # backfill adding the one field the old record never had.
+    source_texts.capture("e1", source_url="u", full_text=LONG)
+    p = source_texts.capture("e1", source_url="u", full_text=LONG, author_headline="MGP, CVP")
+    rec = json.loads(p.read_text())
+    assert rec["author_headline"] == "MGP, CVP" and rec["full_text"] == LONG
+
+
+def test_capture_item_reads_a_linkedin_post():
+    rec = json.loads(source_texts.capture_item("e1", LI_ITEM, platform="linkedin").read_text())
+    assert rec["full_text"] == LONG
+    assert rec["author"] == "Jeff Cherry"
+    assert rec["author_headline"] == "Managing General Partner: Conscious Venture Partners"
+    assert rec["source_url"] == "https://www.linkedin.com/posts/x_1"
+
+
+def test_capture_item_reads_an_x_post():
+    rec = json.loads(source_texts.capture_item("e1", X_ITEM, platform="twitter").read_text())
+    assert rec["full_text"] == LONG
+    assert rec["author_headline"] == "Investment x Technology x Psychology"
+    assert rec["source_url"] == "https://x.com/sxicex/status/1"

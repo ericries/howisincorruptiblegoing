@@ -379,8 +379,28 @@ pre-commit hook runs `python3 scripts/quote_integrity.py` on changed entries: it
 checks the blockquote against `data/archive/source-texts/<entry-id>.json`, which
 is the only check that works on LinkedIn and X — 62% of entries, which no
 anonymous fetch can read. `--require-capture` fails the commit for a NEW entry
-that has none. Write the capture as you ship, with `entry_id`, `source_url`,
-`platform` and `full_text`.
+that has none. Write the capture as you ship, and write it through the library,
+never with a hand-rolled `json.dump`:
+
+    from lib import source_texts            # run from scripts/
+    source_texts.capture_item(entry_id, item, platform="linkedin")   # or "twitter"
+
+`capture_item` takes the raw scraper item whole: body, author, and the
+author's HEADLINE (`author.info` on LinkedIn, `author.description` on X). The
+headline is what `attribution_title` is written from, and until 2026-12-07 no
+capture kept it, so an invented credential had nothing to be checked against.
+"Co-author of Moves that Matter" sat in one for four months; the book is
+Moments of Impact. Hand-written records also skipped the no-shrink and
+earliest-wins rules. For a page that is not a scraper item, call
+`source_texts.capture(entry_id, source_url=..., full_text=..., author_headline=...)`.
+
+`scripts/summary_grounding.py` runs in the hook beside the quote gate. A new
+entry's summary and attribution_title may only NAME what the capture, the
+transcript, the scraped author or the verified blockquote names. Not the
+title, the attribution_title or the blockquote_source: you write those in the
+same moment, so they cannot vouch for each other. When it fails, cut the name
+or capture the page that carries it. Do not add the name to CANON.
+See docs/postmortems/2026-12-07-a-summary-named-what-its-source-did-not.md.
 
 Why this is a hard rule rather than a nicety: before 2026-10-28 the verifier
 checked **25 of 871 entries and exited 0**, because `verify-quotes.ts` skipped

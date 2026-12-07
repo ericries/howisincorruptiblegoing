@@ -19,7 +19,12 @@
     "board-directors",
     "mission-lock"
   ],
-  "source_urls": null,
+  "source_urls": [
+    {
+      "url": "https://www.nacdonline.org/nacd-events/national-events/nacd-directors-summit-2026/nacd-directors-summit-2026-speakers/",
+      "label": "NACD Directors Summit 2026 — speakers (Sheila Bair, Ian Bremmer, Eric Ries)"
+    }
+  ],
   "video_url": null,
   "image": null,
   "type_metadata": {},

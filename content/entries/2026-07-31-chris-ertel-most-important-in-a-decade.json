@@ -2,16 +2,21 @@
   "id": "2026-07-31-chris-ertel-most-important-in-a-decade",
   "date": "2026-07-31",
   "type": "endorsement",
-  "title": "Chris Ertel (Moves that Matter co-author) \u2014 'the most important business book I've read in more than a decade'",
-  "summary": "Ertel is a strategist who co-wrote Moves that Matter with Lisa Kay Solomon, after years at Deloitte Monitor. He posted his endorsement on LinkedIn.",
-  "blockquote": "I just finished reading the most important business book I've read in more than a decade. Eric Ries book Incorruptible: Why Good Companies Go Bad... And How Great Companies Stay Great is a magnum opus on the question of how to maintain a customer-centric mission orientation as companies get big \u2014 no small task.",
+  "title": "Chris Ertel (Moves that Matter co-author) — 'the most important business book I've read in more than a decade'",
+  "summary": "Ertel is a strategist who co-wrote Moments of Impact with Lisa Kay Solomon. He posted his endorsement on LinkedIn.",
+  "blockquote": "I just finished reading the most important business book I've read in more than a decade. Eric Ries book Incorruptible: Why Good Companies Go Bad... And How Great Companies Stay Great is a magnum opus on the question of how to maintain a customer-centric mission orientation as companies get big — no small task.",
   "blockquote_source": "Chris Ertel on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/chris-ertel-89764435_eric-ries-incorruptible-by-design-activity-7488975491710803968-lZDf",
-  "source_urls": null,
+  "source_urls": [
+    {
+      "url": "https://openlibrary.org/search?author=Chris+Ertel",
+      "label": "Open Library — Moments of Impact, Chris Ertel and Lisa Kay Solomon (Simon & Schuster, 2014)"
+    }
+  ],
   "video_url": null,
   "image": "/images/cards/2026-07-31-chris-ertel-most-important-in-a-decade.png",
   "attribution": "Chris Ertel",
-  "attribution_title": "Strategist, co-author of Moves that Matter; ex-Deloitte Monitor",
+  "attribution_title": "Strategist; co-author of Moments of Impact",
   "attribution_image": "/images/people/chris-ertel.jpg",
   "tags": [
     "endorsement",

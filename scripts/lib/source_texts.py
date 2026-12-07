@@ -54,6 +54,7 @@ def capture(
     source_url: str,
     full_text: str,
     author: str | None = None,
+    author_headline: str | None = None,
     platform: str | None = None,
     captured_at: str | None = None,
 ) -> Path:
@@ -70,13 +71,21 @@ def capture(
     existing = load(entry_id)
 
     if existing and len(existing.get("full_text") or "") >= len(full_text):
-        return path  # already hold this much or more; leave it alone
+        # Already hold this much text or more. The one thing still worth
+        # writing is a headline the old record never had: attribution_title
+        # is checked against it (scripts/summary_grounding.py).
+        if author_headline and not existing.get("author_headline"):
+            existing["author_headline"] = author_headline
+            path.write_text(json.dumps(existing, indent=1, ensure_ascii=False) + "\n",
+                            encoding="utf-8")
+        return path
 
     rec = {
         "entry_id": entry_id,
         "source_url": source_url,
         "platform": platform,
         "author": author,
+        "author_headline": author_headline or (existing or {}).get("author_headline"),
         # earliest capture wins — this is when we first saw the text
         "captured_at": (existing or {}).get("captured_at") or captured_at or _now(),
         "chars": len(full_text),
@@ -87,6 +96,21 @@ def capture(
         json.dumps(rec, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
     return path
+
+
+def capture_item(entry_id: str, item: dict, *, platform: str) -> Path:
+    """Capture a raw scraper item whole: body, author AND the author's headline.
+
+    Use this at ship time instead of writing the record by hand. Hand-written
+    records skipped the no-shrink rule and dropped the headline, which is the
+    only source attribution_title is ever written from.
+    """
+    author = item.get("author") or {}
+    text = item.get("content") or item.get("text") or item.get("full_text") or ""
+    url = item.get("linkedinUrl") or item.get("url") or item.get("postUrl") or ""
+    headline = author.get("info") or author.get("headline") or author.get("description")
+    return capture(entry_id, source_url=str(url).split("?")[0], full_text=text,
+                   author=author.get("name"), author_headline=headline, platform=platform)
 
 
 def missing(entries: list[dict]) -> list[str]:

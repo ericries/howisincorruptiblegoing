@@ -199,3 +199,19 @@ def test_capture_includes_corroborating_sources(tmp_path, monkeypatch):
     hay = sd.capture_for("e1")
     assert "Hofburg" in hay
     assert "Mark opened the workshop." in hay
+
+
+def test_a_path_that_does_not_exist_fails_loudly():
+    # Run by hand in zsh, an unquoted list of paths arrives as ONE argument
+    # that does not exist. This gate used to skip it and report "0 checked",
+    # exit 0 -- success, having read nothing. On 2026-12-07 that hid two
+    # rewritten summaries during the fix for the Loftus fabrication. The hook
+    # filters deletions (--diff-filter=d), so a missing path is always a
+    # caller's mistake, never a deleted entry.
+    import subprocess, sys as _sys
+    from pathlib import Path as _P
+    script = _P(__file__).resolve().parent / "summary_drift.py"
+    r = subprocess.run([_sys.executable, str(script), "--vs-head",
+                        "content/entries/does-not-exist.json"], capture_output=True, text=True)
+    assert r.returncode != 0
+    assert "does-not-exist" in (r.stdout + r.stderr)

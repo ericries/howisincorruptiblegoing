@@ -227,7 +227,10 @@ def _main() -> int:
     flagged = checked = 0
     for p in args.files:
         if not p.exists():
-            continue
+            # The hook filters deletions, so a missing path is a caller's
+            # mistake. Reading nothing and exiting 0 is how a gate lies.
+            print(f"❌ {p}: no such file — refusing to report it as checked", file=sys.stderr)
+            return 2
         got = check_entry_vs_head(p)
         if got is None:
             continue
