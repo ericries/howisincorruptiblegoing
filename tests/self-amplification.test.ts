@@ -104,3 +104,47 @@ describe('isSelfAmplification', () => {
     }))).toBe(false);
   });
 });
+
+// === The Eric Ries Show is Eric's venue ===
+// Found 2026-12-03: the Oxide episode of Eric's own show passed the filter,
+// because isEricVenue knew his LinkedIn, X, TikTok and websites but not his
+// show, and "The Eric Ries Show, episode description" does not start with
+// "Eric Ries". The same gap let Eric-on-his-own-show (04-17) through. The
+// rule is unchanged -- speaker AND venue both Eric's -- the show was simply
+// never in either list.
+describe('The Eric Ries Show', () => {
+  const yt = 'https://www.youtube.com/watch?v=8_tAFsId97I';
+
+  it('excludes Eric speaking on his own show', () => {
+    expect(isSelfAmplification(entry({
+      blockquote_source: 'Eric Ries on The Eric Ries Show (YouTube)', source_url: yt,
+    }))).toBe(true);
+  });
+
+  it('excludes the show quoting its own episode description', () => {
+    expect(isSelfAmplification(entry({
+      blockquote_source: 'The Eric Ries Show, episode description', source_url: yt,
+    }))).toBe(true);
+  });
+
+  it('leaves a guest speaking on the show to the existing rule: eligible', () => {
+    // Speaker is the guest, not Eric. Whether guests on his show should be
+    // excluded too is Eric's editorial call, asked 2026-12-07, not decided here.
+    expect(isSelfAmplification(entry({
+      blockquote_source: 'Reid Hoffman on The Eric Ries Show (YouTube)', source_url: yt,
+    }))).toBe(false);
+  });
+
+  it('leaves third parties who mention the show eligible', () => {
+    expect(isSelfAmplification(entry({
+      blockquote_source: 'Raj Sisodia on LinkedIn',
+      source_url: 'https://www.linkedin.com/posts/rajsisodia_x',
+    }))).toBe(false);
+  });
+
+  it('does not treat Eric quoted in someone else\'s YouTube video as his venue', () => {
+    expect(isSelfAmplification(entry({
+      blockquote_source: 'Eric Ries, quoted by Inc.', source_url: yt,
+    }))).toBe(false);
+  });
+});

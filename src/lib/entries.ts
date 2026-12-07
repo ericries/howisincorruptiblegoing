@@ -90,6 +90,14 @@ export function isSelfAmplification(entry: {
   blockquote_source?: string | null;
   source_url?: string | null;
 }): boolean {
-  const speakerIsEric = (entry.blockquote_source || '').startsWith('Eric Ries');
-  return speakerIsEric && isEricVenue(entry.source_url);
+  const source = entry.blockquote_source || '';
+  // Eric's show speaks for Eric: its episode descriptions are written by it.
+  const speakerIsEric = source.startsWith('Eric Ries') || source.startsWith(ERIC_SHOW);
+  // The show is a venue the URL cannot reveal (a YouTube watch link looks the
+  // same for every channel), so the source line has to name it. Found
+  // 2026-12-03, when the Oxide episode passed the filter.
+  const venueIsEric = isEricVenue(entry.source_url) || source.includes(ERIC_SHOW);
+  return speakerIsEric && venueIsEric;
 }
+
+const ERIC_SHOW = 'The Eric Ries Show';
