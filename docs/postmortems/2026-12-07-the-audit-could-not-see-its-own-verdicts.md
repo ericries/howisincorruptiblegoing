@@ -48,6 +48,22 @@ belongs in a function both call.
 | 4 — findings without coverage | `--judged` ends with "N/M judged, K never given a verdict". | visible | shipped |
 | 5 — one rule, two jobs | The recall-audit prompt in CRONS.md now tells the audit to call `--judged` instead of matching by hand, and records the fifth judgment miss (Meredith). | mechanism | shipped |
 
+## A second instance: Goodreads declines
+
+The weekly Goodreads job deduplicated against `content/entries/` only, so a
+review **declined** one Monday, as mixed, critical or thin, came back as new the
+next. Running the new triage over the 2026-11-30 pull gives 50 unique reviews:
+32 shipped and **18 that had been read and declined, with nothing recording
+it**. Its triage was also written by hand each week, which is why the prompt
+opened with field-shape warnings from two misreadings (10-26, 11-09). Same
+class as above: a verdict kept nowhere a later job could ask.
+
+| why | prevention | kind | status |
+|---|---|---|---|
+| G1 — declines recorded nowhere | `data/goodreads-declines.json`, written by `goodreads_triage.py --decline <id> --reason ...`, where a reason is required and the first verdict stands. Seeded with the 19 reviews the 11-16, 11-23 and 11-30 runs judged and did not ship, each marked `seeded: true` with "reason not recorded at the time", so inherited verdicts stay distinguishable from deliberate ones. The 11-30 pull now reads 0 new. | fix | shipped |
+| G2 — triage re-written by hand each week | `scripts/goodreads_triage.py` dedups by review id, reads the nested JSON, marks shipped / declined / NEW, and flags a reviewer already on the timeline under another URL (the Carol Van Den Hende case). Six pytest cases. | make impossible | shipped |
+| G3 — the prompt taught field shapes instead of calling a tool | The Goodreads prompt opens with "DO NOT WRITE A TRIAGE SCRIPT" and the two commands. | mechanism | shipped |
+
 ## Open items
 
 None.
