@@ -5,7 +5,7 @@
   "parent_id": "2026-05-10-lennys-podcast-rachitsky",
   "title": "Henrik Mitsch on Lenny's Podcast with Eric Ries",
   "summary": "VP Digital at Elli (and a 2013 Leancamp London attendee who met Eric in person) listens to the podcast and posts a reflection on LinkedIn.",
-  "blockquote": "The latest episode of Lenny's Podcast with Eric Ries is amazing. They talk about Eric's new book „Incorruptible“. Eric shares some eye-opening (and fun) stories about how companies manage to stay great over time rather than being corrupted into mediocrity by their own success.",
+  "blockquote": "The latest episode of Lenny‘s Podcast with Eric Ries is amazing. \n\nThey talk about Eric‘s new book „Incorruptible“. \n\nEric shares some eye-opening (and fun) stories about how companies manage to stay great over time rather than being corrupted into mediocrity by their own success.",
   "blockquote_source": "Henrik Mitsch on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/henrikmitsch_how-to-build-a-company-that-withstands-any-activity-7460096698422448128-m9tM",
   "source_urls": null,
@@ -14,7 +14,11 @@
   "attribution": "Henrik Mitsch",
   "attribution_title": "VP Digital at Elli",
   "attribution_image": null,
-  "tags": ["reaction", "linkedin", "lennys-podcast"],
+  "tags": [
+    "reaction",
+    "linkedin",
+    "lennys-podcast"
+  ],
   "type_metadata": {},
   "scanner_source": "social-scan",
   "verified": false,

@@ -5,7 +5,7 @@
   "parent_id": "2026-05-04-stripe-public-sector-summit-jp-farmer",
   "title": "Stripe Sessions Recap: 'the highlight of the event was a fireside chat with Eric Ries'",
   "summary": "California Child Support Services Chief Deputy Director Melissa S. recaps her Stripe Sessions experience — confirming that Eric appeared on the program for an Incorruptible fireside chat at the fintech conference, alongside John Collison's keynote on indexing the economy.",
-  "blockquote": "On a personal level, the highlight of the event was a fireside chat with author Eric Ries about his book, Incorruptible that's coming out next month, and the keynote by John Collison on Indexing the Economy.   My mind is definitely pinging with new ideas that I can't wait to explore further!",
+  "blockquote": "On a personal level, the highlight of the event was a fireside chat with author Eric Ries about his book, Incorruptible that’s coming out next month, and the keynote by John Collison on Indexing the Economy.   My mind is definitely pinging with new ideas that I can’t wait to explore further!",
   "blockquote_source": "Melissa S. on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/melissa-s-493b6879_stripesessions-fishoutofwater-growthmindset-activity-7455825782276546560-ptP3",
   "source_urls": null,
@@ -14,7 +14,13 @@
   "attribution": "Melissa S.",
   "attribution_title": "Chief Deputy Director, California Child Support Services",
   "attribution_image": null,
-  "tags": ["review", "linkedin", "stripe-sessions", "san-francisco-california", "attendee-reaction"],
+  "tags": [
+    "review",
+    "linkedin",
+    "stripe-sessions",
+    "san-francisco-california",
+    "attendee-reaction"
+  ],
   "type_metadata": {},
   "scanner_source": "social-scan",
   "verified": true,
