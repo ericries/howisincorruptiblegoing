@@ -9,11 +9,15 @@
   "source_url": "https://www.youtube.com/watch?v=R7DXyfB8PyI",
   "source_urls": null,
   "video_url": "https://www.youtube.com/watch?v=R7DXyfB8PyI",
-  "image": "/images/podcasts/supercreativity.png",
+  "image": "/images/podcasts/supercreativity.jpg",
   "attribution": "SuperCreativity Podcast",
   "attribution_title": "Podcast hosted by James Taylor — keynote speaker on creativity, innovation, and AI",
   "attribution_image": null,
-  "tags": ["podcast", "youtube", "launch-week"],
+  "tags": [
+    "podcast",
+    "youtube",
+    "launch-week"
+  ],
   "type_metadata": {},
   "scanner_source": "social-scan",
   "verified": false,

@@ -115,3 +115,37 @@ describe('formatLintSummary', () => {
     expect(tail5).toMatch(/failure/i);
   });
 });
+
+// --- an image's bytes must be what its extension says --------------------------
+// 2026-11-19: a TikTok cover fetched from a truncated URL saved a 0-byte .jpg,
+// and lint passed it because it only checked that the file EXISTED. Probing
+// every referenced image on 2026-12-07 found three more of the class: WebP
+// files saved as .png/.jpg (cate-hall, keplers-books, responsive-conference).
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { imageFileProblem } from '../scripts/lint-entries';
+
+const tmp = (name: string, bytes: Buffer) => {
+  const p = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'img-')), name);
+  fs.writeFileSync(p, bytes);
+  return p;
+};
+// 1x1 PNG
+const PNG = Buffer.from('89504e470d0a1a0a0000000d49484452000000010000000108060000001f15c4890000000d4944415478da63f8ffff3f0005fe02fea7d6a5c20000000049454e44ae426082', 'hex');
+const WEBP = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBPVP8 '), Buffer.alloc(20)]);
+
+describe('imageFileProblem', () => {
+  it('passes a real PNG', () => {
+    expect(imageFileProblem(tmp('a.png', PNG))).toBeNull();
+  });
+  it('rejects a zero-byte file', () => {
+    expect(imageFileProblem(tmp('a.jpg', Buffer.alloc(0)))).toMatch(/0 bytes/);
+  });
+  it('rejects WebP bytes behind a .png name', () => {
+    expect(imageFileProblem(tmp('a.png', WEBP))).toMatch(/WebP/);
+  });
+  it('rejects an HTML error page saved as .jpg', () => {
+    expect(imageFileProblem(tmp('a.jpg', Buffer.from('<!DOCTYPE html><title>403</title>')))).toMatch(/not a JPEG/);
+  });
+});

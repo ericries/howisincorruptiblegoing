@@ -33,6 +33,15 @@ fi
 # the first entry deletion the repo had ever had.
 CHANGED_ENTRIES=$(git diff --cached --name-only --diff-filter=d -- 'content/entries/*.json')
 if [ -n "$CHANGED_ENTRIES" ]; then
+  # Lint checks that an image exists on DISK; the site deploys from git.
+  # Twenty quote cards shipped as references to files only this laptop had
+  # (2026-12-05). This checks the surface that actually deploys.
+  python3 scripts/check_image_refs_tracked.py $CHANGED_ENTRIES || {
+    echo ""
+    echo "⚠️  An entry points at an image that is not in git. Stage it in this commit."
+    exit 1
+  }
+
   # Offline first: checks the blockquote against the source text the scanner
   # already captured. No network, instant, and it is the ONLY check that works
   # on LinkedIn and X — 62% of entries, which no anonymous fetch can read.

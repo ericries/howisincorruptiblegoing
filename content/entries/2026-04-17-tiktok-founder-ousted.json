@@ -9,12 +9,19 @@
   "source_url": "https://www.tiktok.com/@ericriesactual/video/7629526445429214477",
   "source_urls": null,
   "video_url": "https://www.tiktok.com/@ericriesactual/video/7629526445429214477",
-  "image": "/images/social/tiktok-founder-ousted.jpg",
+  "image": "/images/social/tiktok-founder-ousted.png",
   "attribution": null,
   "attribution_title": null,
   "attribution_image": null,
-  "tags": ["social", "tiktok", "video", "founder-stories"],
-  "type_metadata": { "weight": 1 },
+  "tags": [
+    "social",
+    "tiktok",
+    "video",
+    "founder-stories"
+  ],
+  "type_metadata": {
+    "weight": 1
+  },
   "scanner_source": "social-scan",
   "verified": false,
   "created_at": "2026-04-17T09:00:00Z"

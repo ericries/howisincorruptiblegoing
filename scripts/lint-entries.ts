@@ -62,6 +62,25 @@ function readImageDimensions(filePath: string): { width: number; height: number 
   return null;
 }
 
+/**
+ * Why an image file cannot be trusted, or null if it can. Existence is not
+ * enough: lint used to stop at existsSync, and passed a 0-byte TikTok cover on
+ * 2026-11-19. The bytes must also be the format the extension names.
+ */
+export function imageFileProblem(filePath: string): string | null {
+  const buf = fs.readFileSync(filePath);
+  if (buf.length === 0) return 'is 0 bytes';
+  const ext = path.extname(filePath).toLowerCase();
+  const isPng = buf.length >= 8 && buf[0] === 0x89 && buf[1] === 0x50 && buf[2] === 0x4e && buf[3] === 0x47;
+  const isJpeg = buf.length >= 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
+  const isWebp = buf.length >= 12 && buf.toString('ascii', 0, 4) === 'RIFF' && buf.toString('ascii', 8, 12) === 'WEBP';
+  const actual = isPng ? 'PNG' : isJpeg ? 'JPEG' : isWebp ? 'WebP' : 'not an image';
+  if (ext === '.png' && !isPng) return `is named .png but its bytes are ${actual}${actual === 'not an image' ? ' (not a PNG)' : ''}`;
+  if ((ext === '.jpg' || ext === '.jpeg') && !isJpeg) return `is named ${ext} but its bytes are ${actual}${actual === 'not an image' ? ' (not a JPEG)' : ''}`;
+  if (!readImageDimensions(filePath)) return 'has no readable dimensions';
+  return null;
+}
+
 export function lintEntryFile(
   contents: string,
   filename: string,
@@ -108,6 +127,8 @@ export function lintEntryFile(
         const diskPath = path.join(process.cwd(), 'public', val);
         if (!fs.existsSync(diskPath)) {
           errors.push(`${key} "${val}" does not exist on disk at public${val}`);
+        } else if (imageFileProblem(diskPath)) {
+          errors.push(`${key} "${val}" ${imageFileProblem(diskPath)}`);
         } else if (val.startsWith('/images/podcasts/')) {
           // Podcast covers render in the UpcomingStrip poster row at 1:1.
           // Wide/banner images blow up oversized; require near-square.
