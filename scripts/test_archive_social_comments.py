@@ -562,3 +562,49 @@ def test_scan_side_judgments_do_not_satisfy_the_comment_archive_clock(tmp_path, 
     assert asc._apply_verdicts_mode(p2) == 0
     assert "linkedin-comments" in written, (
         "an all-skip comment-archive cycle failed to advance its own clock")
+
+
+# --- did a URL already get a verdict? --------------------------------------------
+# The weekly recall audit asks, for every post production returned, whether it
+# was shipped OR judged and skipped. Skip records hold only an identifier, and
+# the audit compared post URLs against them by hand, so on 2026-12-06 its
+# JUDGED column was blank for all 27 posts and every one was re-read. The
+# identifier is derived from the URL; derive it the same way to compare.
+
+def test_a_skipped_linkedin_post_is_judged_by_its_url(tmp_path, monkeypatch):
+    skips = tmp_path / "skips.json"
+    skips.write_text(json.dumps([{"identifier": "activity:7535610307415691264", "reason": "x"}]))
+    monkeypatch.setattr(asc, "SKIPPED_PATH", skips)
+    monkeypatch.setattr(asc, "ARCHIVE_DIR", tmp_path / "archive")
+    url = "https://www.linkedin.com/posts/mppijper_you-can-read-activity-7535610307415691264-JEun"
+    assert asc.judged(url) == "skipped: x"
+
+
+def test_a_kept_post_is_judged_too(tmp_path, monkeypatch):
+    arch = tmp_path / "archive"; arch.mkdir()
+    (arch / "2026-12-07.json").write_text(json.dumps([{"identifier": "activity:42", "pull_quote": "q"}]))
+    monkeypatch.setattr(asc, "SKIPPED_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(asc, "ARCHIVE_DIR", arch)
+    assert asc.judged("https://www.linkedin.com/posts/a_b-activity-42-xY") == "kept"
+
+
+def test_an_x_post_is_judged_by_its_status_id(tmp_path, monkeypatch):
+    skips = tmp_path / "skips.json"
+    skips.write_text(json.dumps([{"identifier": "tweet:2129759286427328551", "reason": "y"}]))
+    monkeypatch.setattr(asc, "SKIPPED_PATH", skips)
+    monkeypatch.setattr(asc, "ARCHIVE_DIR", tmp_path / "archive")
+    assert asc.judged("https://x.com/lenshermanCBS/status/2129759286427328551") == "skipped: y"
+
+
+def test_an_unjudged_url_is_none(tmp_path, monkeypatch):
+    monkeypatch.setattr(asc, "SKIPPED_PATH", tmp_path / "none.json")
+    monkeypatch.setattr(asc, "ARCHIVE_DIR", tmp_path / "archive")
+    assert asc.judged("https://www.linkedin.com/posts/a_b-activity-99-xY") is None
+
+
+def test_skip_rows_now_carry_the_url(tmp_path, monkeypatch):
+    rows = asc._skip_rows([{"identifier": "activity:1", "decision": "skip", "reason": "r"}],
+                          urls={"activity:1": "https://www.linkedin.com/posts/a-activity-1-x"},
+                          now_iso="2026-12-07T00:00:00Z")
+    assert rows == [{"identifier": "activity:1", "url": "https://www.linkedin.com/posts/a-activity-1-x",
+                     "reason": "r", "skipped_at": "2026-12-07T00:00:00Z"}]

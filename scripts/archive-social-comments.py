@@ -364,6 +364,74 @@ def _skipped_identifiers() -> set[str]:
     return {r.get("identifier") for r in _load_skipped() if r.get("identifier")}
 
 
+def _skip_rows(verdicts: list[dict], *, urls: dict[str, str], now_iso: str) -> list[dict]:
+    """One record per skip verdict, carrying the post's URL as well as its id.
+
+    Until 2026-12-07 a skip record held only the identifier, so anything that
+    knew a post by URL -- the weekly recall audit -- could not tell a judged
+    post from an unseen one. See judged() below for the records written before.
+    """
+    rows = []
+    for v in verdicts:
+        if v.get("decision") != "skip" or not v.get("identifier"):
+            continue
+        row = {"identifier": v["identifier"]}
+        if urls.get(v["identifier"]):
+            row["url"] = urls[v["identifier"]]
+        row["reason"] = (v.get("reason") or "").strip() or "(no reason given)"
+        row["skipped_at"] = now_iso
+        rows.append(row)
+    return rows
+
+
+_X_STATUS_RE = re.compile(r"(?:x|twitter)\.com/[^/]+/status/(\d+)", re.IGNORECASE)
+
+
+def identifiers_for_url(url: str) -> list[str]:
+    """Every identifier this archive could have filed `url` under.
+
+    Uses the same rules _stable_identifier and the tweet path use, so a URL
+    and its record are compared on the archive's own terms.
+    """
+    out: list[str] = []
+    if not url:
+        return out
+    m = _X_STATUS_RE.search(url)
+    if m:
+        return [f"tweet:{m.group(1)}"]
+    for kind in ("comment", "post"):
+        ident = _stable_identifier(kind=kind, permalink=url, raw_id=None)
+        if ident and ident not in out:
+            out.append(ident)
+    return out
+
+
+def judged(url: str) -> str | None:
+    """'kept', 'skipped: <reason>', or None if no verdict was ever recorded.
+
+    The weekly recall audit asks this of every post production returned.
+    On 2026-12-06 it compared URLs to identifiers by hand, matched nothing,
+    and all 27 posts were re-read as if new.
+    """
+    idents = set(identifiers_for_url(url))
+    if not idents:
+        return None
+    for r in _load_skipped():
+        if r.get("identifier") in idents or (url and r.get("url") == url):
+            return f"skipped: {r.get('reason')}"
+    if ARCHIVE_DIR.exists():
+        for f in ARCHIVE_DIR.glob("*.json"):
+            if f.name.startswith("."):
+                continue
+            try:
+                for r in json.loads(f.read_text()):
+                    if r.get("identifier") in idents:
+                        return "kept"
+            except (json.JSONDecodeError, OSError):
+                continue
+    return None
+
+
 def _record_skips(rows: list[dict]) -> int:
     """Append skip judgments, newest last, without duplicating one."""
     if not rows:
@@ -453,28 +521,24 @@ def _apply_verdicts_mode(verdicts_path: Path) -> int:
 
     now_iso = (datetime.datetime.now(datetime.UTC)
                .replace(microsecond=0, tzinfo=None).isoformat() + "Z")
-    skip_rows = [
-        {"identifier": v.get("identifier"),
-         "reason": (v.get("reason") or "").strip() or "(no reason given)",
-         "skipped_at": now_iso}
-        for v in verdicts
-        if v.get("decision") == "skip" and v.get("identifier")
-    ]
-    recorded_skips = _record_skips(skip_rows)
-    # Keep the whole judged set, skips included: the watermark decision below
-    # needs to know which LANE fed these, and `verdicts` is about to lose the
-    # skips.
-    verdicts_seen = list(verdicts)
-    # Read the queue's lane map NOW: the queue file is deleted further down,
-    # and the watermark decision at the end of this function needs it.
+    # Read the queue NOW: it is deleted further down, the watermark decision at
+    # the end needs its lane map, and the skip rows need its permalinks.
     lanes: dict[str, str] = {}
+    urls: dict[str, str] = {}
     if LLM_QUEUE_PATH.exists():
         try:
             for item in json.loads(LLM_QUEUE_PATH.read_text()):
                 if item.get("identifier"):
                     lanes[item["identifier"]] = str(item.get("source_scan") or "")
+                    if item.get("permalink"):
+                        urls[item["identifier"]] = str(item["permalink"])
         except (json.JSONDecodeError, OSError):
-            lanes = {}
+            lanes, urls = {}, {}
+    recorded_skips = _record_skips(_skip_rows(verdicts, urls=urls, now_iso=now_iso))
+    # Keep the whole judged set, skips included: the watermark decision below
+    # needs to know which LANE fed these, and `verdicts` is about to lose the
+    # skips.
+    verdicts_seen = list(verdicts)
     verdicts = [v for v in verdicts if v.get("decision") != "skip"]
 
     added = 0
@@ -590,7 +654,18 @@ def main() -> int:
                     help="Input shape: harvestapi LinkedIn posts, or apidojo tweets.")
     ap.add_argument("--apply-verdicts", metavar="PATH",
                     help="Second-pass mode: read a JSON list of LLM verdicts from Claude's cron turn and append them as <llm>-flagged records.")
+    ap.add_argument("--judged", nargs="+", metavar="URL",
+                    help="Recall-audit mode: print each URL's recorded verdict (kept / skipped: why / UNJUDGED).")
     args = ap.parse_args()
+
+    if args.judged:
+        unjudged = 0
+        for u in args.judged:
+            v = judged(u)
+            unjudged += v is None
+            print(f"{v or 'UNJUDGED':<40.40s}  {u}")
+        print(f"\n{len(args.judged) - unjudged}/{len(args.judged)} judged, {unjudged} never given a verdict")
+        return 0
 
     if args.apply_verdicts:
         return _apply_verdicts_mode(Path(args.apply_verdicts))
