@@ -55,17 +55,26 @@ DEFAULT_GRACE_MINUTES = 75
 # nothing to gain from enumerating every slot — and a lot of budget to lose.
 DEFAULT_MAX_REPORTED = 5
 
-# Mirrors the deployed crons; keep in step with docs/CRONS.md. `source` is the
-# scan_state watermark key that proves the job ran.
+# Mirrors the deployed crons; keep in step with docs/CRONS.md. `sources` are
+# the scan_state watermark keys the job writes; it ran if ANY of them did.
+# Keying a job on one lane reported Friday's evening scan as missed on
+# 2026-12-05 when it had deliberately skipped that one lane.
 JOBS: dict[str, dict] = {
-    "morning-scan":    {"cron": "7 9 * * *",      "source": "linkedin-keyword",
+    "morning-scan":    {"cron": "7 9 * * *",
+                        "sources": ["linkedin-keyword", "linkedin-keyword-bare", "twitter-keyword", "youtube"],
                         "label": "Morning content scan"},
-    "evening-scan":    {"cron": "3 18 * * *",     "source": "linkedin-mentions",
+    "evening-scan":    {"cron": "3 18 * * *",
+                        "sources": ["linkedin-mentions", "twitter-mentions", "tiktok"],
                         "label": "Evening content scan"},
     "goodreads":       {"cron": "33 10 * * 1",    "source": "goodreads",
                         "label": "Goodreads review scan (Mondays)"},
     "comment-archive": {"cron": "47 10 * * 1,3,5", "source": "linkedin-comments",
                         "label": "LinkedIn comment archive (Mon/Wed/Fri)"},
+    # Untracked until 2026-12-07: a closed laptop could skip the weekly audit
+    # and nothing would say so. The audit writes `recall-alternate`, the one
+    # lane no other job touches.
+    "recall-audit":    {"cron": "17 11 * * 0",    "sources": ["recall-alternate"],
+                        "label": "Weekly LinkedIn recall audit (Sundays)"},
 }
 
 
@@ -192,16 +201,21 @@ def overdue(now: _dt.datetime | None = None, jobs: dict | None = None,
     now = now.astimezone(tz)
     out = []
     for name, spec in (jobs or JOBS).items():
-        wm = read_watermark(spec["source"])
-        last = None
-        if wm:
+        last, wm, lane = None, None, None
+        for src in spec.get("sources") or [spec["source"]]:
+            mark = read_watermark(src)
+            if not mark:
+                continue
             try:
-                last = _dt.datetime.fromisoformat(str(wm).replace("Z", "+00:00")).astimezone(tz)
+                t = _dt.datetime.fromisoformat(str(mark).replace("Z", "+00:00")).astimezone(tz)
             except ValueError:
-                last = None
+                continue
+            if last is None or t > last:
+                last, wm, lane = t, mark, src
         slots = missed_runs(spec["cron"], last, now)
         if slots:
-            out.append({"job": name, "label": spec["label"], "source": spec["source"],
+            out.append({"job": name, "label": spec["label"],
+                        "source": lane or (spec.get("sources") or [spec.get("source")])[0],
                         "last_seen": wm, "missed": slots})
     return out
 

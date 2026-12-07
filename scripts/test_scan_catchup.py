@@ -182,7 +182,7 @@ def test_every_job_has_a_schedule_and_an_evidence_rule():
     assert JOBS, "job table must not be empty"
     for name, spec in JOBS.items():
         assert spec.get("cron"), name
-        assert spec.get("source"), name
+        assert spec.get("sources") or spec.get("source"), name
         missed_runs(spec["cron"], last_seen=None, now=T("2026-10-20 12:00"))
 
 
@@ -354,3 +354,40 @@ def test_non_keyword_pulls_are_not_this_lanes_business(tmp_path):
     assert sc.unjudged_pulls(raw_dir=tmp_path / "raw",
                              archive_dir=tmp_path / "arch",
                              skips_path=tmp_path / "skips.json") == []
+
+
+# --- a job ran if ANY of its lanes ran ------------------------------------------
+# 2026-12-05: catch-up reported Friday's evening scan as missed. It had run --
+# X mentions and TikTok were pulled and watermarked -- but it deliberately
+# skipped re-pulling linkedin-mentions, pulled nine hours earlier, and the job
+# was keyed on that one lane. The mirror of the comment-archive bug, where a
+# shallower lane advanced a clock it did not own.
+
+def test_a_job_that_skipped_one_lane_still_ran(monkeypatch):
+    import scan_catchup as sc
+    local = dt.timezone(dt.timedelta(hours=-8))
+    marks = {"linkedin-mentions": dt.datetime(2026, 12, 4, 8, 51, tzinfo=local),
+             "twitter-mentions": dt.datetime(2026, 12, 4, 18, 33, tzinfo=local)}
+    monkeypatch.setattr(sc, "read_watermark",
+                        lambda s: marks[s].astimezone(UTC).isoformat().replace("+00:00", "Z") if s in marks else None)
+    jobs = {"evening-scan": {"cron": "3 18 * * *", "sources": ["linkedin-mentions", "twitter-mentions"],
+                             "label": "Evening"}}
+    assert sc.overdue(now=dt.datetime(2026, 12, 5, 9, 0, tzinfo=local), jobs=jobs, tz=local) == []
+
+
+def test_a_job_none_of_whose_lanes_ran_is_owed(monkeypatch):
+    import scan_catchup as sc
+    local = dt.timezone(dt.timedelta(hours=-8))
+    old = dt.datetime(2026, 12, 3, 18, 30, tzinfo=local).astimezone(UTC).isoformat().replace("+00:00", "Z")
+    monkeypatch.setattr(sc, "read_watermark", lambda s: old)
+    jobs = {"evening-scan": {"cron": "3 18 * * *", "sources": ["linkedin-mentions", "twitter-mentions"],
+                             "label": "Evening"}}
+    rows = sc.overdue(now=dt.datetime(2026, 12, 5, 9, 0, tzinfo=local), jobs=jobs, tz=local)
+    assert [r["job"] for r in rows] == ["evening-scan"]
+
+
+def test_every_lane_a_scan_prompt_watermarks_is_listed_for_its_job():
+    import scan_catchup as sc
+    assert set(sc.JOBS["evening-scan"]["sources"]) == {"linkedin-mentions", "twitter-mentions", "tiktok"}
+    assert set(sc.JOBS["morning-scan"]["sources"]) == {"linkedin-keyword", "linkedin-keyword-bare",
+                                                       "twitter-keyword", "youtube"}
