@@ -94,7 +94,7 @@ def test_an_undrawable_comment_is_skipped_not_fatal(tmp_path, monkeypatch):
     # one such comment must not crash the whole run.
     import subprocess
     def boom(cmd, **kw):
-        raise subprocess.CalledProcessError(1, cmd, stderr=b"Undrawable: the card fonts cannot draw")
+        raise subprocess.CalledProcessError(1, cmd, stderr=b"Undrawable: text layout failed")
     monkeypatch.setattr(gcc.subprocess, "run", boom)
     rec = {"identifier": "comment:1", "author": {"name": "A"}, "text": "ความเชื่อ", "pull_quote": "ความเชื่อ",
            "platform": "linkedin", "permalink": "https://www.linkedin.com/posts/a-activity-1-x"}

@@ -111,10 +111,16 @@ def render_ig(entry: dict, out_path) -> Path:
     title = entry.get("attribution_title") or ""
     url = entry.get("source_url") or ""
     host = _domain(url)
-    # Refuse BEFORE drawing: this card is posted publicly (2026-12-08).
-    from lib.glyphs import require_drawable
-    require_drawable(str(out_path.name), [(quote, ImageFont.truetype(str(FONTS / "CormorantGaramond-Italic.ttf"), 40)),
-                                          (f"{name} {title}", ImageFont.truetype(str(FONTS / "DMSans-Regular.ttf"), 22))])
+    # Text the bundled faces lack goes through Pango instead of being drawn as
+    # boxes (2026-12-08). This card is posted publicly. Latin never takes it.
+    from lib.glyphs import uncovered
+    from lib.text_layout import fit_text_block, is_rtl, quote_family, text_block
+    quote_needs_layout = bool(uncovered(quote, _font("CormorantGaramond-Italic.ttf", 40)))
+    name_needs_layout = bool(uncovered(name, _font("DMSans-Bold.ttf", 34)))
+    title_needs_layout = bool(uncovered(title, _font("DMSans-Regular.ttf", 24)))
+
+    def paste(block, x, y):
+        img.paste(block, (int(x), int(y)), block)
 
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img, "RGBA")
@@ -137,25 +143,46 @@ def render_ig(entry: dict, out_path) -> Path:
 
     quote_text_x = cx0 + QUOTE_INDENT
     quote_max_w = cx1 - quote_text_x
-    font_q, lines, line_h = _fit_quote(quote, draw, quote_max_w, quote_box_h)
-    total_q_h = line_h * len(lines)
-    qy = cy0 + max(0, (quote_box_h - total_q_h) // 2)
+    if quote_needs_layout:
+        quote = " ".join(quote.split())
+        block = fit_text_block(quote, family=quote_family(quote, "Georgia"),
+                               sizes=(72, 64, 58, 52, 48, 44, 40, 36, 32, 28, 25),
+                               width=quote_max_w, max_height=quote_box_h, color=INK, line_ratio=1.32)
+        qy = cy0 + max(0, (quote_box_h - block.height) // 2)
+        if is_rtl(quote):
+            draw.rectangle((cx1 - RULE_WIDTH, qy, cx1, qy + block.height), fill=RULE)
+            paste(block, cx1 - QUOTE_INDENT - block.width, qy)
+        else:
+            draw.rectangle((cx0, qy, cx0 + RULE_WIDTH, qy + block.height), fill=RULE)
+            paste(block, quote_text_x, qy)
+    else:
+        font_q, lines, line_h = _fit_quote(quote, draw, quote_max_w, quote_box_h)
+        total_q_h = line_h * len(lines)
+        qy = cy0 + max(0, (quote_box_h - total_q_h) // 2)
 
-    draw.rectangle((cx0, qy, cx0 + RULE_WIDTH, qy + total_q_h), fill=RULE)
+        draw.rectangle((cx0, qy, cx0 + RULE_WIDTH, qy + total_q_h), fill=RULE)
 
-    y = qy
-    for line in lines:
-        draw.text((quote_text_x, y), line, fill=INK, font=font_q)
-        y += line_h
+        y = qy
+        for line in lines:
+            draw.text((quote_text_x, y), line, fill=INK, font=font_q)
+            y += line_h
 
     ay = cy1 - attr_h + 30
     font_name = _font("DMSans-Bold.ttf", 34)
     font_title = _font("DMSans-Regular.ttf", 24)
     font_src = _font("DMSans-Regular.ttf", 22)
 
-    draw.text((cx0, ay), name, fill=INK, font=font_name)
+    if name_needs_layout:
+        paste(text_block(name, family="Helvetica Neue Bold", size=34, width=cx1 - cx0, color=INK), cx0, ay)
+    else:
+        draw.text((cx0, ay), name, fill=INK, font=font_name)
     ay += 46
-    if title:
+    if title and title_needs_layout:
+        block = fit_text_block(title, family="Helvetica Neue", sizes=(24, 22, 20), width=cx1 - cx0,
+                               max_height=96, color=INK_MUTED, line_ratio=1.3)
+        paste(block, cx0, ay)
+        ay += max(32, block.height)
+    elif title:
         for tl in _wrap(title, font_title, cx1 - cx0, draw)[:3]:
             draw.text((cx0, ay), tl, fill=INK_MUTED, font=font_title)
             ay += 32

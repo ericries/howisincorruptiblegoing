@@ -74,11 +74,9 @@ def test_watermark_area_has_rendered_content(tmp_path):
 
 # The Instagram card draws in the same fonts as the quote card and is posted
 # publicly by the cross-posting tooling, so a box-filled card would go out to
-# followers. Same check, same shared implementation (lib/glyphs.py).
-def test_render_ig_refuses_a_quote_its_fonts_cannot_draw(tmp_path):
-    from lib.glyphs import Undrawable
+# followers. It draws such text through the same layout engine as the quote card.
+def test_render_ig_draws_a_quote_its_fonts_cannot(tmp_path):
     out = tmp_path / "ig.png"
-    with pytest.raises(Undrawable):
-        render_ig({"blockquote": "ความเชื่อไม่เหมือนศรัทธา", "attribution": "x",
-                   "source_url": "https://x.com/a/status/1"}, out)
-    assert not out.exists()
+    render_ig({"blockquote": "ความเชื่อไม่เหมือนศรัทธา", "attribution": "אור מנור",
+               "source_url": "https://x.com/a/status/1"}, out)
+    assert out.exists()

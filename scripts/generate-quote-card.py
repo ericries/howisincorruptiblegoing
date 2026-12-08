@@ -152,16 +152,29 @@ def attribution_lines(d: dict) -> tuple[str, str]:
     return strip_emoji(name), strip_emoji(title)
 
 
-from lib.glyphs import Undrawable, uncovered, require_drawable  # noqa: E402 -- one implementation
+from lib.glyphs import Undrawable, uncovered  # noqa: E402,F401 -- one implementation
+from lib.text_layout import fit_text_block, is_rtl, quote_family, text_block  # noqa: E402
+
+# Faces for text the bundled fonts lack. Pango falls back per character from
+# these to whatever system font carries the script (lib/text_layout.py).
+FALLBACK_QUOTE = "Georgia"   # italic where the script has one: quote_family()
+FALLBACK_SANS = "Helvetica Neue"
+FALLBACK_SANS_BOLD = "Helvetica Neue Bold"
+
+
+def _paste(img, block, x, y):
+    img.paste(block, (int(x), int(y)), block)
 
 
 def render(entry_path: Path, out_path: Path):
     d = json.loads(entry_path.read_text())
     quote = smart_quotes(d.get("blockquote", "")).strip()
     name, title = attribution_lines(d)
-    # Refuse BEFORE drawing anything: no card is better than a card of boxes.
-    require_drawable(entry_path.name, [(strip_emoji(quote), load_font("CormorantGaramond-Italic.ttf", 40)),
-                                       (f"{name} {title}", load_font("DMSans-Regular.ttf", 22))])
+    # Text the bundled faces lack goes through Pango (shaping, bidi, fallback)
+    # instead of being drawn as boxes. Latin text never takes this path.
+    quote_needs_layout = bool(uncovered(quote, load_font("CormorantGaramond-Italic.ttf", 40)))
+    name_needs_layout = bool(uncovered(name, load_font("DMSans-Bold.ttf", 30)))
+    title_needs_layout = bool(uncovered(title, load_font("DMSans-Regular.ttf", 22)))
     url = d.get("source_url") or ""
     host = domain_of(url)
 
@@ -191,29 +204,53 @@ def render(entry_path: Path, out_path: Path):
     # Render quote (fit to box)
     quote_text_x = cx0 + QUOTE_INDENT
     quote_max_w = cx1 - quote_text_x
-    font_q, lines, line_h = fit_quote(quote, draw, quote_max_w, quote_box_h)
-    total_q_h = line_h * len(lines)
-    # Vertically center the quote within its box
-    qy = cy0 + max(0, (quote_box_h - total_q_h) // 2)
+    if quote_needs_layout:
+        # Same whitespace rule as the Latin path, whose wrap() splits on it.
+        quote = " ".join(quote.split())
+        ladder = (POSTER_SIZES + SIZES) if len(quote) <= POSTER_MAX_CHARS else SIZES
+        block = fit_text_block(quote, family=quote_family(quote, FALLBACK_QUOTE), sizes=ladder,
+                               width=quote_max_w, max_height=quote_box_h, color=INK)
+        total_q_h = block.height
+        qy = cy0 + max(0, (quote_box_h - total_q_h) // 2)
+        if is_rtl(quote):
+            # Right-to-left reads from the right: the rule and the text mirror.
+            draw.rectangle((cx1 - RULE_WIDTH, qy, cx1, qy + total_q_h), fill=RULE_QUOTE)
+            _paste(img, block, cx1 - QUOTE_INDENT - block.width, qy)
+        else:
+            draw.rectangle((cx0, qy, cx0 + RULE_WIDTH, qy + total_q_h), fill=RULE_QUOTE)
+            _paste(img, block, quote_text_x, qy)
+    else:
+        font_q, lines, line_h = fit_quote(quote, draw, quote_max_w, quote_box_h)
+        total_q_h = line_h * len(lines)
+        # Vertically center the quote within its box
+        qy = cy0 + max(0, (quote_box_h - total_q_h) // 2)
 
-    # Left blue rule next to the quote — only as tall as the quote itself
-    rule_y0 = qy
-    rule_y1 = qy + total_q_h
-    draw.rectangle((cx0, rule_y0, cx0 + RULE_WIDTH, rule_y1), fill=RULE_QUOTE)
+        # Left blue rule next to the quote — only as tall as the quote itself
+        rule_y0 = qy
+        rule_y1 = qy + total_q_h
+        draw.rectangle((cx0, rule_y0, cx0 + RULE_WIDTH, rule_y1), fill=RULE_QUOTE)
 
-    # Draw quote lines
-    for line in lines:
-        draw.text((quote_text_x, qy), line, fill=INK, font=font_q)
-        qy += line_h
+        # Draw quote lines
+        for line in lines:
+            draw.text((quote_text_x, qy), line, fill=INK, font=font_q)
+            qy += line_h
 
     # Attribution: name + title + source link
     ay = cy1 - attr_h + 30
     font_name = load_font("DMSans-Bold.ttf", 30)
     font_title = load_font("DMSans-Regular.ttf", 22)
     font_src = load_font("DMSans-Regular.ttf", 20)
-    draw.text((cx0, ay), name, fill=INK, font=font_name)
+    if name_needs_layout:
+        _paste(img, text_block(name, family=FALLBACK_SANS_BOLD, size=30, width=cx1 - cx0, color=INK), cx0, ay)
+    else:
+        draw.text((cx0, ay), name, fill=INK, font=font_name)
     ay += 40
-    if title:
+    if title and title_needs_layout:
+        block = fit_text_block(title, family=FALLBACK_SANS, sizes=(22, 20, 18), width=cx1 - cx0,
+                               max_height=60, color=INK_MUTED, line_ratio=1.3)
+        _paste(img, block, cx0, ay)
+        ay += max(30, block.height)
+    elif title:
         # Wrap title if long
         title_lines = wrap(title, font_title, cx1 - cx0, draw)
         for tl in title_lines[:2]:  # cap at 2 lines
@@ -250,7 +287,7 @@ def main():
     entry_id = json.loads(entry_path.read_text())["id"]
     out_path = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "public/images/cards" / f"{entry_id}.png"
     p = render(entry_path, out_path)
-    print(p.relative_to(ROOT))
+    print(p.relative_to(ROOT) if p.is_relative_to(ROOT) else p)
 
 if __name__ == "__main__":
     main()

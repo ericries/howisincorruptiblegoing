@@ -3,7 +3,8 @@
 2026-12-08: the @sxicex quote card drew every Thai character as a "NO GLYPH"
 box, and an audit found four more (Ukrainian, Chinese, Hebrew, Persian), some
 live since August. Cards are entry images and social posts, so a box-filled
-card is a public garble. Every generator checks with this before drawing.
+card is a public garble. Every generator checks with this before drawing,
+and sends text the bundled faces lack through lib/text_layout.py instead.
 """
 
 from __future__ import annotations
@@ -12,7 +13,7 @@ _NO_SUCH_CHAR = "\U0010FFFD"   # private-use; no font carries it
 
 
 class Undrawable(ValueError):
-    """The bundled fonts cannot draw this text; a card would show boxes."""
+    """No card can be drawn for this text (the layout helper failed or is missing)."""
 
 
 def uncovered(text: str, font) -> list[str]:
@@ -31,10 +32,3 @@ def uncovered(text: str, font) -> list[str]:
         if (m.size, bytes(m)) == sig:
             out.append(ch)
     return out
-
-
-def require_drawable(where: str, pairs) -> None:
-    """Raise Undrawable if any (text, font) pair has an uncovered character."""
-    bad = sorted({ch for text, font in pairs for ch in uncovered(text or "", font)})
-    if bad:
-        raise Undrawable(f"{where}: the card fonts cannot draw {''.join(bad)[:40]!r}")

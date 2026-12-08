@@ -148,13 +148,71 @@ def test_thai_text_is_reported_as_uncovered():
     assert "ใ" in gqc.uncovered("Beyond Belief เป็น Top ของหนังสือ 1 ใน 3", font)
 
 
-def test_render_refuses_a_quote_it_cannot_draw(tmp_path):
+
+
+# --- 2026-12-08, second half: draw them properly instead of refusing ---------------
+# The quote goes through Pango (lib/text_layout) only when the card fonts lack a
+# character, so every existing Latin card is drawn exactly as before.
+
+def _entry(tmp_path, quote, **kw):
     import json
-    import pytest
     e = tmp_path / "e.json"
-    e.write_text(json.dumps({"id": "e", "blockquote": "ความเชื่อไม่เหมือนศรัทธา",
-                             "attribution": "x", "source_url": "https://x.com/a/status/1"}))
+    e.write_text(json.dumps({"id": "e", "blockquote": quote, "attribution": kw.get("name", "x"),
+                             "attribution_title": kw.get("title", ""),
+                             "source_url": "https://x.com/a/status/1"}))
+    return e
+
+
+def _cx():
+    left = gqc.PAD_OUT + gqc.CARD_PAD_X
+    return left, gqc.W - gqc.PAD_OUT - gqc.CARD_PAD_X
+
+
+def _rule_rows(img, x):
+    top = gqc.PAD_OUT + gqc.TOP_RULE_HEIGHT + 10   # below the card's own top rule
+    return [y for y in range(top, img.height) if img.getpixel((x, y))[:3] == gqc.RULE_QUOTE]
+
+
+def test_render_draws_a_thai_quote_with_its_rule_on_the_left(tmp_path):
     out = tmp_path / "card.png"
-    with pytest.raises(gqc.Undrawable):
-        gqc.render(e, out)
-    assert not out.exists()
+    gqc.render(_entry(tmp_path, "ความเชื่อไม่เหมือนศรัทธา ความเชื่อเปลี่ยนได้ถ้ามี Evidences"), out)
+    img = Image.open(out).convert("RGB")
+    left, right = _cx()
+    assert _rule_rows(img, left + 2), "LTR quote keeps its rule on the left"
+    assert not _rule_rows(img, right - 2)
+
+
+def test_render_mirrors_the_rule_for_a_hebrew_quote(tmp_path):
+    out = tmp_path / "card.png"
+    gqc.render(_entry(tmp_path, "מה קורה לארגון אחרי שהוא מצליח?"), out)
+    img = Image.open(out).convert("RGB")
+    left, right = _cx()
+    assert _rule_rows(img, right - 2), "RTL quote puts its rule on the right"
+    assert not _rule_rows(img, left + 2)
+
+
+def test_render_draws_a_non_latin_name(tmp_path):
+    out = tmp_path / "card.png"
+    gqc.render(_entry(tmp_path, "A plain English quote.", name="אור מנור", title="מייסדת"), out)
+    assert out.exists()
+
+
+def test_latin_cards_never_touch_the_fallback(tmp_path, monkeypatch):
+    def boom(*a, **k):
+        raise AssertionError("Latin text must render through Pillow, unchanged")
+    monkeypatch.setattr(gqc, "fit_text_block", boom)
+    monkeypatch.setattr(gqc, "text_block", boom)
+    gqc.render(_entry(tmp_path, "Purpose is not a slogan — it's a structure.",
+                      name="Jane Doe", title="Founder"), tmp_path / "c.png")
+
+
+def test_fallback_quote_is_collapsed_like_a_latin_one(tmp_path, monkeypatch):
+    seen = {}
+    real = gqc.fit_text_block
+    def spy(text, **kw):
+        seen["text"], seen["family"] = text, kw["family"]
+        return real(text, **kw)
+    monkeypatch.setattr(gqc, "fit_text_block", spy)
+    gqc.render(_entry(tmp_path, "อีก 2 หนังสือ คือ\n\n📕Incorruptible by Eric Ries"), tmp_path / "c.png")
+    assert seen["text"] == "อีก 2 หนังสือ คือ Incorruptible by Eric Ries"
+    assert "Italic" not in seen["family"]

@@ -221,8 +221,8 @@ def render_card(record: dict, date_str: str, out_dir: Path) -> Path:
             check=True, capture_output=True,
         )
     except subprocess.CalledProcessError:
-        # The generator refuses text its fonts cannot draw (2026-12-08). One
-        # such comment must not stop the run; it simply gets no card.
+        # A failed render (e.g. the text layout helper erroring, see
+        # lib/text_layout.py) must not stop the run; that comment gets no card.
         return None
     finally:
         tmp_path.unlink(missing_ok=True)
@@ -278,7 +278,7 @@ def main() -> int:
         p = render_card(r, date_str, out_dir)
         author = (r.get("author") or {}).get("name", "?")
         if p is None:
-            print(f"  ✗ {author:40}  no card: the fonts cannot draw this text")
+            print(f"  ✗ {author:40}  no card: the render failed")
             continue
         likes = r.get("likes", 0) or 0
         low = " [LOW]" if r.get("low_confidence") else ""
