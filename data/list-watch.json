@@ -1,0 +1,30 @@
+{
+  "season": {"from": "11-01", "to": "01-31"},
+  "indexes": [
+    {"id": "globe-schachter", "curator": "The Globe and Mail (Harvey Schachter)",
+     "url": "https://www.theglobeandmail.com/authors/harvey-schachter/",
+     "link_pattern": "best-(business|management)-book"},
+    {"id": "porchlight-lists", "curator": "Porchlight Book Company (book lists)",
+     "url": "https://www.porchlightbooks.com/blogs/book-lists",
+     "link_pattern": "/blogs/book-lists/[^?\"]+"},
+    {"id": "porchlight-awards", "curator": "Porchlight Business Book Awards",
+     "url": "https://www.porchlightbooks.com/blogs/news",
+     "link_pattern": "/blogs/news/[^?\"]*(best|20\\d\\d|award|year)"},
+    {"id": "goodreads-choice", "curator": "Goodreads Choice Awards",
+     "url": "https://www.goodreads.com/choiceawards/best-books-2026",
+     "link_pattern": "/choiceawards/[^?\"]*nonfiction[^?\"]*2026"}
+  ],
+  "news_queries": [
+    "\"best business books\" 2026",
+    "\"best books of 2026\" business",
+    "\"best management books\" 2026",
+    "\"best leadership books\" 2026"
+  ],
+  "not_watched": [
+    {"curator": "Financial Times", "why": "403 to plain HTTP; shipped 2026-11-18"},
+    {"curator": "Inc. / Fast Company / Bloomberg", "why": "403 to plain HTTP; headlines lane only"},
+    {"curator": "Washington Post / Forbes", "why": "no readable list index; headlines lane only"},
+    {"curator": "Thinkers50 / Next Big Idea Club / strategy+business", "why": "lists render by JavaScript"},
+    {"curator": "Amazon / Barnes & Noble editors' picks", "why": "per-request pages; shipped B&N 2026-10-23"}
+  ]
+}

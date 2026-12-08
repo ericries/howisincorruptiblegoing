@@ -1,0 +1,55 @@
+{
+  "checked": {
+    "https://www.goodreads.com/choiceawards/readers-favorite-nonfiction-books-2026": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "goodreads-choice"
+    },
+    "https://www.porchlightbooks.com/blogs/book-lists/books-for-the-holidays": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-lists"
+    },
+    "https://www.porchlightbooks.com/blogs/book-lists/independence-day": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-lists"
+    },
+    "https://www.porchlightbooks.com/blogs/book-lists/lgbtqia-books": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-lists"
+    },
+    "https://www.porchlightbooks.com/blogs/book-lists/soccer": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-lists"
+    },
+    "https://www.porchlightbooks.com/blogs/book-lists/winter-lists": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-lists"
+    },
+    "https://www.porchlightbooks.com/blogs/news/2025-jack-covert-award-lynn-goldberg-camille-mcduffie": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-awards"
+    },
+    "https://www.porchlightbooks.com/blogs/news/category-winners-2025-porchlight-business-book-awards": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-awards"
+    },
+    "https://www.porchlightbooks.com/blogs/news/the-2026-porchlight-business-book-awards-call-for-entries": {
+      "at": "2026-12-08",
+      "hit": false,
+      "source": "porchlight-awards"
+    },
+    "https://www.theglobeandmail.com/business/careers/management/article-jim-collinss-illuminating-look-at-careers-is-the-best-business-book-of/": {
+      "at": "2026-12-08",
+      "hit": true,
+      "source": "globe-schachter"
+    }
+  },
+  "headlines": {}
+}

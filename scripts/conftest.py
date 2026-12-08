@@ -34,6 +34,7 @@ LIVE = [
     REPO / "data" / "cron-roll-log.json",
     REPO / "data" / "archive" / ".linkedin-capture-attempts.json",
     REPO / "data" / "archive" / ".linkedin-batch-pending.json",
+    REPO / "data" / "list-watch-seen.json",
 ]
 
 
