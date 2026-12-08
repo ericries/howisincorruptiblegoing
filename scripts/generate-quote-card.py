@@ -152,10 +152,16 @@ def attribution_lines(d: dict) -> tuple[str, str]:
     return strip_emoji(name), strip_emoji(title)
 
 
+from lib.glyphs import Undrawable, uncovered, require_drawable  # noqa: E402 -- one implementation
+
+
 def render(entry_path: Path, out_path: Path):
     d = json.loads(entry_path.read_text())
     quote = smart_quotes(d.get("blockquote", "")).strip()
     name, title = attribution_lines(d)
+    # Refuse BEFORE drawing anything: no card is better than a card of boxes.
+    require_drawable(entry_path.name, [(strip_emoji(quote), load_font("CormorantGaramond-Italic.ttf", 40)),
+                                       (f"{name} {title}", load_font("DMSans-Regular.ttf", 22))])
     url = d.get("source_url") or ""
     host = domain_of(url)
 

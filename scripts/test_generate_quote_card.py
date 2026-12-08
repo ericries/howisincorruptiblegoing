@@ -130,3 +130,31 @@ def test_long_quote_still_fits_inside_the_box():
     size, lines = _fit(long_quote)
     assert size <= 62
     assert int(size * 1.35) * len(lines) <= 560
+
+
+# --- a card must never draw a box where a character should be ---------------------
+# 2026-12-08: the @sxicex entry's card drew every Thai character, and its 📕,
+# as a "NO GLYPH" box. The card is the entry's image AND its social preview,
+# so every share showed it garbled. strip_emoji knew about emoji; nothing knew
+# about scripts the bundled fonts do not carry.
+
+def test_latin_text_is_fully_covered():
+    font = gqc.load_font("CormorantGaramond-Italic.ttf", 40)
+    assert gqc.uncovered("Purpose is not a slogan — it's a structure.", font) == []
+
+
+def test_thai_text_is_reported_as_uncovered():
+    font = gqc.load_font("CormorantGaramond-Italic.ttf", 40)
+    assert "ใ" in gqc.uncovered("Beyond Belief เป็น Top ของหนังสือ 1 ใน 3", font)
+
+
+def test_render_refuses_a_quote_it_cannot_draw(tmp_path):
+    import json
+    import pytest
+    e = tmp_path / "e.json"
+    e.write_text(json.dumps({"id": "e", "blockquote": "ความเชื่อไม่เหมือนศรัทธา",
+                             "attribution": "x", "source_url": "https://x.com/a/status/1"}))
+    out = tmp_path / "card.png"
+    with pytest.raises(gqc.Undrawable):
+        gqc.render(e, out)
+    assert not out.exists()

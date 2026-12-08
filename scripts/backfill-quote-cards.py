@@ -40,7 +40,7 @@ def is_eligible(d: dict) -> bool:
 def main() -> int:
     target_ids = set(sys.argv[1:])
     files = sorted(ENTRIES.glob("*.json"))
-    generated, skipped = [], 0
+    generated, skipped, undrawable = [], 0, []
     for f in files:
         d = json.loads(f.read_text())
         if target_ids and d["id"] not in target_ids:
@@ -49,15 +49,24 @@ def main() -> int:
             skipped += 1
             continue
         out = CARDS / f"{d['id']}.png"
-        subprocess.run(
-            ["python3", str(GENERATOR), str(f), str(out)],
-            check=True, capture_output=True,
-        )
+        try:
+            subprocess.run(
+                ["python3", str(GENERATOR), str(f), str(out)],
+                check=True, capture_output=True,
+            )
+        except subprocess.CalledProcessError as err:
+            # The generator refuses a quote its fonts cannot draw (2026-12-08);
+            # one such entry must not stop the rest. It keeps no card.
+            why = (err.stderr or b"").decode(errors="replace").strip().splitlines()[-1:] or ["failed"]
+            print(f"  ✗ {d['id']}: no card -- {why[0][:120]}")
+            undrawable.append(d["id"])
+            continue
         d["image"] = f"/images/cards/{d['id']}.png"
         f.write_text(json.dumps(d, indent=2) + "\n")
         generated.append(d["id"])
         print(f"  ✓ {d['id']}")
-    print(f"\nGenerated {len(generated)} card(s); skipped {skipped} (already-imaged / ineligible).")
+    print(f"\nGenerated {len(generated)} card(s); skipped {skipped} (already-imaged / ineligible)"
+          + (f"; {len(undrawable)} undrawable, given no card." if undrawable else "."))
     return 0
 
 if __name__ == "__main__":

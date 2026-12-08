@@ -111,6 +111,10 @@ def render_ig(entry: dict, out_path) -> Path:
     title = entry.get("attribution_title") or ""
     url = entry.get("source_url") or ""
     host = _domain(url)
+    # Refuse BEFORE drawing: this card is posted publicly (2026-12-08).
+    from lib.glyphs import require_drawable
+    require_drawable(str(out_path.name), [(quote, ImageFont.truetype(str(FONTS / "CormorantGaramond-Italic.ttf"), 40)),
+                                          (f"{name} {title}", ImageFont.truetype(str(FONTS / "DMSans-Regular.ttf"), 22))])
 
     img = Image.new("RGB", (W, H), BG)
     draw = ImageDraw.Draw(img, "RGBA")

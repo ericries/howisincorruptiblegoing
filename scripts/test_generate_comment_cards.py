@@ -87,3 +87,15 @@ def test_a_single_quote_keeps_the_plain_name_filename():
     # Don't churn the 40 days of existing cards: one comment from a person on a
     # day should still render as <date>-<name>.png.
     assert gcc.card_filename("2026-10-20", record(), only_one=True) == "2026-10-20-kevin-payne.png"
+
+
+def test_an_undrawable_comment_is_skipped_not_fatal(tmp_path, monkeypatch):
+    # generate-quote-card refuses text its fonts cannot draw (2026-12-08);
+    # one such comment must not crash the whole run.
+    import subprocess
+    def boom(cmd, **kw):
+        raise subprocess.CalledProcessError(1, cmd, stderr=b"Undrawable: the card fonts cannot draw")
+    monkeypatch.setattr(gcc.subprocess, "run", boom)
+    rec = {"identifier": "comment:1", "author": {"name": "A"}, "text": "ความเชื่อ", "pull_quote": "ความเชื่อ",
+           "platform": "linkedin", "permalink": "https://www.linkedin.com/posts/a-activity-1-x"}
+    assert gcc.render_card(rec, "2026-12-08", tmp_path) is None
