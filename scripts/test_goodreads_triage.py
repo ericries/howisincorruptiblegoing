@@ -63,3 +63,28 @@ def test_declining_writes_the_ledger(tmp_path, monkeypatch):
     gt.decline("kca://review:goodreads/9", reason="critical again", url="https://x/9", on="2026-12-14")
     data = json.loads((tmp_path / "declines.json").read_text())
     assert data["kca://review:goodreads/9"]["reason"] == "critical"   # first verdict stands
+
+
+# --- the replacement actor's flat shape ------------------------------------------
+# easyapi/goodreads-review-scraper broke on 2026-12-07 (exit 91, zero requests)
+# after its author updated it. tortuga/goodreads-scraper replaces it. Its rows
+# are flat, but its reviewKcaId is the same kca:// id, so the decline ledger
+# and dedup carry over unchanged.
+
+TORTUGA = {"type": "review", "reviewId": "8646862188",
+           "reviewKcaId": "kca://review:goodreads/amzn1.gr.review:goodreads.v1.AANsSQOkUFVJBHH-_Q",
+           "url": "https://www.goodreads.com/review/show/8646862188", "rating": "4",
+           "text": "A useful book.", "reviewerName": "Ufuk Safak",
+           "reviewer": {"displayName": "Ufuk Safak", "reviewsCount": 19, "followersCount": 0}}
+
+
+def test_the_replacement_actors_rows_parse():
+    r = gt._parse(TORTUGA)
+    assert (r.review_id, r.url, r.name, r.rating, r.reviews, r.followers) == (
+        TORTUGA["reviewKcaId"], TORTUGA["url"], "Ufuk Safak", "4", 19, 0)
+
+
+def test_a_decline_recorded_under_the_old_actor_still_holds():
+    out = gt.triage([TORTUGA], shipped_urls=set(), shipped_names=set(),
+                    declined={TORTUGA["reviewKcaId"]: {"reason": "thin", "on": "2026-11-30"}})
+    assert out[0].status == "declined"

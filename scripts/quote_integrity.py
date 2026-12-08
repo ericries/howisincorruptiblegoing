@@ -292,6 +292,11 @@ def _url_key(u: str | None) -> str:
     m = _LI_ACTIVITY_RE.search(u)
     if m:
         return f"linkedin.com/activity/{m.group(1)}"
+    # share and ugcPost ids are identities too, in both the /posts/<slug>
+    # form and the /feed/update/urn:li:<kind>:<id>/ form (2026-12-08).
+    m = re.search(r"linkedin\.com/.*?(share|ugcpost)[-:](\d+)", u, re.IGNORECASE)
+    if m:
+        return f"linkedin.com/{m.group(1).lower()}/{m.group(2)}"
     m = _X_STATUS_KEY_RE.search(u)
     if m:
         return f"x.com/status/{m.group(1)}"

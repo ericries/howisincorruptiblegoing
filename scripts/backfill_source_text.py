@@ -284,9 +284,11 @@ def index_dataset(data) -> dict[str, tuple[str, str | None]]:
     """url key -> (longest text, author headline) for every post-like node."""
     idx: dict[str, tuple[str, str | None]] = {}
     for node in _walk(data):
-        u = next((node[k] for k in URL_FIELDS
-                  if isinstance(node.get(k), str) and node[k].startswith("http")), None)
-        if not u:
+        # Every url the node carries, inputUrl included: LinkedIn answers a
+        # share/ugcPost request with a different activity id in `url`.
+        us = [node[k] for k in (*URL_FIELDS, "inputUrl")
+              if isinstance(node.get(k), str) and node[k].startswith("http")]
+        if not us:
             continue
         text = max((node.get(k) or "" for k in TEXT_FIELDS), key=len)
         if len(text) < 40:
@@ -294,9 +296,10 @@ def index_dataset(data) -> dict[str, tuple[str, str | None]]:
         author = node.get("author") if isinstance(node.get("author"), dict) else {}
         headline = (author.get("info") or author.get("headline") or author.get("occupation")
                     or author.get("description") or None)
-        key = _url_key(u)
-        if key not in idx or len(text) > len(idx[key][0]):
-            idx[key] = (text, headline)
+        for u in us:
+            key = _url_key(u)
+            if key not in idx or len(text) > len(idx[key][0]):
+                idx[key] = (text, headline)
     return idx
 
 
@@ -347,6 +350,26 @@ def run_x_fxtwitter(entries: list[dict]) -> tuple[int, int, int]:
                                  backfilled=True, author_headline=headline))
         saved += 1
     return saved, skipped, failed
+
+
+# The daily LinkedIn batch remembers what it asked for and what failed, so a
+# post that will not resolve is retired after two attempts (2026-12-08).
+ATTEMPTS = SOURCE_TEXTS.parent / ".linkedin-capture-attempts.json"
+PENDING_BATCH = SOURCE_TEXTS.parent / ".linkedin-batch-pending.json"
+
+
+def next_batch(urls: list[str], attempts: dict[str, int], n: int) -> list[str]:
+    """The next n urls, skipping any that have already failed twice."""
+    return [u for u in urls if attempts.get(u, 0) < 2][:n]
+
+
+def record_attempts(pending: list[str], captured: set[str], attempts: dict[str, int]) -> dict[str, int]:
+    """Count one more failed attempt for each pending url that did not come back."""
+    out = dict(attempts)
+    for u in pending:
+        if u not in captured:
+            out[u] = out.get(u, 0) + 1
+    return out
 
 
 def linkedin_feed_url(source_url: str | None) -> str | None:
@@ -473,17 +496,29 @@ def _main() -> int:
         return 0
     if args.linkedin_batch:
         gaps = set(missing_capture(entries))
-        urls = [linkedin_feed_url(e.get("source_url")) for e in entries
-                if e.get("id") in gaps and route_for(e) == "apify:linkedin"]
-        urls = [u for u in urls if u]
-        print(json.dumps(urls[: args.linkedin_batch]))
-        print(f"# {len(urls)} uncaptured LinkedIn posts in all", file=sys.stderr)
+        pairs = [(linkedin_feed_url(e.get("source_url")), e["id"]) for e in entries
+                 if e.get("id") in gaps and route_for(e) == "apify:linkedin"]
+        pairs = [(u, i) for u, i in pairs if u]
+        attempts = json.loads(ATTEMPTS.read_text()) if ATTEMPTS.exists() else {}
+        batch = next_batch([u for u, _ in pairs], attempts, args.linkedin_batch)
+        PENDING_BATCH.write_text(json.dumps({u: i for u, i in pairs if u in batch}, indent=1))
+        print(json.dumps(batch))
+        retired = sum(1 for u, _ in pairs if attempts.get(u, 0) >= 2)
+        print(f"# {len(pairs)} uncaptured LinkedIn posts; {retired} retired after two failed "
+              f"attempts; {len(pairs) - retired} still recoverable", file=sys.stderr)
         return 0
     if args.x:
         saved, skipped, failed = run_x_fxtwitter(entries)
         print(f"\nx: saved {saved}, rejected {skipped} as not-the-document, {failed} not found")
     if args.from_dataset:
         saved, skipped = run_from_dataset(entries, args.from_dataset, args.platform)
+        if args.platform == "linkedin" and PENDING_BATCH.exists():
+            pending = json.loads(PENDING_BATCH.read_text())
+            captured = {u for u, i in pending.items() if (SOURCE_TEXTS / f"{i}.json").exists()}
+            attempts = json.loads(ATTEMPTS.read_text()) if ATTEMPTS.exists() else {}
+            ATTEMPTS.write_text(json.dumps(record_attempts(list(pending), captured, attempts), indent=1))
+            PENDING_BATCH.unlink()
+            print(f"batch: {len(captured)}/{len(pending)} recovered; failures counted")
         print(f"\ndataset: saved {saved}, rejected {skipped} as not-the-document")
     return 0
 

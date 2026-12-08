@@ -40,7 +40,15 @@ class Review:
 
 
 def _parse(row: dict) -> Review:
-    creator = row.get("creator") or {}      # NESTED dicts, not "creator.name" keys
+    # tortuga/goodreads-scraper (since 2026-12-07): flat rows, reviewKcaId.
+    if "reviewKcaId" in row:
+        rv = row.get("reviewer") or {}
+        return Review(review_id=str(row.get("reviewKcaId") or ""), url=str(row.get("url") or ""),
+                      name=str(rv.get("displayName") or row.get("reviewerName") or ""),
+                      rating=row.get("rating"), followers=rv.get("followersCount"),
+                      reviews=rv.get("reviewsCount"), text=str(row.get("text") or ""))
+    # easyapi/goodreads-review-scraper (broken 2026-12-07): NESTED dicts.
+    creator = row.get("creator") or {}
     shelving = row.get("shelving") or {}
     return Review(review_id=str(row.get("id") or ""), url=str(shelving.get("webUrl") or ""),
                   name=str(creator.get("name") or ""), rating=row.get("rating"),

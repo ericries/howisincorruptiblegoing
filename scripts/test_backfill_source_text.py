@@ -252,3 +252,35 @@ def test_youtube_oembed_url():
     assert bst.youtube_oembed_url("https://youtu.be/nN96nUEgfsI") == \
         "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=nN96nUEgfsI&format=json"
     assert bst.youtube_oembed_url("https://x.com/a/status/1") is None
+
+
+# --- a post that will not resolve is retired, not retried forever -----------------
+# 2026-12-08: the morning batch re-offered 20 posts that had failed the day
+# before, and 17 failed again -- deleted, or not visible to anonymous readers.
+# Without a memory of attempts the daily batch would spend itself on them.
+
+def test_the_batch_skips_posts_that_failed_twice():
+    urls = ["u1", "u2", "u3"]
+    assert bst.next_batch(urls, {"u1": 2, "u2": 1}, n=5) == ["u2", "u3"]
+
+
+def test_an_attempt_that_returned_nothing_is_counted():
+    attempts = bst.record_attempts(pending=["u1", "u2"], captured={"u2"}, attempts={"u1": 1})
+    assert attempts == {"u1": 2}
+
+
+def test_share_and_ugcpost_urls_share_a_key_with_their_feed_form():
+    for kind in ("share", "ugcPost"):
+        a = bst._url_key(f"https://www.linkedin.com/posts/x_slug-{kind}-7425174453350735872-npOa/")
+        b = bst._url_key(f"https://www.linkedin.com/feed/update/urn:li:{kind}:7425174453350735872/")
+        assert a == b, kind
+
+
+def test_an_item_is_indexed_under_the_url_that_was_requested_too():
+    # LinkedIn answers a share/ugcPost request with a DIFFERENT activity id in
+    # `url`; only inputUrl ties the item to the entry that asked for it.
+    data = [{"url": "https://www.linkedin.com/posts/a-activity-999-x",
+             "inputUrl": "https://www.linkedin.com/feed/update/urn:li:share:123/",
+             "text": "A post long enough to be the document, about governance and mission."}]
+    idx = bst.index_dataset(data)
+    assert bst._url_key("https://www.linkedin.com/posts/b-share-123-y") in idx
