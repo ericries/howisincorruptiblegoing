@@ -61,6 +61,7 @@ place to look is the curator's page, not the conversation about it.
 
 ## Open items
 
-- The NOT WATCHED curators are reachable only by hand or through the Apify
-  fetcher. Give scripts an Apify token? That is Eric's call: it puts a
-  credential on disk in the repo's environment.
+- Eric approved the Apify route the same day. Fast Company and Thinkers50 are
+  now read through apify/web-fetch with a per-run budget (`2b62fb8`). They
+  report NEEDS APIFY_TOKEN until the token is in the repo's gitignored
+  `.env`, which Eric adds himself so it never passes through a session.
