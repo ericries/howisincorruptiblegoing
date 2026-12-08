@@ -13,7 +13,7 @@
     "financial-gravity",
     "accelerator"
   ],
-  "blockquote": "what we do at the Conscious Venture Lab is give leaders the tools to think differently about business and understand how to withstand the torque-steer of what Eric Ries calls \u201cfinancial gravity\u201d. Those forces that act on businesses and leaders and drive them to abandon values.",
+  "blockquote": "what we do at the Conscious Venture Lab is give leaders the tools to think differently about business and understand how to withstand the torque-steer of what Eric Ries calls “financial gravity”. Those forces that act on businesses and leaders and drive them to abandon values.",
   "blockquote_source": "Jeff Cherry on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/jeffcherry26_if-ever-there-was-a-compelling-argument-for-activity-7534665214089289730-hVXv",
   "source_urls": [],
@@ -21,7 +21,8 @@
   "image": "/images/cards/2026-12-05-jeff-cherry-tools-to-withstand-financial-gravity.png",
   "attribution_image": "/images/people/jeff-cherry.jpg",
   "type_metadata": {
-    "audience": "10 reactions on LinkedIn"
+    "audience": "10 reactions on LinkedIn",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,
