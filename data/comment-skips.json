@@ -8476,5 +8476,23 @@
     "url": "https://www.linkedin.com/posts/bongani-toriro-480386453_if-this-could-be-a-blueprint-to-any-journalists-activity-7535680807907061760-gm0y",
     "reason": "word collision: 'incorruptible' in a religious, political or Bitcoin sense",
     "skipped_at": "2026-12-07T19:28:15Z"
+  },
+  {
+    "identifier": "activity:7535858820678475776",
+    "url": "https://www.linkedin.com/posts/mauricioasgomes_os-12-melhores-livro-que-eu-li-em-2026-activity-7535858820678475776-nR0P",
+    "reason": "a reading-habit name-list",
+    "skipped_at": "2026-12-08T02:34:45Z"
+  },
+  {
+    "identifier": "activity:7535799496254029824",
+    "url": "https://www.linkedin.com/posts/business-%26-society-program-at-the-aspen-institute_navigator-quotes-12326-activity-7535799496254029824-Yfl_",
+    "reason": "Aspen's weekly roundup naming Eric among several",
+    "skipped_at": "2026-12-08T02:34:45Z"
+  },
+  {
+    "identifier": "activity:7535827520080838656",
+    "url": "https://www.linkedin.com/posts/davechauhan_judgementintelligence-leadership-corporategovernance-activity-7535827520080838656-Ufqs",
+    "reason": "a line attributed to Eric rather than an observation of his own; no reach",
+    "skipped_at": "2026-12-08T02:34:45Z"
   }
 ]
