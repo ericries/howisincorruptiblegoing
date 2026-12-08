@@ -1,18 +1,48 @@
 {
-  "season": {"from": "11-01", "to": "01-31"},
+  "season": {
+    "from": "11-01",
+    "to": "01-31"
+  },
   "indexes": [
-    {"id": "globe-schachter", "curator": "The Globe and Mail (Harvey Schachter)",
-     "url": "https://www.theglobeandmail.com/authors/harvey-schachter/",
-     "link_pattern": "best-(business|management)-book"},
-    {"id": "porchlight-lists", "curator": "Porchlight Book Company (book lists)",
-     "url": "https://www.porchlightbooks.com/blogs/book-lists",
-     "link_pattern": "/blogs/book-lists/[^?\"]+"},
-    {"id": "porchlight-awards", "curator": "Porchlight Business Book Awards",
-     "url": "https://www.porchlightbooks.com/blogs/news",
-     "link_pattern": "/blogs/news/[^?\"]*(best|20\\d\\d|award|year)"},
-    {"id": "goodreads-choice", "curator": "Goodreads Choice Awards",
-     "url": "https://www.goodreads.com/choiceawards/best-books-2026",
-     "link_pattern": "/choiceawards/[^?\"]*nonfiction[^?\"]*2026"}
+    {
+      "id": "globe-schachter",
+      "curator": "The Globe and Mail (Harvey Schachter)",
+      "url": "https://www.theglobeandmail.com/authors/harvey-schachter/",
+      "link_pattern": "best-(business|management)-book"
+    },
+    {
+      "id": "porchlight-lists",
+      "curator": "Porchlight Book Company (book lists)",
+      "url": "https://www.porchlightbooks.com/blogs/book-lists",
+      "link_pattern": "/blogs/book-lists/[^?\"]+"
+    },
+    {
+      "id": "porchlight-awards",
+      "curator": "Porchlight Business Book Awards",
+      "url": "https://www.porchlightbooks.com/blogs/news",
+      "link_pattern": "/blogs/news/[^?\"]*(best|20\\d\\d|award|year)"
+    },
+    {
+      "id": "goodreads-choice",
+      "curator": "Goodreads Choice Awards",
+      "url": "https://www.goodreads.com/choiceawards/best-books-2026",
+      "link_pattern": "/choiceawards/[^?\"]*nonfiction[^?\"]*2026"
+    },
+    {
+      "id": "fastcompany-books",
+      "curator": "Fast Company",
+      "via": "apify",
+      "url": "https://www.fastcompany.com/section/books",
+      "link_pattern": "/9\\d+/[^\"?]*(best|top-\\d+)[^\"?]*books"
+    },
+    {
+      "id": "thinkers50-booklists",
+      "curator": "Thinkers50",
+      "via": "apify",
+      "self": true,
+      "url": "https://thinkers50.com/booklists/",
+      "link_pattern": "/booklists-2026"
+    }
   ],
   "news_queries": [
     "\"best business books\" 2026",
@@ -21,10 +51,26 @@
     "\"best leadership books\" 2026"
   ],
   "not_watched": [
-    {"curator": "Financial Times", "why": "403 to plain HTTP; shipped 2026-11-18"},
-    {"curator": "Inc. / Fast Company / Bloomberg", "why": "403 to plain HTTP; headlines lane only"},
-    {"curator": "Washington Post / Forbes", "why": "no readable list index; headlines lane only"},
-    {"curator": "Thinkers50 / Next Big Idea Club / strategy+business", "why": "lists render by JavaScript"},
-    {"curator": "Amazon / Barnes & Noble editors' picks", "why": "per-request pages; shipped B&N 2026-10-23"}
-  ]
+    {
+      "curator": "Financial Times",
+      "why": "readable via Apify, but its article URLs are opaque ids no pattern can select; shipped 2026-11-18"
+    },
+    {
+      "curator": "Inc. / Bloomberg",
+      "why": "403 to plain HTTP; headlines lane only"
+    },
+    {
+      "curator": "Washington Post / Forbes",
+      "why": "no list index; headlines lane only"
+    },
+    {
+      "curator": "Next Big Idea Club / strategy+business",
+      "why": "lists render by JavaScript"
+    },
+    {
+      "curator": "Amazon / Barnes & Noble editors' picks",
+      "why": "per-request pages; shipped B&N 2026-10-23"
+    }
+  ],
+  "apify_budget": 15
 }

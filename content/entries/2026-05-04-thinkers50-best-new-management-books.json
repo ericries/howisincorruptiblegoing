@@ -7,7 +7,12 @@
   "blockquote": "‘Incorruptible’ by Eric Ries on scaling without losing integrity or purpose through creative and strategic change",
   "blockquote_source": "Thinkers50 on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/thinkers-50_thinkers50-thinkers50booklist-booklist-activity-7457021357831303168-Uzb4",
-  "source_urls": null,
+  "source_urls": [
+    {
+      "url": "https://thinkers50.com/booklists/",
+      "label": "Thinkers50 booklists page (Best New Management Books 2026)"
+    }
+  ],
   "video_url": null,
   "image": "/images/cards/2026-05-04-thinkers50-best-new-management-books.png",
   "attribution": "Thinkers50",

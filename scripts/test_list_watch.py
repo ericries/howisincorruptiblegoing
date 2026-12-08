@@ -132,3 +132,64 @@ def test_only_lists_that_could_carry_the_book_are_shown():
             "The Best Books of 2026: Mystery Novels - Crime Reads"]
     assert [t for t in keep if lw.could_list_the_book(t)] == keep
     assert [t for t in drop if lw.could_list_the_book(t)] == []
+
+
+# --- the Apify route (Eric, 2026-12-08: "sure") --------------------------------
+# Curators that refuse plain HTTP (Fast Company, Thinkers50) are read through
+# apify/web-fetch. It is paid, so it is capped per run, and without a token
+# those sources are reported, not silently dropped.
+
+FC = {"id": "fastcompany", "curator": "Fast Company", "via": "apify",
+      "url": "https://www.fastcompany.com/section/books",
+      "link_pattern": r"/9\d+/[^\"]*(best|top-\d+)[^\"]*books"}
+FC_INDEX = '<a href="https://www.fastcompany.com/91460655/best-business-books-2026">a</a>'
+FC_LIST = "https://www.fastcompany.com/91460655/best-business-books-2026"
+
+
+def test_an_apify_source_without_a_token_is_reported(tmp_path):
+    cfg = dict(CONFIG, indexes=[FC])
+    plain = _fetcher({})
+    report = lw.run(cfg, {}, plain, DEC, tmp_path, apify_fetch=None)
+    assert report["needs_token"] == ["fastcompany"] and plain.calls == []
+
+
+def test_an_apify_source_is_read_through_apify_only(tmp_path):
+    cfg = dict(CONFIG, indexes=[FC])
+    plain, paid = _fetcher({}), _fetcher({FC["url"]: FC_INDEX, FC_LIST: LIST_PAGE})
+    report = lw.run(cfg, {}, plain, DEC, tmp_path, apify_fetch=paid)
+    assert [h["url"] for h in report["hits"]] == [FC_LIST]
+    assert plain.calls == [] and paid.calls == [FC["url"], FC_LIST]
+
+
+def test_paid_fetches_stop_at_the_budget_and_resume_next_run(tmp_path):
+    many = "".join(f'<a href="https://www.fastcompany.com/9{i}/best-books-{i}">x</a>' for i in range(5))
+    cfg = dict(CONFIG, indexes=[FC], apify_budget=3)
+    seen: dict = {}
+    pages = {FC["url"]: many, **{f"https://www.fastcompany.com/9{i}/best-books-{i}": OTHER_LIST for i in range(5)}}
+    first = _fetcher(pages)
+    r1 = lw.run(cfg, seen, _fetcher({}), DEC, tmp_path, apify_fetch=first)
+    assert len(first.calls) == 3 and r1["deferred"] == 3     # the index costs one too
+    second = _fetcher(pages)
+    lw.run(cfg, seen, _fetcher({}), DEC, tmp_path, apify_fetch=second)
+    assert len([c for c in second.calls if c != FC["url"]]) == 2
+
+
+def test_the_token_comes_from_the_environment_or_the_repo_env_file(tmp_path, monkeypatch):
+    monkeypatch.delenv("APIFY_TOKEN", raising=False)
+    env = tmp_path / ".env"
+    assert lw.load_token(env) is None
+    env.write_text("# local secrets\nOTHER=1\nAPIFY_TOKEN=apify_api_abc\n")
+    assert lw.load_token(env) == "apify_api_abc"
+    monkeypatch.setenv("APIFY_TOKEN", "from_env")
+    assert lw.load_token(env) == "from_env"
+
+
+# Thinkers50's /booklists/ page IS the list; its links go to biographies.
+def test_an_index_that_is_itself_a_list_is_checked(tmp_path):
+    t50 = {"id": "thinkers50", "curator": "Thinkers50", "via": "apify", "self": True,
+           "url": "https://thinkers50.com/booklists/", "link_pattern": "booklists-20\\d\\d"}
+    cfg = dict(CONFIG, indexes=[t50])
+    paid = _fetcher({t50["url"]: LIST_PAGE})
+    report = lw.run(cfg, {}, _fetcher({}), DEC, tmp_path, apify_fetch=paid)
+    assert [h["url"] for h in report["hits"]] == [t50["url"]]
+    assert paid.calls == [t50["url"]]          # the index was not fetched twice

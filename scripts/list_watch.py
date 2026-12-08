@@ -19,15 +19,20 @@ Two lanes, configured in data/list-watch.json:
                 cannot be followed without a browser, so new headlines are
                 printed for the scan to open by hand. Each is shown once.
 
-Sources that plain HTTP cannot read are listed under `not_watched` in the
-config and printed every run, so a blocked curator is a visible gap rather
-than a silent pass.
+A source marked `"via": "apify"` refuses plain HTTP and is read through
+apify/web-fetch instead. That costs money, so `apify_budget` caps paid page
+fetches per run (the rest wait for the next run), and the token comes from
+APIFY_TOKEN or the repo's gitignored .env -- never from a committed file.
+Without one, those sources print as NEEDS APIFY_TOKEN. Curators no route can
+read are listed under `not_watched` and printed every run, so a blind spot is
+a visible gap rather than a silent pass.
 """
 from __future__ import annotations
 
 import datetime as dt
 import html as _html
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -40,6 +45,8 @@ CONFIG = ROOT / "data" / "list-watch.json"
 SEEN = ROOT / "data" / "list-watch-seen.json"
 ENTRIES = ROOT / "content" / "entries"
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/124 Safari/537.36"
+APIFY_FETCH = "https://apify--web-fetch.apify.actor/?url={url}&formats=html&unwrap=true"
+ENV_FILE = ROOT / ".env"
 NEWS_RSS = "https://news.google.com/rss/search?q={q}+when:14d&hl=en-US&gl=US&ceid=US:en"
 
 _HREF = re.compile(r'href="([^"#]+)"', re.I)
@@ -114,10 +121,22 @@ def could_list_the_book(title: str) -> bool:
     return bool(_A_LIST.search(title)) and not _NOT_OURS.search(title)
 
 
-def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path) -> dict:
+def load_token(env_file: Path = ENV_FILE) -> str | None:
+    """APIFY_TOKEN from the environment, else from the repo's gitignored .env."""
+    if os.environ.get("APIFY_TOKEN"):
+        return os.environ["APIFY_TOKEN"]
+    if env_file.exists():
+        for line in env_file.read_text().splitlines():
+            k, _, v = line.partition("=")
+            if k.strip() == "APIFY_TOKEN" and v.strip():
+                return v.strip().strip('"').strip("'")
+    return None
+
+
+def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path, apify_fetch=None) -> dict:
     """One pass. Mutates `seen`; returns hits, new headlines and what could not be read."""
     report = {"in_season": in_season(config["season"], today), "hits": [], "headlines": [],
-              "unreachable": [], "checked": 0}
+              "unreachable": [], "needs_token": [], "checked": 0, "deferred": 0}
     if not report["in_season"]:
         return report
     checked = seen.setdefault("checked", {})
@@ -125,14 +144,34 @@ def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path) -> d
     shipped = shipped_urls(entries_dir)
     stamp = today.isoformat()
 
+    budget = config.get("apify_budget", 15)
     for src in config.get("indexes", []):
-        index = fetch(src["url"])
+        paid = src.get("via") == "apify"
+        if paid and apify_fetch is None:
+            report["needs_token"].append(src["id"])
+            continue
+        get = apify_fetch if paid else fetch
+        if paid:
+            if budget <= 0:
+                report["deferred"] += 1
+                continue
+            budget -= 1                           # the index page is a paid fetch too
+        index = get(src["url"])
         if not index:
             report["unreachable"].append(src["id"])
             continue
+        if src.get("self"):                       # the index page is itself a list
+            checked[src["url"]] = {"at": stamp, "hit": is_hit(index), "source": src["id"]}
+            if checked[src["url"]]["hit"] and _key(src["url"]) not in shipped:
+                report["hits"].append({"url": src["url"], "curator": src["curator"]})
         for url in candidates(index, src["url"], src["link_pattern"]):
             if url not in checked:
-                page = fetch(url)
+                if paid:
+                    if budget <= 0:
+                        report["deferred"] += 1   # not marked checked: next run takes it
+                        continue
+                    budget -= 1
+                page = get(url)
                 if page is None:
                     continue                      # retried next run
                 checked[url] = {"at": stamp, "hit": is_hit(page), "source": src["id"]}
@@ -161,20 +200,35 @@ def http_fetch(url: str) -> str | None:
         return None
 
 
+def make_apify_fetch(token: str):
+    def fetch(url: str) -> str | None:
+        try:
+            req = urllib.request.Request(APIFY_FETCH.format(url=urllib.parse.quote(url, safe="")),
+                                         headers={"Authorization": f"Bearer {token}"})
+            with urllib.request.urlopen(req, timeout=120) as r:
+                return r.read().decode("utf-8", "replace")
+        except Exception:
+            return None
+    return fetch
+
+
 def main(argv: list[str]) -> int:
     config = json.loads(CONFIG.read_text())
     seen = json.loads(SEEN.read_text()) if SEEN.exists() else {}
     today = dt.date.today()
     if "--force" in argv:
         config = dict(config, season={"from": "01-01", "to": "12-31"})
-    report = run(config, seen, http_fetch, today, ENTRIES)
+    token = load_token()
+    report = run(config, seen, http_fetch, today, ENTRIES,
+                 apify_fetch=make_apify_fetch(token) if token else None)
     if not report["in_season"]:
         print(f"List watch: out of season ({config['season']['from']} to {config['season']['to']}).")
         return 0
     SEEN.write_text(json.dumps(seen, indent=2, ensure_ascii=False, sort_keys=True) + "\n")
 
     n_idx = len(config.get("indexes", []))
-    print(f"List watch: {n_idx - len([u for u in report['unreachable'] if not u.startswith('news:')])}/{n_idx} "
+    read = n_idx - len([u for u in report["unreachable"] if not u.startswith("news:")]) - len(report["needs_token"])
+    print(f"List watch: {read}/{n_idx} "
           f"list indexes read, {report['checked']} new list page(s) checked.")
     for h in report["hits"]:
         print(f"  HIT  {h['curator']}: {h['url']}")
@@ -182,6 +236,10 @@ def main(argv: list[str]) -> int:
         print("  no unshipped list names the book.")
     for u in report["unreachable"]:
         print(f"  UNREACHABLE  {u}")
+    for u in report["needs_token"]:
+        print(f"  NEEDS APIFY_TOKEN  {u}  (add it to the repo's .env)")
+    if report["deferred"]:
+        print(f"  {report['deferred']} paid page fetch(es) over budget, left for the next run")
     if report["headlines"]:
         print(f"\n  {len(report['headlines'])} new list headline(s) -- open each and check for the book:")
         for h in report["headlines"]:
