@@ -422,16 +422,63 @@ def run_youtube_titles(entries: list[dict]) -> tuple[int, int]:
     return added, failed
 
 
-def run_from_dataset(entries: list[dict], dataset_id: str, platform: str) -> tuple[int, int]:
+TERMINAL = {"SUCCEEDED", "FAILED", "ABORTED", "TIMED-OUT", "TIMED_OUT"}
+
+
+def _dataset_items(dataset_id: str) -> list:
+    url = f"https://api.apify.com/v2/datasets/{dataset_id}/items?format=json&clean=true"
+    with urllib.request.urlopen(url, timeout=120) as r:
+        return json.loads(r.read().decode())
+
+
+def _dataset_run_status(dataset_id: str) -> str | None:
+    """Status of the run that writes this dataset, or None if it cannot be told."""
+    try:
+        with urllib.request.urlopen(f"https://api.apify.com/v2/datasets/{dataset_id}", timeout=30) as r:
+            run_id = json.loads(r.read().decode()).get("data", {}).get("actRunId")
+        if not run_id:
+            return None
+        with urllib.request.urlopen(f"https://api.apify.com/v2/actor-runs/{run_id}", timeout=30) as r:
+            return json.loads(r.read().decode()).get("data", {}).get("status")
+    except Exception:
+        return None
+
+
+def read_dataset(dataset_id: str) -> tuple[list, bool]:
+    """The items, and whether the run behind them has finished writing.
+
+    2026-12-09: an ingest seconds after launch read an empty dataset as a
+    finished one. Status is read AFTER the items, so a run finishing between
+    the two reads makes the read look unsettled, never the reverse.
+    """
+    items = _dataset_items(dataset_id)
+    return items, _dataset_run_status(dataset_id) in TERMINAL
+
+
+def finish_batch(pending: list[str], captured: set[str], attempts: dict[str, int],
+                 settled: bool, returned: int | None = None) -> tuple[dict[str, int], bool]:
+    """Strikes for a finished batch; (attempts, keep_pending).
+
+    Two strikes retire a post, so a strike needs evidence about THAT post: an
+    unfinished run counts nothing and stays pending for a re-run, and a run that
+    returned nothing at all is the actor failing, which no post is charged for.
+    """
+    if not settled:
+        return attempts, True
+    if returned == 0:
+        return attempts, False
+    return record_attempts(pending, captured, attempts), False
+
+
+def run_from_dataset(entries: list[dict], dataset_id: str, platform: str,
+                     items: list | None = None) -> tuple[int, int]:
     """Ingest an Apify dataset keyed by post url — the auth-walled route.
 
     The dataset is fetched here rather than through the Apify MCP tool because
     the items endpoint is a plain GET and the MCP response carries a field-schema
     dump that is 15x larger (see scan-triage.py).
     """
-    url = f"https://api.apify.com/v2/datasets/{dataset_id}/items?format=json&clean=true"
-    with urllib.request.urlopen(url, timeout=120) as r:
-        data = json.loads(r.read().decode())
+    data = items if items is not None else _dataset_items(dataset_id)
     idx = index_dataset(data)
     saved = skipped = 0
     for e in entries:
@@ -511,14 +558,24 @@ def _main() -> int:
         saved, skipped, failed = run_x_fxtwitter(entries)
         print(f"\nx: saved {saved}, rejected {skipped} as not-the-document, {failed} not found")
     if args.from_dataset:
-        saved, skipped = run_from_dataset(entries, args.from_dataset, args.platform)
+        items, settled = read_dataset(args.from_dataset)
+        saved, skipped = run_from_dataset(entries, args.from_dataset, args.platform, items=items)
         if args.platform == "linkedin" and PENDING_BATCH.exists():
             pending = json.loads(PENDING_BATCH.read_text())
             captured = {u for u, i in pending.items() if (SOURCE_TEXTS / f"{i}.json").exists()}
             attempts = json.loads(ATTEMPTS.read_text()) if ATTEMPTS.exists() else {}
-            ATTEMPTS.write_text(json.dumps(record_attempts(list(pending), captured, attempts), indent=1))
-            PENDING_BATCH.unlink()
-            print(f"batch: {len(captured)}/{len(pending)} recovered; failures counted")
+            attempts, keep = finish_batch(list(pending), captured, attempts, settled, returned=len(items))
+            ATTEMPTS.write_text(json.dumps(attempts, indent=1))
+            if keep:
+                print(f"batch: run not finished -- {len(captured)}/{len(pending)} so far, no strikes "
+                      f"counted; re-run --from-dataset {args.from_dataset} once it has")
+            elif not items:
+                PENDING_BATCH.unlink()
+                print("batch: the run returned NOTHING -- the actor failed, not the posts; no strikes "
+                      "counted. Stop for the day (see the 'no available accounts' note in CRONS.md).")
+            else:
+                PENDING_BATCH.unlink()
+                print(f"batch: {len(captured)}/{len(pending)} recovered; failures counted")
         print(f"\ndataset: saved {saved}, rejected {skipped} as not-the-document")
     return 0
 

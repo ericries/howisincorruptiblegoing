@@ -284,3 +284,39 @@ def test_an_item_is_indexed_under_the_url_that_was_requested_too():
              "text": "A post long enough to be the document, about governance and mission."}]
     idx = bst.index_dataset(data)
     assert bst._url_key("https://www.linkedin.com/posts/b-share-123-y") in idx
+
+
+# 2026-12-09: the watchdog ingested a batch seconds after launching it. The run
+# had not started writing, the read was empty, and all 20 posts took a strike --
+# two strikes retire a post forever, so one more early read would have written
+# off 20 recoverable posts for a run that never finished. A strike now needs a
+# finished run.
+
+def test_an_unfinished_run_counts_no_strikes_and_keeps_the_batch():
+    attempts, keep = bst.finish_batch(pending=["u1", "u2"], captured=set(), attempts={"u1": 1},
+                                      settled=False)
+    assert attempts == {"u1": 1} and keep is True
+
+
+def test_a_finished_run_counts_its_misses_and_clears_the_batch():
+    attempts, keep = bst.finish_batch(pending=["u1", "u2"], captured={"u2"}, attempts={"u1": 1},
+                                      settled=True)
+    assert attempts == {"u1": 2} and keep is False
+
+
+def test_a_dataset_whose_run_is_still_going_reads_as_unsettled(monkeypatch):
+    monkeypatch.setattr(bst, "_dataset_items", lambda ds: [])
+    monkeypatch.setattr(bst, "_dataset_run_status", lambda ds: "RUNNING")
+    items, settled = bst.read_dataset("ds")
+    assert items == [] and settled is False
+    monkeypatch.setattr(bst, "_dataset_run_status", lambda ds: "SUCCEEDED")
+    assert bst.read_dataset("ds")[1] is True
+
+
+# The same morning the run then SUCCEEDED in 12 seconds with zero items. A whole
+# batch returning nothing is the actor failing (on 2026-12-07 its account pool
+# ran dry), not twenty posts each failing; it costs no post a strike.
+def test_a_finished_run_that_returned_nothing_counts_no_strikes():
+    attempts, keep = bst.finish_batch(pending=["u1", "u2"], captured=set(), attempts={"u1": 1},
+                                      settled=True, returned=0)
+    assert attempts == {"u1": 1} and keep is False
