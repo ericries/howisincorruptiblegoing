@@ -42,6 +42,13 @@
       "self": true,
       "url": "https://thinkers50.com/booklists/",
       "link_pattern": "/booklists-2026"
+    },
+    {
+      "id": "nextbigidea-magazine",
+      "curator": "Next Big Idea Club",
+      "via": "apify",
+      "url": "https://nextbigideaclub.com/magazine/",
+      "link_pattern": "/magazine/[^\"?]*best-business-books-20\\d\\d/"
     }
   ],
   "news_queries": [
@@ -64,12 +71,12 @@
       "why": "no list index; headlines lane only"
     },
     {
-      "curator": "Next Big Idea Club / strategy+business",
-      "why": "lists render by JavaScript"
-    },
-    {
       "curator": "Amazon / Barnes & Noble editors' picks",
       "why": "per-request pages; shipped B&N 2026-10-23"
+    },
+    {
+      "curator": "strategy+business",
+      "why": "lists render by JavaScript"
     }
   ],
   "apify_budget": 15
