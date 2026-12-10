@@ -8932,5 +8932,41 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7535688155514175488?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7535688155514175488%2C7535798348868575232%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287535798348868575232%2Curn%3Ali%3Aactivity%3A7535688155514175488%29",
     "reason": "conversational",
     "skipped_at": "2026-12-09T19:19:13Z"
+  },
+  {
+    "identifier": "tweet:2130826225103102130",
+    "url": "https://x.com/IvicaDukoski/status/2130826225103102130",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
+  },
+  {
+    "identifier": "tweet:2130758476099883282",
+    "url": "https://x.com/Chris_Deutsch/status/2130758476099883282",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
+  },
+  {
+    "identifier": "tweet:2130729820090687683",
+    "url": "https://x.com/IbrahimaBadama2/status/2130729820090687683",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
+  },
+  {
+    "identifier": "tweet:2130681893355917667",
+    "url": "https://x.com/IbrahimaBadama2/status/2130681893355917667",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
+  },
+  {
+    "identifier": "tweet:2130585642581037198",
+    "url": "https://x.com/IvicaDukoski/status/2130585642581037198",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
+  },
+  {
+    "identifier": "tweet:2130582321489203402",
+    "url": "https://x.com/_ChMarlow_/status/2130582321489203402",
+    "reason": "conversational / bookstore side-thread / reading another book",
+    "skipped_at": "2026-12-10T18:11:24Z"
   }
 ]
