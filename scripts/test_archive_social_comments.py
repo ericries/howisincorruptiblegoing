@@ -615,3 +615,50 @@ def _comment_skips_in_a_temp_dir(tmp_path, monkeypatch):
     # These tests used to write the committed data/comment-skips.json; 30
     # fixture records reached the repo before conftest's session guard caught it.
     monkeypatch.setattr(asc, "SKIPPED_PATH", tmp_path / "comment-skips.json")
+
+
+# --- one table of lanes (2026-12-10) ---------------------------------------------
+# Two rules keyed the comment-archive author lane on two different spellings:
+# the clock wanted "linkedin-comments-*", the book-anchor inheritance wanted
+# "linkedin-author-eries", and CRONS.md documented the second. Run as written on
+# 2026-12-09, the job archived 11 records and scan_catchup reported it missed;
+# run as it was on 12-04 and 12-07, the clock moved but comments on Eric's own
+# feed lost their anchor. Both rules now read one table, and an unknown label
+# is refused rather than silently matching neither.
+
+import re as _re
+from pathlib import Path as _Path
+
+
+def _asc():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "asc_lanes", _Path(__file__).resolve().parent / "archive-social-comments.py")
+    m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+    return m
+
+
+def test_every_scan_source_the_docs_use_is_a_known_lane():
+    asc = _asc()
+    docs = (_Path(__file__).resolve().parent.parent / "docs" / "CRONS.md").read_text()
+    used = set(_re.findall(r"--scan-source=([a-z0-9-]+)", docs))
+    assert used and used <= set(asc.LANES), used - set(asc.LANES)
+
+
+def test_the_comment_archive_lanes_move_the_clock_and_the_scans_do_not():
+    asc = _asc()
+    deep = {k for k, v in asc.LANES.items() if v["moves_clock"]}
+    assert deep == {"linkedin-comments-author", "linkedin-comments-keyword"}
+
+
+def test_comments_on_erics_own_feed_inherit_the_book_anchor():
+    asc = _asc()
+    assert asc.LANES["linkedin-comments-author"]["erics_feed"] is True
+    assert not any(v["erics_feed"] for k, v in asc.LANES.items() if k != "linkedin-comments-author")
+
+
+def test_an_unknown_scan_source_is_refused(capsys):
+    import pytest
+    asc = _asc()
+    with pytest.raises(SystemExit):
+        asc.parse_args(["x.json", "--scan-source=linkedin-author-eries"])

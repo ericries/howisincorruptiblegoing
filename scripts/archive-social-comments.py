@@ -42,6 +42,22 @@ from scan_state import write_watermark  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE_DIR = ROOT / "data" / "archive" / "linkedin-comments"
+
+# Every lane that feeds this archive, and the two things a lane decides.
+# moves_clock: judging it is evidence the Mon/Wed/Fri comment-archive job ran,
+#   so it writes the `linkedin-comments` watermark scan_catchup reads.
+# erics_feed: comments here sit under Eric's own posts and inherit the book.
+# One table, because on 2026-12-09 the clock keyed this lane on one spelling
+# and the anchor rule on another, so no label satisfied both, and the job ran
+# but was reported missed. An unknown label is refused at the command line.
+LANES = {
+    "linkedin-comments-author":  {"moves_clock": True,  "erics_feed": True},
+    "linkedin-comments-keyword": {"moves_clock": True,  "erics_feed": False},
+    "linkedin-keyword":          {"moves_clock": False, "erics_feed": False},
+    "linkedin-keyword-bare":     {"moves_clock": False, "erics_feed": False},
+    "linkedin-mentions":         {"moves_clock": False, "erics_feed": False},
+    "twitter-mentions":          {"moves_clock": False, "erics_feed": False},
+}
 ARCHIVE_DIR.mkdir(parents=True, exist_ok=True)
 ENTRIES_DIR = ROOT / "content" / "entries"
 CROSS_POSTS = ROOT / "data" / "cross-posts.json"
@@ -633,7 +649,7 @@ def _apply_verdicts_mode(verdicts_path: Path) -> int:
     resolved = [lanes[i] for i in judged if i in lanes]
     from_comment_archive = (
         not resolved
-        or any(l.startswith("linkedin-comments") for l in resolved)
+        or any(LANES.get(l, {}).get("moves_clock") for l in resolved)
     )
     if (added or recorded_skips) and from_comment_archive:
         write_watermark(
@@ -644,18 +660,27 @@ def _apply_verdicts_mode(verdicts_path: Path) -> int:
     return 0
 
 
-def main() -> int:
+def parse_args(argv=None):
+    return _parser().parse_args(argv)
+
+
+def _parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser()
     ap.add_argument("input", nargs="?",
                     help="Path to Apify scan JSON (post items array). Omit when using --apply-verdicts.")
-    ap.add_argument("--scan-source", default="unknown",
-                    help="Label for this scan (e.g. linkedin-keyword, linkedin-author-eries)")
+    ap.add_argument("--scan-source", default=None, choices=sorted(LANES),
+                    help="Which lane this scan is; see LANES.")
     ap.add_argument("--platform", default="linkedin", choices=["linkedin", "twitter"],
                     help="Input shape: harvestapi LinkedIn posts, or apidojo tweets.")
     ap.add_argument("--apply-verdicts", metavar="PATH",
                     help="Second-pass mode: read a JSON list of LLM verdicts from Claude's cron turn and append them as <llm>-flagged records.")
     ap.add_argument("--judged", nargs="+", metavar="URL",
                     help="Recall-audit mode: print each URL's recorded verdict (kept / skipped: why / UNJUDGED).")
+    return ap
+
+
+def main() -> int:
+    ap = _parser()
     args = ap.parse_args()
 
     if args.judged:
@@ -672,6 +697,8 @@ def main() -> int:
 
     if not args.input:
         ap.error("input JSON is required unless --apply-verdicts is used")
+    if not args.scan_source:
+        ap.error("--scan-source is required: name the lane (see LANES)")
 
     data = json.loads(Path(args.input).read_text())
     items = data if isinstance(data, list) else data.get("items", [])
@@ -798,7 +825,7 @@ def _queue_comment(cmt: dict, post: dict | None, *, scan_source: str,
     # anchor. Otherwise, the comment itself must name the book.
     comment_anchor = (
         BOOK_ANCHOR_RE.search(ctext)
-        or scan_source.startswith("linkedin-author-eries")
+        or LANES.get(scan_source, {}).get("erics_feed")
         or BOOK_ANCHOR_RE.search(post_text or "")
     )
     if not comment_anchor:

@@ -260,8 +260,8 @@ HOLE gets acted on. Renaming the two files made it report the real ranges immedi
 Then:
 
 Pass 1 — emit queue:
-  python3 scripts/archive-social-comments.py /tmp/eries-feed.json --scan-source=linkedin-author-eries
-  python3 scripts/archive-social-comments.py /tmp/kw-feed.json --scan-source=linkedin-keyword
+  python3 scripts/archive-social-comments.py data/archive/linkedin-raw/<YYYY-MM-DD>-comments-author.json --scan-source=linkedin-comments-author
+  python3 scripts/archive-social-comments.py data/archive/linkedin-raw/<YYYY-MM-DD>-comments-keyword.json --scan-source=linkedin-comments-keyword
 
 Pass 2 — classify in-turn, no external API. Read .llm-queue.json and judge each candidate. Judge posts and comments alike, and drop identifiers already present in data/archive/linkedin-comments/*.json before reading — after a big event the queue runs to 200+ and most are repeats of the same week's items. Expect near-duplicates WITHIN the queue too: a comment on a post returned by both calls appears twice.
 
