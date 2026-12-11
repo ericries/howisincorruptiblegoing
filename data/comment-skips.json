@@ -9370,5 +9370,11 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7533289812859011072?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7533289812859011072%2C7535014705648648192%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287535014705648648192%2Curn%3Ali%3Aactivity%3A7533289812859011072%29",
     "reason": "congratulations / conversational / not about the book's argument",
     "skipped_at": "2026-12-10T18:14:16Z"
+  },
+  {
+    "identifier": "tweet:2131166533821079677",
+    "url": "https://x.com/AIdisclosures/status/2131166533821079677",
+    "reason": "organisational congratulations on the LTSE filing; used as a source on that entry",
+    "skipped_at": "2026-12-11T04:33:07Z"
   }
 ]
