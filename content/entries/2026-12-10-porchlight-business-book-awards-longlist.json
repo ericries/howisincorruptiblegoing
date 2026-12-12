@@ -16,7 +16,12 @@
   "blockquote": "Incorruptible: Why Good Companies Go Bad... and How Great Companies Stay Great by Eric Ries, published by Authors Equity",
   "blockquote_source": "Porchlight Book Company, the 2026 Business Book Awards Longlist",
   "source_url": "https://www.porchlightbooks.com/blogs/news/the-2026-porchlight-business-book-awards-longlist",
-  "source_urls": [],
+  "source_urls": [
+    {
+      "url": "https://www.linkedin.com/posts/porchlightbooks_thoughtleadership-leadershipdevelopment-bestbusinessbooks-activity-7536909233024446465-MDAS",
+      "label": "Porchlight's LinkedIn announcement of the Leadership & Management longlist"
+    }
+  ],
   "video_url": null,
   "image": null,
   "attribution_image": null,
