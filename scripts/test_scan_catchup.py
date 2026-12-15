@@ -391,3 +391,47 @@ def test_every_lane_a_scan_prompt_watermarks_is_listed_for_its_job():
     assert set(sc.JOBS["evening-scan"]["sources"]) == {"linkedin-mentions", "twitter-mentions", "tiktok"}
     assert set(sc.JOBS["morning-scan"]["sources"]) == {"linkedin-keyword", "linkedin-keyword-bare",
                                                        "twitter-keyword", "youtube"}
+
+
+# --- the scheduler's zone is not the machine's zone ---------------------------------
+#
+# 2026-12-15: the Mac's zone moved to UTC+10 mid-session. The Claude process kept
+# scheduling on Pacific time, so the 8:17 watchdog fired at 02:47 local — and
+# catch-up, building slots in the new zone, reported the 18:03 evening scan as
+# missed nine hours before it was due. A recurring cron fires late, never hours
+# early, so a recorded fire far from its slot is the evidence.
+
+SYD = zoneinfo.ZoneInfo("Australia/Sydney")
+LA = zoneinfo.ZoneInfo("America/Los_Angeles")
+
+
+def test_a_fire_on_its_slot_is_not_a_mismatch():
+    fired = dt.datetime(2026, 12, 15, 8, 18, tzinfo=LA).astimezone(UTC)
+    assert sc.zone_mismatch("17 8 * * *", fired, LA) is None
+
+
+def test_a_fire_queued_behind_a_long_turn_is_not_a_mismatch():
+    fired = dt.datetime(2026, 12, 15, 9, 7, tzinfo=LA).astimezone(UTC)
+    assert sc.zone_mismatch("17 8 * * *", fired, LA) is None
+
+
+def test_the_2026_12_15_watchdog_is_a_mismatch():
+    # fired 8:47 PT, read in the machine's new Sydney zone it is 03:47
+    fired = dt.datetime(2026, 12, 15, 8, 47, tzinfo=LA).astimezone(UTC)
+    hours = sc.zone_mismatch("17 8 * * *", fired, SYD)
+    assert hours is not None and hours > 3
+
+
+def test_mismatch_is_caught_in_the_other_direction_too():
+    # scheduler on Sydney time, machine back on Pacific
+    fired = dt.datetime(2026, 12, 20, 8, 20, tzinfo=SYD).astimezone(UTC)
+    assert sc.zone_mismatch("17 8 * * *", fired, LA) is not None
+
+
+def test_the_last_fire_is_read_back_from_what_cron_prompt_recorded(tmp_path):
+    p = tmp_path / "fires.json"
+    sc.record_fire("watchdog", dt.datetime(2026, 12, 15, 16, 47, tzinfo=UTC), "17 8 * * *", path=p)
+    sc.record_fire("morning-scan", dt.datetime(2026, 12, 15, 17, 8, tzinfo=UTC), "7 9 * * *", path=p)
+    warn = sc.zone_warnings(SYD, path=p)
+    assert any("watchdog" in w for w in warn) and any("morning-scan" in w for w in warn)
+    assert sc.zone_warnings(LA, path=p) == []

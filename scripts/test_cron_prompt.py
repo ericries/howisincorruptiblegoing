@@ -149,7 +149,7 @@ def test_an_unknown_job_has_no_pointer():
         cp.pointer_for("not-a-job")
 
 
-def test_the_command_in_each_pointer_actually_prints_that_job():
+def test_the_command_in_each_pointer_actually_prints_that_job(tmp_path):
     # The acceptance test for the whole conversion. A pointer is worthless if
     # the command inside it does not resolve to the job, and that failure would
     # only show up when a cron fired with nobody watching.
@@ -160,8 +160,17 @@ def test_the_command_in_each_pointer_actually_prints_that_job():
         line = next(l.strip() for l in cp.pointer_for(job).splitlines()
                     if "cron-prompt.py" in l)
         cmd = shlex.split(line.split("&&", 1)[1].strip())
-        out = subprocess.run(cmd, capture_output=True, cwd=cp.ROOT)
+        import os
+        env = dict(os.environ, CRON_FIRES_PATH=str(tmp_path / "fires.json"))
+        out = subprocess.run(cmd, capture_output=True, cwd=cp.ROOT, env=env)
         assert out.returncode == 0, (job, out.stderr.decode())
         printed = out.stdout.decode("utf-8")
         assert spec["signature"] in printed, job
         assert printed == cp.prompt_for(job), job
+
+
+def test_the_pointer_marks_a_scheduled_fire():
+    # Only a real fire passes --fired, so a hand-run read of a prompt does not
+    # pollute the record scan_catchup uses to detect a zone mismatch.
+    for job in cp.JOBS:
+        assert f"cron-prompt.py {job} --fired" in cp.pointer_for(job)

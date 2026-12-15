@@ -36,6 +36,7 @@ LIVE = [
     REPO / "data" / "archive" / ".linkedin-batch-pending.json",
     REPO / "data" / "list-watch-seen.json",
     REPO / "data" / "repost-judgments.json",
+    REPO / "data" / "cron-fires.json",
 ]
 
 

@@ -84,7 +84,7 @@ def pointer_for(job: str, root: Path = ROOT) -> str:
     return (
         f"{title}. Read your instructions now and follow them exactly:\n"
         f"\n"
-        f"    cd {root} && python3 scripts/cron-prompt.py {job}\n"
+        f"    cd {root} && python3 scripts/cron-prompt.py {job} --fired\n"
         f"\n"
         f"That prints the whole job from docs/CRONS.md, which is the only copy. "
         f"This prompt carries no instructions of its own on purpose, so that a "
@@ -125,6 +125,17 @@ def _main(argv: list[str]) -> int:
         print(f"unknown job {job!r}; try --list", file=sys.stderr)
         return 2
     sys.stdout.write(prompt_for(job))
+    if "--fired" in argv[1:]:
+        # Only the pointer passes this, so the record holds scheduled fires and
+        # not hand-run reads. scan_catchup compares them with each job's slot to
+        # notice when the scheduler and this machine disagree about the zone.
+        try:
+            import datetime as _dt
+            sys.path.insert(0, str(Path(__file__).resolve().parent))
+            import scan_catchup
+            scan_catchup.record_fire(job, _dt.datetime.now(_dt.timezone.utc), JOBS[job]["cron"])
+        except Exception as e:          # never cost a job its prompt
+            print(f"\n(could not record the fire: {e})", file=sys.stderr)
     return 0
 
 

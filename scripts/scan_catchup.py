@@ -33,6 +33,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from scan_state import read_watermark  # noqa: E402
 
+import json as _json
 import os as _os
 import zoneinfo as _zoneinfo
 from pathlib import Path as _Path
@@ -221,6 +222,58 @@ def overdue(now: _dt.datetime | None = None, jobs: dict | None = None,
 
 
 ROOT = Path(__file__).resolve().parent.parent
+FIRES = ROOT / "data" / "cron-fires.json"
+
+# A recurring cron fires late — up to ~15 minutes of jitter, and longer when a
+# turn is running, since due jobs queue — but never early. A fire more than this
+# far past its most recent slot is not lateness; it is a scheduler counting in
+# another zone. On 2026-12-15 the Mac moved to UTC+10 while the session kept
+# scheduling on Pacific time: the 8:17 watchdog fired at 02:47 local, and
+# catch-up, building slots in the new zone, reported an evening scan missed nine
+# hours before it was due. The same session hand-converted a one-shot into the
+# new zone and would have fired it a day late.
+MISMATCH_HOURS = 3
+
+
+def zone_mismatch(expr: str, fired: _dt.datetime, tz: _dt.tzinfo) -> float | None:
+    """Hours between a fire and its most recent slot in `tz`, if implausibly many."""
+    local = fired.astimezone(tz)
+    start = local - _dt.timedelta(days=8)
+    slots = [t for t in _slots(expr, start, local + _dt.timedelta(minutes=2))]
+    if not slots:
+        return None
+    hours = (local - slots[-1]).total_seconds() / 3600
+    return round(hours, 1) if hours > MISMATCH_HOURS else None
+
+
+def _fires_path(path: Path | None) -> Path:
+    return Path(path or _os.environ.get("CRON_FIRES_PATH") or FIRES)
+
+
+def record_fire(job: str, when: _dt.datetime, cron: str, path: Path | None = None) -> None:
+    """Record a scheduled fire with its own expression — JOBS here holds only the
+    scan jobs, and the watchdog is the one that fires every day."""
+    p = _fires_path(path)
+    data = _json.loads(p.read_text()) if p.exists() else {}
+    data[job] = {"fired": when.astimezone(UTC).isoformat().replace("+00:00", "Z"), "cron": cron}
+    p.write_text(_json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
+def zone_warnings(tz: _dt.tzinfo | None = None, path: Path | None = None) -> list[str]:
+    p = _fires_path(path)
+    if not p.exists():
+        return []
+    tz = tz or _local_zone()
+    out = []
+    for job, rec in sorted(_json.loads(p.read_text()).items()):
+        fired = _dt.datetime.fromisoformat(rec["fired"].replace("Z", "+00:00"))
+        h = zone_mismatch(rec["cron"], fired, tz)
+        if h is not None:
+            out.append(f"{job} last fired {fired.astimezone(tz):%a %d %H:%M} here, "
+                       f"{h:g}h after its `{rec['cron']}` slot")
+    return out
+
+
 RAW_DIR = ROOT / "data" / "archive" / "linkedin-raw"
 COMMENT_ARCHIVE_DIR = ROOT / "data" / "archive" / "linkedin-comments"
 COMMENT_SKIPS = ROOT / "data" / "comment-skips.json"
@@ -330,6 +383,13 @@ def _main() -> int:
     # here built the slots in UTC and then shifted them again on display, which
     # printed the 9:07 morning scan as "next Wed 02:07".
     now = _dt.datetime.now(_local_zone())
+    warn = zone_warnings()
+    if warn:
+        print("ZONE MISMATCH — the scheduler is not counting in this machine's zone,")
+        print("so every slot below is in the wrong zone. Convert by hand; trust nothing here.")
+        for w in warn:
+            print(f"  {w}")
+        print()
     rows = overdue(now)
     if not rows:
         print("Catch-up: nothing overdue.")
