@@ -25,7 +25,8 @@
   "image": "/images/podcasts/conscious-capitalists.jpg",
   "attribution_image": null,
   "type_metadata": {
-    "audience": "1 reactions on LinkedIn"
+    "audience": "1 reactions on LinkedIn",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,
