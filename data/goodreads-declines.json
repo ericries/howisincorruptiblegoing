@@ -1,4 +1,9 @@
 {
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v1.10e2DU6Tu2OMQ2oJVI0SfQ": {
+  "on": "2026-12-15",
+  "reason": "mixed: 'an OK read', insights not ground-breaking, faults the style and cadence",
+  "url": "https://www.goodreads.com/review/show/9105018894"
+ },
  "kca://review:goodreads/amzn1.gr.review:goodreads.v1.4vsjXtadjRUSIKMf3Ybtwg": {
   "on": "2026-11-16",
   "reason": "not shipped when judged in the 2026-11-16 run; reason not recorded at the time",
@@ -32,6 +37,11 @@
   "reason": "not shipped when judged in the 2026-11-23 run; reason not recorded at the time",
   "seeded": true,
   "url": "https://www.goodreads.com/review/show/9087317187"
+ },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v1.MkcHBQTWKokGreP_erf4Kw": {
+  "on": "2026-12-15",
+  "reason": "thin: one line of praise ('Best non fiction ... book I have read all year')",
+  "url": "https://www.goodreads.com/review/show/9053843743"
  },
  "kca://review:goodreads/amzn1.gr.review:goodreads.v1.OguxA95g5kXLBQxZm7KFiQ": {
   "on": "2026-11-16",
@@ -90,6 +100,11 @@
   "seeded": true,
   "url": "https://www.goodreads.com/review/show/9073049422"
  },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v1.mASkxZhNXsZNyhEV-eINMg": {
+  "on": "2026-12-15",
+  "reason": "critical: calls the prose 'AI slop writing'",
+  "url": "https://www.goodreads.com/review/show/9030508948"
+ },
  "kca://review:goodreads/amzn1.gr.review:goodreads.v1.oX_rl9w16uTQYp6u1Rd94Q": {
   "on": "2026-11-16",
   "reason": "not shipped when judged in the 2026-11-16 run; reason not recorded at the time",
@@ -106,6 +121,16 @@
   "on": "2026-12-08",
   "reason": "critical (2 stars): would work better much shorter",
   "url": "https://www.goodreads.com/review/show/8897579515"
+ },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v1.tt6G1Eo6_rFVo8SQnWCpqw": {
+  "on": "2026-12-15",
+  "reason": "thin: one line, wants to try stock trading",
+  "url": "https://www.goodreads.com/review/show/8603439875"
+ },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v1.uNRmFMXOrKPmA8pVL6bApA": {
+  "on": "2026-12-15",
+  "reason": "mixed: left the reader more cynical about big tech",
+  "url": "https://www.goodreads.com/review/show/9072134108"
  },
  "kca://review:goodreads/amzn1.gr.review:goodreads.v1.zaFDcZZFpgviOxntH6oC5g": {
   "on": "2026-11-16",
@@ -142,5 +167,15 @@
   "reason": "not shipped when judged in the 2026-11-16 run; reason not recorded at the time",
   "seeded": true,
   "url": "https://www.goodreads.com/review/show/8866465806"
+ },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v2.2026101002.390d84c0-a359-411c-affe-e5bcf8b776e1": {
+  "on": "2026-12-15",
+  "reason": "thin: 'Very good. Original idea from Eric Ries.'",
+  "url": "https://www.goodreads.com/review/show/9013388187"
+ },
+ "kca://review:goodreads/amzn1.gr.review:goodreads.v2.2026101106.b1483b59-4f9e-4081-ac37-6f76c00d8c6c": {
+  "on": "2026-12-15",
+  "reason": "thin: 'Great insights'",
+  "url": "https://www.goodreads.com/review/show/9016271244"
  }
 }

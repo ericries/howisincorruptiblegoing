@@ -1,0 +1,28 @@
+{
+  "id": "2026-12-14-shaun-horner-intent-is-not-protection",
+  "date": "2026-12-14",
+  "type": "review",
+  "title": "Shaun Horner takes the book to data projects: 'Intent is not protection. Structure is.'",
+  "summary": "Horner, a business intelligence professional, applies the book's graveyard of good intentions to failed data projects. The post describes rescuing a state agency's data warehouse with agreed definitions, data dictionaries and clear ownership.",
+  "attribution": "Shaun Horner",
+  "attribution_title": "Business intelligence professional",
+  "tags": [
+    "review",
+    "linkedin",
+    "data-governance",
+    "public-sector"
+  ],
+  "blockquote": "He describes a \"graveyard of good intentions\": mission-driven companies like Sears and Cadbury that were built on real values and still lost them over time. His point is simple. Intent is not protection. Structure is.",
+  "blockquote_source": "Shaun Horner on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/horners_datagovernance-buildtolast-hireme-activity-7538303549194129408-8_KL",
+  "source_urls": [],
+  "video_url": null,
+  "image": "/images/cards/2026-12-14-shaun-horner-intent-is-not-protection.png",
+  "attribution_image": null,
+  "type_metadata": {
+    "audience": "2 reactions on LinkedIn"
+  },
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-15T04:00:00Z"
+}
