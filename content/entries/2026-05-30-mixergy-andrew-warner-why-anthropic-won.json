@@ -1,0 +1,28 @@
+{
+  "source_urls": [],
+  "video_url": null,
+  "image": "/images/podcasts/mixergy.jpg",
+  "attribution_image": null,
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-15T17:30:00Z",
+  "id": "2026-05-30-mixergy-andrew-warner-why-anthropic-won",
+  "date": "2026-05-30",
+  "type": "podcast",
+  "title": "Mixergy #2307: 'Why Anthropic Won'",
+  "summary": "Andrew Warner interviews Eric on Mixergy's Startup Stories about the AI companies he has worked with and studied, and how he used AI to research the book.",
+  "attribution": "Andrew Warner",
+  "attribution_title": "Host, Startup Stories - Mixergy",
+  "tags": [
+    "podcast",
+    "mixergy",
+    "ai",
+    "anthropic"
+  ],
+  "blockquote": "Eric Ries, who helped so many entrepreneurs build phenomenally successful businesses based on his Lean Startup philosophy, is back with a new book called Incorruptible. The book explains why some companies succeed over the long term, while others wither. I asked him to tell us the stories of the AI companies he’s worked with and studied, and talk about how he used AI help him research his book.",
+  "blockquote_source": "Mixergy episode notes",
+  "source_url": "https://zeno.fm/podcast/startup-stories-mixergy/episodes/2307-eric-ries-why-anthropic-won-and-how-to-build-incurruptible-companies/",
+  "type_metadata": {
+    "audience": "Mixergy, episode 2307"
+  }
+}

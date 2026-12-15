@@ -1,0 +1,29 @@
+{
+  "source_urls": [],
+  "video_url": null,
+  "image": null,
+  "attribution_image": "/images/people/sam-elderfield.jpg",
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-15T17:30:00Z",
+  "id": "2026-12-15-sam-elderfield-bottleneck-favorite-podcast",
+  "date": "2026-12-15",
+  "type": "reaction",
+  "title": "Sam Elderfield: 'one of my favorite podcasts of 2026'",
+  "summary": "Elderfield, a startup recruiter who read The Lean Startup several times from 2013, picks the Bottleneck episode as a favourite of the year.",
+  "attribution": "Sam Elderfield",
+  "attribution_title": "Startup recruiter",
+  "tags": [
+    "reaction",
+    "linkedin",
+    "bottleneck",
+    "reposted-by-eric"
+  ],
+  "blockquote": "This podcast is fascinating in terms of the insights he gives of how companies thrive and succeed. The bigger they get, and what happens to them when they get influenced too heavily by private equity or shareholder responsibility for chasing after profits. \n\nHow big companies crumble under the pressures of profits as opposed to serving their customers best.",
+  "blockquote_source": "Sam Elderfield on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/samelderfield_eric-ries-with-rory-sutherland-and-elfried-activity-7538472787716259840-FwSZ",
+  "parent_id": "2026-11-15-bottleneck-rory-sutherland-eric-ries",
+  "type_metadata": {
+    "audience": "4 reactions on LinkedIn"
+  }
+}

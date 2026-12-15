@@ -1,0 +1,33 @@
+{
+  "source_urls": [
+    {
+      "url": "https://podcasts.apple.com/us/podcast/eric-ries-on-incorruptible-why-good-companies-get-destroyed/id1894954385?i=1000807641565",
+      "label": "Apple Podcasts"
+    }
+  ],
+  "video_url": "https://www.youtube.com/watch?v=TJwK7zwXxwM",
+  "image": "/images/podcasts/ron-boire-lead-with-purpose.jpg",
+  "attribution_image": null,
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-15T17:30:00Z",
+  "id": "2026-12-15-ron-boire-lead-with-purpose-incorruptible",
+  "date": "2026-12-15",
+  "type": "podcast",
+  "title": "Ron Boire's Lead with Purpose: 'Why Good Companies Get Destroyed for Profit'",
+  "summary": "Ron Boire hosts Eric on Lead with Purpose for an hour on Incorruptible. The episode follows Fedmart and Price Club through Jim Sinegal and Costco.",
+  "attribution": "Ron Boire",
+  "attribution_title": "Host, Lead with Purpose",
+  "tags": [
+    "podcast",
+    "youtube",
+    "costco",
+    "price-club"
+  ],
+  "blockquote": "In this conversation, Eric joins Ron to talk about Incorruptible. He starts with Saul Price, the retailer behind Fedmart and Price Club, who saw himself as a fiduciary to his customers and was fired by his own investors for it. Eric follows the story through Jim Sinegal and Costco, including the famous hot dog price, to show how integrity plus a structure that protects it keeps a company from being pressured into bad decisions.",
+  "blockquote_source": "Lead with Purpose episode notes",
+  "source_url": "https://www.youtube.com/watch?v=TJwK7zwXxwM",
+  "type_metadata": {
+    "audience": "18,800 YouTube subscribers"
+  }
+}
