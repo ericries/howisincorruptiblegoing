@@ -10588,5 +10588,17 @@
     "url": "https://x.com/Ayomide_Nuella/status/2130235022191870386",
     "reason": "bookstore side-thread on X",
     "skipped_at": "2026-12-15T03:43:52Z"
+  },
+  {
+    "identifier": "tweet:2133013741142683878",
+    "url": "https://x.com/RonBoire/status/2133013741142683878",
+    "reason": "promotion of an episode already shipped",
+    "skipped_at": "2026-12-16T03:33:42Z"
+  },
+  {
+    "identifier": "tweet:2132847940003926417",
+    "url": "https://x.com/albert1m/status/2132847940003926417",
+    "reason": "conversational side-thread (guessing the book's Spanish example)",
+    "skipped_at": "2026-12-16T03:33:42Z"
   }
 ]
