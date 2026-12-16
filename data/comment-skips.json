@@ -10600,5 +10600,323 @@
     "url": "https://x.com/albert1m/status/2132847940003926417",
     "reason": "conversational side-thread (guessing the book's Spanish example)",
     "skipped_at": "2026-12-16T03:33:42Z"
+  },
+  {
+    "identifier": "comment:7539019406711046145",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539019405247070208?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7539019405247070208%2C7539019406711046145%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287539019406711046145%2Curn%3Ali%3Aactivity%3A7539019405247070208%29",
+    "reason": "Eric's own link",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7539019405247070208",
+    "url": "https://www.linkedin.com/posts/eries_thank-you-to-ron-boire-for-having-me-on-lead-activity-7539019405247070208-3rPe",
+    "reason": "Eric's own post",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538488736066560000",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538237214023991296?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538237214023991296%2C7538488736066560000%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538488736066560000%2Curn%3Ali%3Aactivity%3A7538237214023991296%29",
+    "reason": "about another founder's governance story, not the book",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538678543275298817",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538613946149142529?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538613946149142529%2C7538678543275298817%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538678543275298817%2Curn%3Ali%3Aactivity%3A7538613946149142529%29",
+    "reason": "question",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538613946149142529",
+    "url": "https://www.linkedin.com/posts/olaore_i-read-this-book-very-slowlybecause-i-really-activity-7538613946149142529-BOdt",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538356951420895232",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538356951420895232%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538356951420895232%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "conversational",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538770937777786880",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538770937777786880%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538770937777786880%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "lukewarm",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538569499739000832",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538569499739000832%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538569499739000832%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "agreement with Sutton, not the book",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538312646823936000",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538312646823936000%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538312646823936000%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "off-topic aside",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538309660345466880",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538309660345466880%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538309660345466880%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "quotes another person's line",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538344463048495104",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538344463048495104%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538344463048495104%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "joke about an image",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538350953624780800",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538290721640980480?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538290721640980480%2C7538350953624780800%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538350953624780800%2Curn%3Ali%3AugcPost%3A7538290721640980480%29",
+    "reason": "media argument",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538873076671987712",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538873076671987712%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538873076671987712%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538938500029718528",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538938500029718528%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538938500029718528%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538729483940343808",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538729483940343808%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538729483940343808%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538748064744902656",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538748064744902656%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538748064744902656%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538706674375827457",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538706674375827457%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538706674375827457%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538726222374027264",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538726222374027264%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538726222374027264%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538706353402560514",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538706353402560514%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538706353402560514%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538777312851369985",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538777312851369985%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538777312851369985%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538701976751050753",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538701890281222144?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538701890281222144%2C7538701976751050753%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538701976751050753%2Curn%3Ali%3Aactivity%3A7538701890281222144%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538701890281222144",
+    "url": "https://www.linkedin.com/posts/ritamcgrath_what-a-pleasure-to-see-so-many-familiar-names-activity-7538701890281222144-3w1V",
+    "reason": "roundup of her podcast guests",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538701890281222144",
+    "url": "https://www.linkedin.com/posts/ritamcgrath_what-a-pleasure-to-see-so-many-familiar-names-activity-7538701890281222144-3w1V",
+    "reason": "duplicate in queue",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538473039961808897",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538472787716259840?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538472787716259840%2C7538473039961808897%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538473039961808897%2Curn%3Ali%3Aactivity%3A7538472787716259840%29",
+    "reason": "the poster's own company; has not read it",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538613946149142529",
+    "url": "https://www.linkedin.com/posts/olaore_i-read-this-book-very-slowlybecause-i-really-activity-7538613946149142529-BOdt",
+    "reason": "duplicate in queue",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538686665922449408",
+    "url": "https://www.linkedin.com/posts/yale-program-on-social-enterprise-innovation-and-impact_somimpact-pseii-socialimpact-activity-7538686665922449408-Mhod",
+    "reason": "organisation recap of a shipped event",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538687147151654912",
+    "url": "https://www.linkedin.com/posts/eries_what-makes-a-great-company-vulnerable-to-activity-7538687147151654912-WTB6",
+    "reason": "Eric's own post",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538684441385172992",
+    "url": "https://www.linkedin.com/posts/eries_incorruptible-leadership-business-activity-7538684441385172992-erRf",
+    "reason": "Eric's own post",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538811683121623040",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538657390012014593?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538657390012014593%2C7538811683121623040%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538811683121623040%2Curn%3Ali%3Aactivity%3A7538657390012014593%29",
+    "reason": "joke",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538716950793715713",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538657390012014593?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538657390012014593%2C7538716950793715713%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538716950793715713%2Curn%3Ali%3Aactivity%3A7538657390012014593%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538672848601657344",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538657390012014593?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538657390012014593%2C7538672848601657344%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538672848601657344%2Curn%3Ali%3Aactivity%3A7538657390012014593%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538661061609238528",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538657390012014593?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538657390012014593%2C7538661061609238528%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538661061609238528%2Curn%3Ali%3Aactivity%3A7538657390012014593%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538657391119093760",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538657390012014593?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538657390012014593%2C7538657391119093760%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538657391119093760%2Curn%3Ali%3Aactivity%3A7538657390012014593%29",
+    "reason": "Eric's own link",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538657390012014593",
+    "url": "https://www.linkedin.com/posts/eries_in-july-the-delaware-court-of-chancery-ruled-activity-7538657390012014593-AdFs",
+    "reason": "Eric's own post",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538472787716259840",
+    "url": "https://www.linkedin.com/posts/samelderfield_eric-ries-with-rory-sutherland-and-elfried-activity-7538472787716259840-FwSZ",
+    "reason": "duplicate in queue",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538505000801685504",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538305123064647681?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538305123064647681%2C7538505000801685504%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538505000801685504%2Curn%3Ali%3Aactivity%3A7538305123064647681%29",
+    "reason": "question",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538632665672073216",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538028800060764160?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538028800060764160%2C7538632665672073216%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538632665672073216%2Curn%3Ali%3AugcPost%3A7538028800060764160%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538890102475784192",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537683995908653056?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7537683995908653056%2C7538890102475784192%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538890102475784192%2Curn%3Ali%3AugcPost%3A7537683995908653056%29",
+    "reason": "general reflection that does not use the book",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538554451511525378",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537683995908653056?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7537683995908653056%2C7538554451511525378%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538554451511525378%2Curn%3Ali%3AugcPost%3A7537683995908653056%29",
+    "reason": "AI-slop restatement",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538977893947781122",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538955629126635520?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538955629126635520%2C7538977893947781122%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538977893947781122%2Curn%3Ali%3Aactivity%3A7538955629126635520%29",
+    "reason": "link",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538978144641306625",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538955629126635520?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538955629126635520%2C7538978144641306625%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538978144641306625%2Curn%3Ali%3Aactivity%3A7538955629126635520%29",
+    "reason": "link",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538955629126635520",
+    "url": "https://www.linkedin.com/posts/ramanfrey_one-of-the-best-childrens-book-out-there-activity-7538955629126635520-IAvE",
+    "reason": "three-line aside",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538950230369787904",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538779060219527168?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538779060219527168%2C7538950230369787904%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538950230369787904%2Curn%3Ali%3Aactivity%3A7538779060219527168%29",
+    "reason": "footnote about bookstores",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538637363376435200",
+    "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538564143285506048?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7538564143285506048%2C7538637363376435200%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538637363376435200%2Curn%3Ali%3AugcPost%3A7538564143285506048%29",
+    "reason": "off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538569920671002624",
+    "url": "https://www.linkedin.com/posts/activity-7538569920671002624-tYSm",
+    "reason": "wish for a future keynote",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538543576222351360",
+    "url": "https://www.linkedin.com/posts/edicionesdeusto-grupoplaneta_en-el-m%C3%A9todo-lean-startup-propuse-una-nueva-activity-7538543576222351360-2DUd",
+    "reason": "publisher promotion",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "activity:7538518837952978944",
+    "url": "https://www.linkedin.com/posts/asetilakoestinger_leanlaunchpad-hackingfordefense-teaching-activity-7538518837952978944-X_at",
+    "reason": "not about the book",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538587726917550080",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538271766083706880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538271766083706880%2C7538587726917550080%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538587726917550080%2Curn%3Ali%3Aactivity%3A7538271766083706880%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7539007518631501824",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538271766083706880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538271766083706880%2C7539007518631501824%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287539007518631501824%2Curn%3Ali%3Aactivity%3A7538271766083706880%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538617377408606209",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538271766083706880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538271766083706880%2C7538617377408606209%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538617377408606209%2Curn%3Ali%3Aactivity%3A7538271766083706880%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538563150254874624",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538271766083706880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538271766083706880%2C7538563150254874624%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538563150254874624%2Curn%3Ali%3Aactivity%3A7538271766083706880%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538477860810919936",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538271766083706880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538271766083706880%2C7538477860810919936%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538477860810919936%2Curn%3Ali%3Aactivity%3A7538271766083706880%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "comment:7538510503044665344",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538226557014896640?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538226557014896640%2C7538510503044665344%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538510503044665344%2Curn%3Ali%3Aactivity%3A7538226557014896640%29",
+    "reason": "congratulations, conversation or off-topic",
+    "skipped_at": "2026-12-16T19:19:03Z"
   }
 ]
