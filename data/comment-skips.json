@@ -10918,5 +10918,35 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538226557014896640?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538226557014896640%2C7538510503044665344%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287538510503044665344%2Curn%3Ali%3Aactivity%3A7538226557014896640%29",
     "reason": "congratulations, conversation or off-topic",
     "skipped_at": "2026-12-16T19:19:03Z"
+  },
+  {
+    "identifier": "tweet:2133250402631995528",
+    "url": "https://x.com/johnUplandGroup/status/2133250402631995528",
+    "reason": "quotes Eric back (episode promo)",
+    "skipped_at": "2026-12-17T04:09:25Z"
+  },
+  {
+    "identifier": "tweet:2133250737673011550",
+    "url": "https://x.com/RonBoire/status/2133250737673011550",
+    "reason": "quotes Eric back (episode promo)",
+    "skipped_at": "2026-12-17T04:09:25Z"
+  },
+  {
+    "identifier": "tweet:2133223589016908060",
+    "url": "https://x.com/jasoncrawford/status/2133223589016908060",
+    "reason": "skeptical question, not praise",
+    "skipped_at": "2026-12-17T04:09:25Z"
+  },
+  {
+    "identifier": "tweet:2133184964443451552",
+    "url": "https://x.com/Devdootems/status/2133184964443451552",
+    "reason": "unrelated product post tagging many accounts",
+    "skipped_at": "2026-12-17T04:09:25Z"
+  },
+  {
+    "identifier": "tweet:2133133967935291691",
+    "url": "https://x.com/Scobleizer/status/2133133967935291691",
+    "reason": "conversational aside",
+    "skipped_at": "2026-12-17T04:09:25Z"
   }
 ]
