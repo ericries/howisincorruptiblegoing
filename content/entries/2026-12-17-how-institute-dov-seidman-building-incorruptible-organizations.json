@@ -26,7 +26,8 @@
   "image": "/images/media/how-conversation-seidman.jpg",
   "attribution_image": null,
   "type_metadata": {
-    "audience": "The HOW Institute for Society, 5,352 LinkedIn followers"
+    "audience": "The HOW Institute for Society, 5,352 LinkedIn followers",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,
