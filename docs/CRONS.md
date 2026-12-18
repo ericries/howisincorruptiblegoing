@@ -140,9 +140,7 @@ Report which crons you restored, the roll lines "<name>: <old-id> -> <new-id>" f
 ```
 Morning content scan. Follow docs/SCAN-PROTOCOL.md in the repo for the full standing rules (Apify call pattern, inclusion bar, TikTok blocking rule, entry/image/verify/ship steps, reporting format). Read it first.
 
-DEFERRED WORK — FIRST THING, until Part 2 is out or 2027-01-15, whichever comes first: The HOW Institute for Society published Part 1 of Dov Seidman's two-part HOW Conversation with Eric on 2026-12-17 (2026-12-17-how-institute-dov-seidman-building-incorruptible-organizations; Part 1 is youtube.com/watch?v=9wE-ti-Heuk on @TheHOWInstituteforSociety). Check that channel for "Part 2 of 2". If it is a full episode, ship it as its own entry on its own date per docs/SCAN-PROTOCOL.md section 3 ("A multi-part conversation"), cross-link the two through source_urls, then DELETE this block. If 2027-01-15 passes with no Part 2, delete it and say so.
-
-The Berkeley Newton post-event upgrade, carried here with a deadline on 2026-10-27, was completed on the 28th — summary moved to past tense, "upcoming" tag dropped — and the entry rotated off the rail on the 28th reading correctly. The pattern is worth keeping even with nothing in it: when another job defers work here, it arrives as a FIRST-THING block with its deadline stated, and it gets deleted from this file once done rather than re-run forever.
+DEFERRED WORK: none outstanding. The Berkeley Newton post-event upgrade, carried here with a deadline on 2026-10-27, was completed on the 28th — summary moved to past tense, "upcoming" tag dropped — and the entry rotated off the rail on the 28th reading correctly. The pattern is worth keeping even with nothing in it: when another job defers work here, it arrives as a FIRST-THING block with its deadline stated, and it gets deleted from this file once done rather than re-run forever.
 
 Sources this cycle — run each with waitSecs:0, then scan-triage.py per the protocol:
 1. LinkedIn keyword, TWO queries (harvestapi/linkedin-post-search, postedLimit="24h", maxPosts=40, sortBy="date", callOptions {"maxItems": 25}):

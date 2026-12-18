@@ -510,6 +510,20 @@
     "reason": "promotes an Eric Ries Show episode with Bill Gross, not the book",
     "url": "https://www.linkedin.com/posts/jenmcclellan_theericriesshow-idealabai-entrepreneurship-activity-7539365882280714241-xT-r"
   },
+  "linkedin.com/activity/7539680502241341440": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-19",
+    "reason": "one quoted line in a year-end stack of ten books",
+    "url": "https://www.linkedin.com/posts/stephaniepolen_one-of-my-favorite-sounds-is-the-crack-of-activity-7539680502241341440-lMfI"
+  },
+  "linkedin.com/activity/7539732072702152704": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-19",
+    "reason": "one line in a post about Kering, 1 reaction",
+    "url": "https://www.linkedin.com/posts/johndodds_ft-exclusive-kering-chief-executive-luca-activity-7539732072702152704-RzXv"
+  },
   "linkedin.com/ugcpost/7518577645052448768": {
     "decision": "skip",
     "entry_id": null,
@@ -922,5 +936,12 @@
     "judged": "2026-12-15",
     "reason": "Deusto's nine-book holiday catalogue; one descriptive line on the book",
     "url": "https://www.linkedin.com/posts/jaumemanacasals_estasnavidadesregalalecturas-hoyosrecomiendo-ugcPost-7538284396978626561-Ca29"
+  },
+  "linkedin.com/ugcpost/7539395637784670208": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-19",
+    "reason": "thanks for The Eric Ries Show, not the book",
+    "url": "https://www.linkedin.com/posts/billgrossidealab_theericriesshow-billgross-entrepreneurship-ugcPost-7539395637784670208-9vYr"
   }
 }

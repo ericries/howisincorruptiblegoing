@@ -1,0 +1,40 @@
+{
+  "video_url": null,
+  "image": "/images/podcasts/disruptv.jpg",
+  "attribution_image": "/images/people/vala-afshar.jpg",
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-18T19:00:00Z",
+  "id": "2026-12-18-disruptv-top-25-books-of-2026",
+  "date": "2026-12-18",
+  "type": "milestone",
+  "title": "DisrupTV's Top 25 Books of 2026 includes Incorruptible",
+  "summary": "DisrupTV, the show hosted by Constellation Research's Ray Wang and Salesforce's Vala Afshar, names its Top 25 Books of 2026 from the over 300 authors it has hosted since 2023. Incorruptible is on the list with books by Tom Rath, Marcus Buckingham and Brian Solis.",
+  "attribution": "Vala Afshar",
+  "attribution_title": "DisrupTV co-host; Chief Digital Evangelist, Salesforce",
+  "tags": [
+    "milestone",
+    "award",
+    "disruptv",
+    "best-of-2026"
+  ],
+  "blockquote": "We are grateful for all the brilliant authors who joined us throughout 2026. This is our 4th annual recognition of the over 300 authors who have appeared on our show since 2023.",
+  "blockquote_source": "Vala Afshar on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/valaafshar_disruptv-top-25-books-of-2026-what-activity-7539704162922483712-4qCe",
+  "source_urls": [
+    {
+      "url": "https://x.com/ValaAfshar/status/2133933085775241346",
+      "label": "The list on X (961K followers)"
+    },
+    {
+      "url": "https://howisincorruptiblegoing.com/e/2026-06-05-disruptv-441-ray-wang-vala-afshar/",
+      "label": "Eric's DisrupTV appearance, June 2026"
+    }
+  ],
+  "type_metadata": {
+    "audience": "30 reactions on LinkedIn; 5055 views on X",
+    "award_curator": "DisrupTV",
+    "award_label": "DisrupTV Top 25 Books of 2026",
+    "award_priority": 80
+  }
+}
