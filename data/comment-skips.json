@@ -10948,5 +10948,35 @@
     "url": "https://x.com/Scobleizer/status/2133133967935291691",
     "reason": "conversational aside",
     "skipped_at": "2026-12-17T04:09:25Z"
+  },
+  {
+    "identifier": "tweet:2133728235917828603",
+    "url": "https://x.com/skjsaurabh/status/2133728235917828603",
+    "reason": "quotes someone else's saying (Jack Ma)",
+    "skipped_at": "2026-12-18T02:57:39Z"
+  },
+  {
+    "identifier": "tweet:2133726334778294648",
+    "url": "https://x.com/russellbrunson/status/2133726334778294648",
+    "reason": "about the Bill Gross episode, not the book",
+    "skipped_at": "2026-12-18T02:57:39Z"
+  },
+  {
+    "identifier": "tweet:2133650758369444012",
+    "url": "https://x.com/Idea_lab_AI/status/2133650758369444012",
+    "reason": "show promotion, not the book",
+    "skipped_at": "2026-12-18T02:57:39Z"
+  },
+  {
+    "identifier": "tweet:2133621955458973726",
+    "url": "https://x.com/RonBoire/status/2133621955458973726",
+    "reason": "clip promotion of a shipped episode",
+    "skipped_at": "2026-12-18T02:57:39Z"
+  },
+  {
+    "identifier": "tweet:2133585233437929635",
+    "url": "https://x.com/jasoncrawford/status/2133585233437929635",
+    "reason": "counter-argument about CEO power, not praise",
+    "skipped_at": "2026-12-18T02:57:39Z"
   }
 ]
