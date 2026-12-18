@@ -340,6 +340,16 @@ kept as a labelled source_urls item, so no citation was lost. Add new
 participants there; do not create another. Eric's own Extern appearances are
 a different thing and stay separate.
 
+### A multi-part conversation: each full episode is its own entry
+
+Eric, 2026-12-17, on Dov Seidman's two-part HOW Conversation: "if part 2 is a
+full podcast in its own right, then it can have its own entry". So a part that
+is a complete episode, published separately with its own length and its own
+link, ships as its own entry on its own date, cross-linked to the other part
+through source_urls. A trailer, a clip or a highlights cut from the same
+recording is not a full episode: it goes on the existing entry as a source,
+or nowhere.
+
 ## 4. Writing an entry
 
 - Blockquote must be **exact, contiguous text** from the source. Never
