@@ -271,7 +271,7 @@ if (isMainModule) {
   // (do not lower it). See memory/feedback_highlights_row_grows.md and the
   // 2026-06-04 chat: "the top rows of highlights are meant to get longer
   // and longer, not be pruned".
-  const HIGHLIGHTS_FLOOR = 37;
+  const HIGHLIGHTS_FLOOR = 38;
   // 2026-11-01: 33 → 34 when Sisodia's second endorsement joined the row, then
   // back to 33 the same day. Eric saw the two Sisodia cards on the page and said
   // "remove the older sisodia", so the 2026-10-04 card came out. The floor still
@@ -349,6 +349,8 @@ if (isMainModule) {
     'kieran snyder',     // Founder, Textio; VP AI Transformation, Microsoft
     'denise hearn',      // Co-author, The Myth of Capitalism (FT Best Book 2018) and The Big Fix
     'vlada bortnik',     // Founder and CEO, Marco Polo
+    // Added 2026-12-18 at Eric's direction
+    'judy samuelson',    // Aspen Institute Business and Society Program; The Six New Rules of Business
   ]);
   const normalize = (s: string) => s.toLowerCase().replace(/[‘’]/g, "'").trim();
   for (const f of files) {
