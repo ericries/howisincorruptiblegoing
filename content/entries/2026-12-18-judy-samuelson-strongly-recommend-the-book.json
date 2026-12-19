@@ -1,0 +1,35 @@
+{
+  "video_url": null,
+  "image": null,
+  "attribution_image": "/images/people/judy-samuelson.jpg",
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-19T03:30:00Z",
+  "id": "2026-12-18-judy-samuelson-strongly-recommend-the-book",
+  "date": "2026-12-18",
+  "type": "endorsement",
+  "title": "Judy Samuelson: 'I STRONGLY recommend the book'",
+  "summary": "Samuelson, who leads the Aspen Institute's Business and Society Program, follows her Yale SOM 50 conversation with Eric with a recommendation. She asks what it would take for business schools to teach the playbook, since governance is rarely treated as a discipline.",
+  "attribution": "Judy Samuelson",
+  "attribution_title": "Business and Society Program, Aspen Institute",
+  "tags": [
+    "endorsement",
+    "linkedin",
+    "aspen-institute",
+    "business-schools",
+    "governance"
+  ],
+  "blockquote": "I STRONGLY recommend the book - and his clear advice, based on a ton of experience advising startups",
+  "blockquote_source": "Judy Samuelson on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/judy-samuelson_how-can-a-company-stay-true-to-its-mission-activity-7539840028701532160-0x-s",
+  "source_urls": [
+    {
+      "url": "https://howisincorruptiblegoing.com/e/2026-12-02-yale-som-50-mission-driven-company/",
+      "label": "The Yale SOM 50 conversation"
+    }
+  ],
+  "type_metadata": {
+    "audience": "9 reactions on LinkedIn",
+    "sidebar_quote": "I STRONGLY recommend the book"
+  }
+}
