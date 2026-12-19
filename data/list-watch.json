@@ -49,6 +49,12 @@
       "via": "apify",
       "url": "https://nextbigideaclub.com/magazine/",
       "link_pattern": "/magazine/[^\"?]*best-business-books-20\\d\\d/"
+    },
+    {
+      "id": "leadershipnow",
+      "curator": "Leadership Now (Michael McKinney, LeadingBlog)",
+      "url": "https://www.leadershipnow.com/leadingblog/",
+      "link_pattern": "best_leadership_books"
     }
   ],
   "news_queries": [
