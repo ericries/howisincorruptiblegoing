@@ -22,7 +22,8 @@
   "image": "/images/podcasts/mission-to-the-moon-book-summary.jpg",
   "attribution_image": null,
   "type_metadata": {
-    "audience": "1.4M YouTube subscribers"
+    "audience": "1.4M YouTube subscribers",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,

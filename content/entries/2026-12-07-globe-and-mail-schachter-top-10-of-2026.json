@@ -24,8 +24,7 @@
   "type_metadata": {
     "award_curator": "The Globe and Mail",
     "award_label": "Best business books of 2026 — top 10",
-    "award_priority": 90,
-    "featured": true
+    "award_priority": 90
   },
   "scanner_source": "web-search",
   "verified": false,

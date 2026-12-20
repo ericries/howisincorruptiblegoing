@@ -11494,5 +11494,53 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7538955629126635520?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7538955629126635520%2C7539133431952195584%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287539133431952195584%2Curn%3Ali%3Aactivity%3A7538955629126635520%29",
     "reason": "praise for another book or list, congratulations, or conversation",
     "skipped_at": "2026-12-18T21:45:47Z"
+  },
+  {
+    "identifier": "tweet:2134472712898646487",
+    "url": "https://x.com/the_judge1111/status/2134472712898646487",
+    "reason": "links only",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2134090312100503879",
+    "url": "https://x.com/emeeliojohann/status/2134090312100503879",
+    "reason": "conversational",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2134075843173401057",
+    "url": "https://x.com/MarkusDerFreie/status/2134075843173401057",
+    "reason": "about The Lean Startup",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2134070675581071677",
+    "url": "https://x.com/LeadershipNow/status/2134070675581071677",
+    "reason": "list announcement, shipped as an entry",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2134067599197818961",
+    "url": "https://x.com/NigelHiggs7/status/2134067599197818961",
+    "reason": "question",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2133933361575886865",
+    "url": "https://x.com/RikkiAje__/status/2133933361575886865",
+    "reason": "about another book on the list",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2133924866206134313",
+    "url": "https://x.com/lenshermanCBS/status/2133924866206134313",
+    "reason": "about The Lean Startup method",
+    "skipped_at": "2026-12-20T23:11:38Z"
+  },
+  {
+    "identifier": "tweet:2133854745655681056",
+    "url": "https://x.com/emretok/status/2133854745655681056",
+    "reason": "about The Lean Startup method",
+    "skipped_at": "2026-12-20T23:11:38Z"
   }
 ]
