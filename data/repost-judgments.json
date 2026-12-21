@@ -531,12 +531,47 @@
     "reason": "one line in a post about Kering, 1 reaction",
     "url": "https://www.linkedin.com/posts/johndodds_ft-exclusive-kering-chief-executive-luca-activity-7539732072702152704-RzXv"
   },
+  "linkedin.com/activity/7540015612346142720": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-21",
+    "reason": "one line, 13th of 16, in a year-end list",
+    "url": "https://www.linkedin.com/posts/alicetehlarsson_books-reading-activity-7540015612346142720-bsJ7"
+  },
+  "linkedin.com/activity/7540068941197660160": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-21",
+    "reason": "One of One's year-end thanks; Eric's episode is shipped",
+    "url": "https://www.linkedin.com/posts/darrengold-unlockingpotential_there-is-no-one-right-way-to-be-a-ceo-that-activity-7540068941197660160-wN98"
+  },
+  "linkedin.com/activity/7540113094686199808": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-21",
+    "reason": "a reflection on Leadership Now's list, already shipped",
+    "url": "https://www.linkedin.com/posts/tonymartignett1_leadership-leadershipbooks-illuminatinghiddenbrilliance-activity-7540113094686199808-o9vP"
+  },
   "linkedin.com/activity/7540518959956140032": {
     "decision": "skip",
     "entry_id": null,
     "judged": "2026-12-20",
     "reason": "promo clip of the PCDN episode shipped 2026-05-29",
     "url": "https://www.linkedin.com/posts/craigzelizer_podcast-impactcareers-activity-7540518959956140032-I2IE"
+  },
+  "linkedin.com/activity/7540657476594130944": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-21",
+    "reason": "Arkaro year recap; Eric's episode is shipped",
+    "url": "https://www.linkedin.com/posts/markrblackwell_arkaroinsights-purpose-stewardship-activity-7540657476594130944-EoG9"
+  },
+  "linkedin.com/activity/7540810713615958016": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-21",
+    "reason": "promo for the Lead with Purpose episode, shipped 12-15",
+    "url": "https://www.linkedin.com/posts/ronboire_leadwithpurpose-incorruptible-corporategovernance-activity-7540810713615958016-HR0g"
   },
   "linkedin.com/ugcpost/7518577645052448768": {
     "decision": "skip",
