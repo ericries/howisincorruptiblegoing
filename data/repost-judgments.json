@@ -573,6 +573,13 @@
     "reason": "promo for the Lead with Purpose episode, shipped 12-15",
     "url": "https://www.linkedin.com/posts/ronboire_leadwithpurpose-incorruptible-corporategovernance-activity-7540810713615958016-HR0g"
   },
+  "linkedin.com/activity/7541043709514031104": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-22",
+    "reason": "one checkmark in a 112-book year list",
+    "url": "https://www.linkedin.com/posts/charis-stengos_amazonbestselling-voraciousreader-voraciousreader-activity-7541043709514031104-HoQ6"
+  },
   "linkedin.com/ugcpost/7518577645052448768": {
     "decision": "skip",
     "entry_id": null,
@@ -1006,5 +1013,19 @@
     "judged": "2026-12-20",
     "reason": "newsletter promoting the HOW Conversation, which is shipped as two entries",
     "url": "https://www.linkedin.com/posts/the-how-institute-for-society_howmatters-ugcPost-7539789006411325440--ng7"
+  },
+  "linkedin.com/ugcpost/7540862079549816832": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-22",
+    "reason": "promotes the HOW Conversation, shipped as two entries",
+    "url": "https://www.linkedin.com/posts/the-how-institute-for-society_howconversation-ugcPost-7540862079549816832-r8_t"
+  },
+  "linkedin.com/ugcpost/7540882704419155968": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-22",
+    "reason": "clip of Eric's AI Conference talk, already on the timeline",
+    "url": "https://www.linkedin.com/posts/theaiconference_what-does-putting-customers-first-look-like-ugcPost-7540882704419155968-irwI"
   }
 }
