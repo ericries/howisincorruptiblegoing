@@ -55,6 +55,12 @@
       "curator": "Leadership Now (Michael McKinney, LeadingBlog)",
       "url": "https://www.leadershipnow.com/leadingblog/",
       "link_pattern": "best_leadership_books"
+    },
+    {
+      "id": "innolead",
+      "curator": "InnoLead (Innovation Leader)",
+      "url": "https://innovationleader.com/insights/",
+      "link_pattern": "best-business-books"
     }
   ],
   "news_queries": [

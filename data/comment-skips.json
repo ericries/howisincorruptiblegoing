@@ -12046,5 +12046,17 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7539586361998270465?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7539586361998270465%2C7539875991494778881%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287539875991494778881%2Curn%3Ali%3Aactivity%3A7539586361998270465%29",
     "reason": "another book, a list thank-you, a promo, Eric's own post, or conversation",
     "skipped_at": "2026-12-21T19:33:15Z"
+  },
+  {
+    "identifier": "tweet:2135051093620982080",
+    "url": "https://x.com/lesamitchell/status/2135051093620982080",
+    "reason": "conversational reply",
+    "skipped_at": "2026-12-22T03:00:57Z"
+  },
+  {
+    "identifier": "tweet:2135041163828637885",
+    "url": "https://x.com/robertdavid010/status/2135041163828637885",
+    "reason": "about The Lean Startup",
+    "skipped_at": "2026-12-22T03:00:57Z"
   }
 ]
