@@ -35,6 +35,7 @@
     "audience": "30 reactions on LinkedIn; 5055 views on X",
     "award_curator": "DisrupTV",
     "award_label": "DisrupTV Top 25 Books of 2026",
-    "award_priority": 80
+    "award_priority": 80,
+    "featured": true
   }
 }
