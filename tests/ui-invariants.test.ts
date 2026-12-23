@@ -287,6 +287,9 @@ describe('UpcomingStrip pins point at live cards', () => {
     // sure it's sufficiently prominent". The row scrolls horizontally, so the
     // middle bucket is off-screen on load.
     const front = extractIds('QUOTE_FRONT_ORDER');
-    expect(front).toContain('2026-10-29-raj-sisodia-bookshelf-of-every-leader');
+    // 2026-12-23: the card moved to his newer quote at Eric's direction, so this
+    // asserts a Sisodia card is pinned, not which one; the live-card test above
+    // checks the pin points at a highlighted entry.
+    expect(front.some((id) => id.includes('raj-sisodia'))).toBe(true);
   });
 });
