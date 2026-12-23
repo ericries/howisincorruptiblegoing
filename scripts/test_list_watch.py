@@ -193,3 +193,48 @@ def test_an_index_that_is_itself_a_list_is_checked(tmp_path):
     report = lw.run(cfg, {}, _fetcher({}), DEC, tmp_path, apify_fetch=paid)
     assert [h["url"] for h in report["hits"]] == [t50["url"]]
     assert paid.calls == [t50["url"]]          # the index was not fetched twice
+
+
+# --- results: a page already shipped from can change underneath us ----------------
+#
+# 2026-12-17: Non-Obvious named Incorruptible its Most Important Book of the Year
+# on the same page we had cited for the longlist on 12-03. Every lane missed it for
+# six days: the watcher only follows links it has not seen, and that page was seen
+# and shipped. A result watch re-reads such a page and reports when the text around
+# the book changes.
+
+LONGLIST = "<p>The Longlist</p><p>Incorruptible Eric Ries</p><p>Inside the Box</p>"
+WON = "<p>Most Important · 2026 Winner</p><p>Incorruptible by Eric Ries</p><p>Why Good Companies Go Bad</p>" + LONGLIST
+RESULT_CFG = {"season": {"from": "11-01", "to": "01-31"}, "indexes": [], "news_queries": [],
+              "results": [{"id": "non-obvious-2026", "curator": "Non-Obvious Company",
+                           "url": "https://www.nonobvious.com/awards/2026"}]}
+
+
+def test_a_first_read_of_a_result_page_records_a_baseline(tmp_path):
+    seen = {}
+    rep = lw.run(RESULT_CFG, seen, _fetcher({"https://www.nonobvious.com/awards/2026": LONGLIST}), DEC, tmp_path)
+    assert rep["result_changes"] == []
+    assert "non-obvious-2026" in seen["results"]
+
+
+def test_an_unchanged_result_page_reports_nothing(tmp_path):
+    seen = {}
+    f = _fetcher({"https://www.nonobvious.com/awards/2026": LONGLIST})
+    lw.run(RESULT_CFG, seen, f, DEC, tmp_path)
+    assert lw.run(RESULT_CFG, seen, f, DEC, tmp_path)["result_changes"] == []
+
+
+def test_the_2026_non_obvious_win_is_reported_as_a_change(tmp_path):
+    seen = {}
+    lw.run(RESULT_CFG, seen, _fetcher({"https://www.nonobvious.com/awards/2026": LONGLIST}), DEC, tmp_path)
+    rep = lw.run(RESULT_CFG, seen, _fetcher({"https://www.nonobvious.com/awards/2026": WON}), DEC, tmp_path)
+    assert [c["id"] for c in rep["result_changes"]] == ["non-obvious-2026"]
+
+
+def test_a_change_far_from_the_book_is_not_reported(tmp_path):
+    seen = {}
+    pad = "<p>" + "x" * 2000 + "</p>"
+    lw.run(RESULT_CFG, seen, _fetcher({"https://www.nonobvious.com/awards/2026": LONGLIST + pad + "<p>Newsletter</p>"}), DEC, tmp_path)
+    moved = LONGLIST + pad + "<p>Newsletter signup changed</p>"
+    rep = lw.run(RESULT_CFG, seen, _fetcher({"https://www.nonobvious.com/awards/2026": moved}), DEC, tmp_path)
+    assert rep["result_changes"] == []

@@ -136,7 +136,8 @@ def load_token(env_file: Path = ENV_FILE) -> str | None:
 def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path, apify_fetch=None) -> dict:
     """One pass. Mutates `seen`; returns hits, new headlines and what could not be read."""
     report = {"in_season": in_season(config["season"], today), "hits": [], "headlines": [],
-              "unreachable": [], "needs_token": [], "checked": 0, "deferred": 0}
+              "unreachable": [], "needs_token": [], "checked": 0, "deferred": 0,
+              "result_changes": [], "result_baselines": []}
     if not report["in_season"]:
         return report
     checked = seen.setdefault("checked", {})
@@ -179,6 +180,25 @@ def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path, apif
             if checked[url]["hit"] and _key(url) not in shipped:
                 report["hits"].append({"url": url, "curator": src["curator"]})
 
+    results = seen.setdefault("results", {})
+    for r in config.get("results", []):
+        paid = r.get("via") == "apify"
+        get = apify_fetch if paid else fetch
+        if get is None:
+            report["needs_token"].append(r["id"])
+            continue
+        page = get(r["url"])
+        if not page:
+            report["unreachable"].append(r["id"])
+            continue
+        fp = result_fingerprint(page)
+        prior = results.get(r["id"])
+        results[r["id"]] = {"at": stamp, "fp": fp}
+        if prior is None:
+            report["result_baselines"].append(r["id"])
+        elif prior.get("fp") != fp:
+            report["result_changes"].append({"id": r["id"], "url": r["url"], "curator": r["curator"]})
+
     for q in config.get("news_queries", []):
         rss = fetch(NEWS_RSS.format(q=urllib.parse.quote_plus(q)))
         if not rss:
@@ -189,6 +209,24 @@ def run(config: dict, seen: dict, fetch, today: dt.date, entries_dir: Path, apif
                 shown[h["title"]] = stamp
                 report["headlines"].append(h)
     return report
+
+
+WINDOW = 400
+
+
+def result_fingerprint(page: str) -> str:
+    """A hash of the text around each mention of the book, and nothing else.
+
+    A result watch re-reads a page we have already shipped from -- a longlist
+    that will later carry the shortlist and the winners on the same URL. Hashing
+    the whole page would report every footer and newsletter-box edit; hashing
+    only the neighbourhood of "Incorruptible" reports what moved next to it.
+    """
+    import hashlib
+    text = page_text(page)
+    spans = [text[max(0, m.start() - WINDOW): m.end() + WINDOW]
+             for m in re.finditer(r"incorruptible", text, re.I)]
+    return hashlib.sha1("\n--\n".join(spans).encode("utf-8")).hexdigest()
 
 
 def http_fetch(url: str) -> str | None:
@@ -230,6 +268,10 @@ def main(argv: list[str]) -> int:
     read = n_idx - len([u for u in report["unreachable"] if not u.startswith("news:")]) - len(report["needs_token"])
     print(f"List watch: {read}/{n_idx} "
           f"list indexes read, {report['checked']} new list page(s) checked.")
+    for c in report["result_changes"]:
+        print(f"  RESULT CHANGED  {c['curator']}: {c['url']} -- the text around the book moved; read the page now")
+    if report["result_baselines"]:
+        print(f"  result watches baselined: {', '.join(report['result_baselines'])}")
     for h in report["hits"]:
         print(f"  HIT  {h['curator']}: {h['url']}")
     if not report["hits"]:

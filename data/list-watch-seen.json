@@ -139,5 +139,11 @@
     "What were the best books of 2026? Our experts recommended your next big read - The Globe and Mail": "2026-12-10",
     "Zhadan, Andrukhovych, and Chekh: PEN Ukraine named the 186 best Ukrainian books of the year - LIGA.net": "2026-12-23",
     "‘I’ve never read anything quite like it’: writers choose the best books of 2026 - The Observer": "2026-12-09"
+  },
+  "results": {
+    "porchlight-2026-awards": {
+      "at": "2026-12-23",
+      "fp": "11e5cc493feafab6d22a4954149c9fac3354d057"
+    }
   }
 }

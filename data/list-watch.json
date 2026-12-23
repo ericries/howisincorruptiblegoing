@@ -91,5 +91,13 @@
       "why": "lists render by JavaScript"
     }
   ],
-  "apify_budget": 15
+  "apify_budget": 15,
+  "results": [
+    {
+      "id": "porchlight-2026-awards",
+      "curator": "Porchlight Business Book Awards 2026",
+      "url": "https://www.porchlightbooks.com/blogs/news/the-2026-porchlight-business-book-awards-longlist",
+      "note": "Longlist shipped 2026-12-10; the shortlist and winners follow in January. Retire once the result ships."
+    }
+  ]
 }
