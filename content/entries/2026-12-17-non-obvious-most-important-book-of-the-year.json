@@ -1,0 +1,40 @@
+{
+  "video_url": null,
+  "image": null,
+  "attribution_image": null,
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-23T18:30:00Z",
+  "id": "2026-12-17-non-obvious-most-important-book-of-the-year",
+  "date": "2026-12-17",
+  "type": "milestone",
+  "title": "Non-Obvious names Incorruptible the Most Important Book of the Year",
+  "summary": "The 2026 Non-Obvious Book Awards name five winners from more than 1,400 entries, and Incorruptible is the winner for Most Important. The other four are by William Rankin, Ethan Mollick, Joe Rohde and Lindsay Owens.",
+  "attribution": "Non-Obvious Company",
+  "attribution_title": "2026 Non-Obvious Book Awards",
+  "tags": [
+    "milestone",
+    "award",
+    "non-obvious",
+    "best-of-2026"
+  ],
+  "blockquote": "Eric Ries wrote the book on building a startup, and he now admits it left something out: how to protect what you've built. We usually blame bad people when good companies go wrong. Ries looks at how those companies were designed in the first place. If you run a platform people depend on, or work for someone who does, this is your guidebook.",
+  "blockquote_source": "Non-Obvious Book Awards 2026",
+  "source_url": "https://www.nonobvious.com/awards/2026",
+  "source_urls": [
+    {
+      "url": "https://howisincorruptiblegoing.com/e/2026-12-03-non-obvious-book-awards-longlist/",
+      "label": "The longlist, December 3"
+    },
+    {
+      "url": "https://www.linkedin.com/posts/simonrogersjournalist_one-of-the-best-parts-of-the-non-obvious-activity-7541483924665909248-ee_Z",
+      "label": "Simon Rogers, fellow longlisted author, congratulating the winners"
+    }
+  ],
+  "type_metadata": {
+    "audience": "Non-Obvious newsletter, 100,000+ readers",
+    "award_curator": "Non-Obvious Company",
+    "award_label": "Most Important Book of the Year, 2026 Non-Obvious Book Awards",
+    "award_priority": 92
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "video_url": null,
+  "image": "/images/cards/2026-12-23-david-carboni-incorruptible.png",
+  "attribution_image": null,
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-23T18:30:00Z",
+  "id": "2026-12-23-david-carboni-incorruptible",
+  "date": "2026-12-23",
+  "type": "endorsement",
+  "title": "David Carboni is building HairTracker so 'its mission isn't dependent on the people who happen to be making decisions today'",
+  "summary": "Carboni, a startup CTO, describes encoding HairTracker's principles into an AI agent that can challenge proposed changes that drift from the mission, and credits Incorruptible for the thinking.",
+  "attribution": "David Carboni",
+  "attribution_title": "Startup & SME CTO; HairTracker",
+  "tags": [
+    "endorsement",
+    "linkedin",
+    "founder",
+    "ai"
+  ],
+  "blockquote": "Thanks to Eric Ries and his work on Incorruptible, I've been thinking more deeply about how organisations can remain mission-aligned long after their founders have moved on.\n\nOrganisations rarely lose trust overnight. Quiet compromises erode their character until, seemingly suddenly, they fall apart.\n\nI want to build HairTracker so that its mission isn't dependent on the people who happen to be making decisions today. It's embedded in how those decisions get made.",
+  "blockquote_source": "David Carboni on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/davidcarboni_eric-ries-ericries-on-x-activity-7541513043608768513-amdC",
+  "source_urls": [],
+  "type_metadata": {
+    "audience": "2 reactions on LinkedIn"
+  }
+}

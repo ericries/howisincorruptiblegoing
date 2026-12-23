@@ -1,0 +1,28 @@
+{
+  "video_url": null,
+  "image": null,
+  "attribution_image": "/images/people/kalev-kaarna.jpg",
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-23T18:30:00Z",
+  "id": "2026-12-23-kalev-kaarna-incorruptible",
+  "date": "2026-12-23",
+  "type": "endorsement",
+  "title": "Kalev Kaarna on rethinking startup boards: Incorruptible 'makes a strong case'",
+  "summary": "Kaarna, who helped pre-seed startups at the Superangel investment fund, explains a change of mind about startup boards, which once looked like a necessary evil. Incorruptible is the third of four sources behind it.",
+  "attribution": "Kalev Kaarna",
+  "attribution_title": "Superangel",
+  "tags": [
+    "endorsement",
+    "linkedin",
+    "investor",
+    "boards"
+  ],
+  "blockquote": "He makes a strong case that there are a few very crucial points in SHAs and governance which 𝗺𝗮𝗸𝗲 𝗼𝗿 𝗯𝗿𝗲𝗮𝗸 the long term success of startups. Most founders don’t even know that they should care about these.",
+  "blockquote_source": "Kalev Kaarna on LinkedIn",
+  "source_url": "https://www.linkedin.com/posts/kalev-kaarna_adam-grant-whats-something-youve-changed-activity-7541487054304718848-122v",
+  "source_urls": [],
+  "type_metadata": {
+    "audience": "6 reactions on LinkedIn"
+  }
+}

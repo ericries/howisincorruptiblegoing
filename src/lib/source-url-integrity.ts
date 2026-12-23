@@ -25,6 +25,10 @@ export const SHARED_CANONICAL_URLS: readonly string[] = [
   // (type=social), with different blockquotes. Resolved in the 2026-10-25 recall
   // audit — a genuine shared canonical page, not a duplicate.
   'https://www.youtube.com/watch?v=amMWk-Ky-EE',
+  // Non-Obvious publishes the longlist and the winners on one page per year.
+  // One entry is the longlist placement (2026-12-03), the other the Most
+  // Important win (2026-12-17), with different blockquotes. Added 2026-12-23.
+  'https://www.nonobvious.com/awards/2026',
 ];
 
 const PLACEHOLDER_TOKENS = [
