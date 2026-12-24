@@ -12340,5 +12340,23 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540702869558063120?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7540702869558063120%2C7541037232451641344%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541037232451641344%2Curn%3Ali%3Aactivity%3A7540702869558063120%29",
     "reason": "another book, a list thank-you, a promo, Eric's own post, or conversation",
     "skipped_at": "2026-12-23T19:19:37Z"
+  },
+  {
+    "identifier": "tweet:2135794546881765511",
+    "url": "https://x.com/TheRealCyberDad/status/2135794546881765511",
+    "reason": "conversational, or about The Lean Startup",
+    "skipped_at": "2026-12-24T03:34:11Z"
+  },
+  {
+    "identifier": "tweet:2135621758640398413",
+    "url": "https://x.com/jlcasal/status/2135621758640398413",
+    "reason": "conversational, or about The Lean Startup",
+    "skipped_at": "2026-12-24T03:34:11Z"
+  },
+  {
+    "identifier": "tweet:2135603194617122938",
+    "url": "https://x.com/yolandaGH/status/2135603194617122938",
+    "reason": "conversational, or about The Lean Startup",
+    "skipped_at": "2026-12-24T03:34:11Z"
   }
 ]
