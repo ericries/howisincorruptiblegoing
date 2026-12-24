@@ -35,6 +35,7 @@
     "audience": "Non-Obvious newsletter, 100,000+ readers",
     "award_curator": "Non-Obvious Company",
     "award_label": "Most Important Book of the Year, 2026 Non-Obvious Book Awards",
-    "award_priority": 92
+    "award_priority": 92,
+    "featured": true
   }
 }
