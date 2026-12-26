@@ -12358,5 +12358,137 @@
     "url": "https://x.com/yolandaGH/status/2135603194617122938",
     "reason": "conversational, or about The Lean Startup",
     "skipped_at": "2026-12-24T03:34:11Z"
+  },
+  {
+    "identifier": "comment:7542382712230150144",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542290665003487232?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7542290665003487232%2C7542382712230150144%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542382712230150144%2Curn%3Ali%3Aactivity%3A7542290665003487232%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542338963810889728",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542290665003487232?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7542290665003487232%2C7542338963810889728%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542338963810889728%2Curn%3Ali%3Aactivity%3A7542290665003487232%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7542290665003487232",
+    "url": "https://www.linkedin.com/posts/khwajashaik_khwajastake-ksgems-ceo-activity-7542290665003487232-WDIE",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542370558378889216",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540810713615958016?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7540810713615958016%2C7542370558378889216%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542370558378889216%2Curn%3Ali%3Aactivity%3A7540810713615958016%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7542356262571790336",
+    "url": "https://www.linkedin.com/posts/adamlgerber_these-are-my-favorite-reads-of-2026-with-activity-7542356262571790336-wWJk",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542333928565559296",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542327725533990912?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7542327725533990912%2C7542333928565559296%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542333928565559296%2Curn%3Ali%3Aactivity%3A7542327725533990912%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7542327725533990912",
+    "url": "https://www.linkedin.com/posts/yoyo-maeght-3a6b4944_nativite-noel-marmitta-activity-7542327725533990912-CBy-",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542336594431655936",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542255679156219904?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7542255679156219904%2C7542336594431655936%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542336594431655936%2Curn%3Ali%3Aactivity%3A7542255679156219904%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7542255679156219904",
+    "url": "https://www.linkedin.com/posts/ebroosjl_eric-ries-incorruptible-why-good-companies-activity-7542255679156219904-ONKJ",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7541865383201267712",
+    "url": "https://www.linkedin.com/posts/michaelkitces_podcast-advisorspodcast-activity-7541865383201267712-vWQT",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542180839103569920",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541816198376882176?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541816198376882176%2C7542180839103569920%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542180839103569920%2Curn%3Ali%3Aactivity%3A7541816198376882176%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7541785240495632384",
+    "url": "https://www.linkedin.com/posts/adam-h-mayingu-64179126_incorruptible-why-good-companies-go-bad-activity-7541785240495632384-6b9d",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7541816198376882176",
+    "url": "https://www.linkedin.com/posts/cristianokruel_entre-meus-melhores-livros-de-2026-este-activity-7541816198376882176-gltV",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "activity:7541680605386801152",
+    "url": "https://www.linkedin.com/posts/ebroosjl_at-us-bank-we-paid-mckinsey-over-12-activity-7541680605386801152-JG4Q",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7541604503347740672",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541483924665909248?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541483924665909248%2C7541604503347740672%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541604503347740672%2Curn%3Ali%3Aactivity%3A7541483924665909248%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542189044194107392",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541472776075927552?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541472776075927552%2C7542189044194107392%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542189044194107392%2Curn%3Ali%3Aactivity%3A7541472776075927552%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7541749327048757249",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541472776075927552?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541472776075927552%2C7541749327048757249%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541749327048757249%2Curn%3Ali%3Aactivity%3A7541472776075927552%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7541587841487679488",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541472776075927552?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541472776075927552%2C7541587841487679488%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541587841487679488%2Curn%3Ali%3Aactivity%3A7541472776075927552%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7542263715446812673",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7541438739882082304?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7541438739882082304%2C7542263715446812673%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542263715446812673%2Curn%3Ali%3Aactivity%3A7541438739882082304%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7541889849432141824",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540702869558063120?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7540702869558063120%2C7541889849432141824%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541889849432141824%2Curn%3Ali%3Aactivity%3A7540702869558063120%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "comment:7541741951243665408",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7540295207490170880?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7540295207490170880%2C7541741951243665408%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287541741951243665408%2Curn%3Ali%3Aactivity%3A7540295207490170880%29",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "tweet:2136240610680144046",
+    "url": "https://x.com/AMotmaen/status/2136240610680144046",
+    "reason": "post already shipped, another book, conversation, or unrelated",
+    "skipped_at": "2026-12-26T02:20:07Z"
   }
 ]
