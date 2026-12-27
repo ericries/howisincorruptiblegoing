@@ -25,7 +25,8 @@
   "image": "/images/media/la-nacion-diez-lecturas-management.jpg",
   "attribution_image": null,
   "type_metadata": {
-    "audience": "LA NACION (Argentina)"
+    "audience": "LA NACION (Argentina)",
+    "featured": true
   },
   "scanner_source": "social-scan",
   "verified": false,
