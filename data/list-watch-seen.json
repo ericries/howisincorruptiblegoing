@@ -81,6 +81,7 @@
     "Best books of 2026: Were these books on your reading list? - WFTV": "2026-12-09",
     "Best books of 2026: our expert readers share their picks - The Conversation": "2026-12-09",
     "Best books of 2026: the critics’ favourites - The Week": "2026-12-25",
+    "Best-Selling Authors Share Their Favorite Books of 2026 - Katie Couric Media": "2026-12-26",
     "Booked Up: The Best Books of 2026 - CounterPunch.org": "2026-12-19",
     "Books by Princeton professors make 2026 year-end ‘best-of’ lists - Princeton University": "2026-12-25",
     "Books to give as gifts for Christmas and Three Kings Day: The 30 best books of 2026 - Diari ARA": "2026-12-25",
@@ -95,6 +96,7 @@
     "Need a last minute gift? Catherine Raynes' Best Books of 2026 - Newstalk ZB": "2026-12-20",
     "Noelle McCarthy’s best books of 2026 - The Spinoff": "2026-12-20",
     "One for the Books: So many good books in 2026 — here are a few of the best - Chicago Tribune": "2026-12-25",
+    "One for the Books: So many good books in 2026 — here are a few of the best - NewsBreak: Local News & Alerts": "2026-12-26",
     "One of the Best Books of 2026 Reveals the Pure Insanity of the California Gold Rush and Finds Eerie Parallels to the AI Boom: 'Unprepared for What They Unleashed' - Entrepreneur": "2026-12-19",
     "Our Top 5 Business Books of the Year - 425 Business": "2026-12-09",
     "Polar gothic, Muriel Spark and an inspirational teacher: Guardian readers’ best books of 2026 - AOL.co.uk": "2026-12-21",
@@ -144,16 +146,19 @@
     "The New York Times Book Review has released its list of the 10 best books of 2026 - LIGA.net": "2026-12-16",
     "The Year in Review: Best Books of 2026 - Frieze": "2026-12-12",
     "The best books of 2026 - Cyprus Mail": "2026-12-25",
+    "The best books of 2026 according to Multnomah County librarians - NewsBreak: Local News & Alerts": "2026-12-26",
     "The best books of 2026, according to your local public media nerds - Chicago Sun-Times": "2026-12-21",
     "The best books of 2026, as chosen by The Economist - The Economist": "2026-12-09",
     "The best books of 2026: David Robinson picks his highlights - The Scotsman": "2026-12-19",
     "The best history and politics books of 2026 - The Guardian": "2026-12-09",
     "The best of the best of this year’s books - The Boston Globe": "2026-12-25",
     "The spirit of travel writing is vibrantly alive and well: Eight of the best travel books for 2026 - BBC": "2026-12-10",
+    "These Are the Best Books of 2026—How Many Have You Read? - Sunset Magazine": "2026-12-26",
     "These are the 15 best books of 2026, ranked - USA Today": "2026-12-12",
     "These are the 20 best books of 2026, according to Amazon Books editors - New York Post": "2026-12-16",
     "This Is One of Our 10 Best Books of 2026. The First Page Shows You Why. - The New York Times": "2026-12-09",
     "Top 10 business books of 2026 - Fast Company": "2026-12-22",
+    "Underneath the covers: The best books of 2026 - Daily Monitor": "2026-12-26",
     "Video: How We Choose the 10 Best Books of the Year - The New York Times": "2026-12-09",
     "Video: Our 10 Best Books of 2026, Revealed - The New York Times": "2026-12-09",
     "What were the best books of 2026? Our experts recommended your next big read - The Globe and Mail": "2026-12-10",
@@ -162,7 +167,7 @@
   },
   "results": {
     "porchlight-2026-awards": {
-      "at": "2026-12-25",
+      "at": "2026-12-26",
       "fp": "11e5cc493feafab6d22a4954149c9fac3354d057"
     }
   }

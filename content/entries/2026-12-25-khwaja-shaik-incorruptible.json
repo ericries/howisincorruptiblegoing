@@ -16,7 +16,12 @@
   "blockquote": "8 books for 2027, and 8 questions for your next board meeting: … 7. Incorruptible, Eric Ries: What protects our mission from our success?",
   "blockquote_source": "Khwaja Shaik on LinkedIn",
   "source_url": "https://www.linkedin.com/posts/khwajashaik_khwajastake-ksgems-ceo-activity-7542290665003487232-WDIE",
-  "source_urls": [],
+  "source_urls": [
+    {
+      "url": "https://www.linkedin.com/posts/khwajashaik_khwajastake-ksgems-boardgovernance-ugcPost-7542597617202126850-MPW0",
+      "label": "The same list in his newsletter, Khwaja on Board Excellence (nearly 5,000 subscribers)"
+    }
+  ],
   "video_url": null,
   "image": null,
   "attribution_image": "/images/people/khwaja-shaik.jpg",
