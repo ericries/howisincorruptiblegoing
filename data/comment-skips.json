@@ -12490,5 +12490,11 @@
     "url": "https://x.com/AMotmaen/status/2136240610680144046",
     "reason": "post already shipped, another book, conversation, or unrelated",
     "skipped_at": "2026-12-26T02:20:07Z"
+  },
+  {
+    "identifier": "tweet:2136666455944921329",
+    "url": "https://x.com/while/status/2136666455944921329",
+    "reason": "about The Lean Startup, not Incorruptible",
+    "skipped_at": "2026-12-27T02:35:14Z"
   }
 ]

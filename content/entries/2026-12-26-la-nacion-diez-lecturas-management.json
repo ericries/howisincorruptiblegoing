@@ -1,0 +1,33 @@
+{
+  "id": "2026-12-26-la-nacion-diez-lecturas-management",
+  "date": "2026-12-26",
+  "type": "media",
+  "title": "LA NACION: 'Los valores son fáciles de defender cuando no cuestan dinero'",
+  "summary": "Andrés Hatum's summer reading column in LA NACION picks ten books for executives on vacation, and Incorruptibles, the Deusto edition, is one of them. He credits Ries with taking the question of values out of founders' good intentions and into how companies are built.",
+  "attribution": "Andrés Hatum",
+  "attribution_title": "LA NACION, Diez lecturas para desintoxicarse del management",
+  "tags": [
+    "media",
+    "argentina",
+    "spanish",
+    "reading-list"
+  ],
+  "blockquote": "Los valores son fáciles de defender cuando no cuestan dinero. La prueba aparece cuando respetarlos supone renunciar a una oportunidad rentable o contrariar a alguien poderoso. La contribución de Ries consiste en llevar esta discusión al diseño de las organizaciones, en lugar de dejarla librada a la buena voluntad de sus fundadores.",
+  "blockquote_source": "Andrés Hatum, LA NACION",
+  "source_url": "https://www.lanacion.com.ar/economia/negocios/diez-lecturas-para-desintoxicarse-del-management-nid26122026/",
+  "source_urls": [
+    {
+      "url": "https://www.linkedin.com/posts/ahatum_diez-lecturas-para-desintoxicarse-del-activity-7542603667619844096-S3BE",
+      "label": "Andrés Hatum on LinkedIn"
+    }
+  ],
+  "video_url": null,
+  "image": "/images/media/la-nacion-diez-lecturas-management.jpg",
+  "attribution_image": null,
+  "type_metadata": {
+    "audience": "LA NACION (Argentina)"
+  },
+  "scanner_source": "social-scan",
+  "verified": false,
+  "created_at": "2026-12-27T03:00:00Z"
+}
