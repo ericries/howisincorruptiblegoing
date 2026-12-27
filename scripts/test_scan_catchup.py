@@ -435,3 +435,18 @@ def test_the_last_fire_is_read_back_from_what_cron_prompt_recorded(tmp_path):
     warn = sc.zone_warnings(SYD, path=p)
     assert any("watchdog" in w for w in warn) and any("morning-scan" in w for w in warn)
     assert sc.zone_warnings(LA, path=p) == []
+
+
+def test_one_late_job_is_a_late_fire_not_a_zone_shift(tmp_path):
+    # 2026-12-27: the comment archive was run by hand inside the 12-25
+    # catch-up, 7.5h after its slot, and every other job fired on time.
+    # A zone shift moves every job at once; one late job is a catch-up or a
+    # laptop that was shut, and calling it a zone mismatch told the reader
+    # to "trust nothing" in a schedule that was correct.
+    p = tmp_path / "fires.json"
+    sc.record_fire("comment-archive", dt.datetime(2026, 12, 25, 18, 16, tzinfo=LA).astimezone(UTC), "47 10 * * 1,3,5", path=p)
+    sc.record_fire("watchdog", dt.datetime(2026, 12, 27, 8, 47, tzinfo=LA).astimezone(UTC), "17 8 * * *", path=p)
+    sc.record_fire("morning-scan", dt.datetime(2026, 12, 27, 9, 37, tzinfo=LA).astimezone(UTC), "7 9 * * *", path=p)
+    assert sc.zone_warnings(LA, path=p) == []
+    late = sc.late_fires(LA, path=p)
+    assert len(late) == 1 and "comment-archive" in late[0]

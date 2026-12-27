@@ -259,7 +259,7 @@ def record_fire(job: str, when: _dt.datetime, cron: str, path: Path | None = Non
     p.write_text(_json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
-def zone_warnings(tz: _dt.tzinfo | None = None, path: Path | None = None) -> list[str]:
+def _mismatches(tz: _dt.tzinfo | None, path: Path | None) -> list[str]:
     p = _fires_path(path)
     if not p.exists():
         return []
@@ -272,6 +272,23 @@ def zone_warnings(tz: _dt.tzinfo | None = None, path: Path | None = None) -> lis
             out.append(f"{job} last fired {fired.astimezone(tz):%a %d %H:%M} here, "
                        f"{h:g}h after its `{rec['cron']}` slot")
     return out
+
+
+# A zone shift moves every job at once; a single late job is a catch-up run
+# or a laptop that was shut. On 2026-12-27 one hand-run catch-up job printed
+# ZONE MISMATCH over a schedule that was correct. Two jobs must agree.
+ZONE_SHIFT_MIN_JOBS = 2
+
+
+def zone_warnings(tz: _dt.tzinfo | None = None, path: Path | None = None) -> list[str]:
+    out = _mismatches(tz, path)
+    return out if len(out) >= ZONE_SHIFT_MIN_JOBS else []
+
+
+def late_fires(tz: _dt.tzinfo | None = None, path: Path | None = None) -> list[str]:
+    """A lone late fire: worth a line, not an accusation."""
+    out = _mismatches(tz, path)
+    return out if len(out) < ZONE_SHIFT_MIN_JOBS else []
 
 
 RAW_DIR = ROOT / "data" / "archive" / "linkedin-raw"
@@ -390,6 +407,8 @@ def _main() -> int:
         for w in warn:
             print(f"  {w}")
         print()
+    for w in late_fires():
+        print(f"Late fire (one job only, so not a zone shift): {w}")
     rows = overdue(now)
     if not rows:
         print("Catch-up: nothing overdue.")
