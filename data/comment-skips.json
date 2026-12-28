@@ -12502,5 +12502,65 @@
     "url": "https://x.com/interintellect_/status/2137375571994677630",
     "reason": "Interintellect promoting a clip of the April SuperSalon, already on the timeline as 2026-04-21-interintellect-anna-gat-salon; organiser promo, not a reader comment",
     "skipped_at": "2026-12-28T02:33:49Z"
+  },
+  {
+    "identifier": "activity:7542654216884924417",
+    "url": "https://www.linkedin.com/posts/sarareededd_2026-top-nonfiction-reads-activity-7542654216884924417-i2Jd",
+    "reason": "Sara Reed's year-end list, shipped 12-26 as 2026-12-26-sara-reed-18-nonfiction-books-2026",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542985963602509825",
+    "url": "https://www.linkedin.com/posts/kauko-kujala-1ab0a2b5_2027-the-year-of-implementation-master-activity-7542985963602509825-NVa9",
+    "reason": "AI-standards post using 'incorruptible' as an adjective; no reference to the book",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542929156766855168",
+    "url": "https://www.linkedin.com/posts/kauko-kujala-1ab0a2b5_2027-the-year-of-implementation-master-activity-7542929156766855168-_FNo",
+    "reason": "AI-standards post using 'incorruptible' as an adjective; no reference to the book",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542748173111418880",
+    "url": "https://www.linkedin.com/posts/efrainmartinezfigueroa_samuel-garc%C3%ADa-aclara-investigaci%C3%B3n-de-la-activity-7542748173111418880-CapA",
+    "reason": "Mexican politics: Samuel García saying 'soy incorruptible'",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542732036587798528",
+    "url": "https://www.linkedin.com/posts/prof-dr-apostle-abel-nzigirabarya-318453251_prof-dr-apostle-abel-nzigirabarya-is-vlalmogap-activity-7542732036587798528-sgZh",
+    "reason": "religious post; word collision",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542829918821343232",
+    "url": "https://www.linkedin.com/posts/joselito-maglalang-38869b3a2_this-is-simply-a-sharing-of-thoughtsreflections-activity-7542829918821343232-yA_s",
+    "reason": "Philippine voter-guide post; word collision",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542963612148101120",
+    "url": "https://www.linkedin.com/posts/jean-charles-maire-865b9a21_entretien-exclusif-et-passionnant-avec-fran%C3%A7ois-activity-7542963612148101120-9xP7",
+    "reason": "French post praising an interviewee as 'cet incorruptible'; no reference to the book",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542828853455544320",
+    "url": "https://www.linkedin.com/posts/chiwon-kim-south-korea-046a9bb9_activity-7542828853455544320-a8Hu",
+    "reason": "religious post; word collision",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542677188962234368",
+    "url": "https://www.linkedin.com/posts/georgia-ballentine-4731961b3_1-corinthians-1550-52-50now-this-i-say-activity-7542677188962234368-uj09",
+    "reason": "1 Corinthians 15; word collision",
+    "skipped_at": "2026-12-28T16:47:22Z"
+  },
+  {
+    "identifier": "activity:7542705941868277760",
+    "url": "https://www.linkedin.com/posts/diario-c-veinticuatro-000887416_samuel-garc%C3%ADa-niega-desv%C3%ADo-de-recursos-y-activity-7542705941868277760-64Ln",
+    "reason": "Mexican politics: Samuel García saying 'soy incorruptible'",
+    "skipped_at": "2026-12-28T16:47:22Z"
   }
 ]
