@@ -12496,5 +12496,11 @@
     "url": "https://x.com/while/status/2136666455944921329",
     "reason": "about The Lean Startup, not Incorruptible",
     "skipped_at": "2026-12-27T02:35:14Z"
+  },
+  {
+    "identifier": "tweet:2137375571994677630",
+    "url": "https://x.com/interintellect_/status/2137375571994677630",
+    "reason": "Interintellect promoting a clip of the April SuperSalon, already on the timeline as 2026-04-21-interintellect-anna-gat-salon; organiser promo, not a reader comment",
+    "skipped_at": "2026-12-28T02:33:49Z"
   }
 ]
