@@ -77,6 +77,7 @@
     "Amazon releases its Best Books of 2026 list - WGN Radio 720": "2026-12-11",
     "Amazon’s Editors Reveal Their Favorite Books of 2026 - The Daily Beast": "2026-12-15",
     "Asking Two AIs What Are The Best Business Books - NewsBreak: Local News & Alerts": "2026-12-20",
+    "Best Books of 2026 and Where to Read Them in L.A. - LAmag": "2026-12-28",
     "Best Books of 2026: TCA Raghavan's Top Picks on History, Foreign Policy, and More - Open Magazine": "2026-12-25",
     "Best books of 2026: Were these books on your reading list? - WFTV": "2026-12-09",
     "Best books of 2026: our expert readers share their picks - The Conversation": "2026-12-09",
@@ -98,6 +99,7 @@
     "One for the Books: So many good books in 2026 — here are a few of the best - Chicago Tribune": "2026-12-25",
     "One for the Books: So many good books in 2026 — here are a few of the best - NewsBreak: Local News & Alerts": "2026-12-26",
     "One of the Best Books of 2026 Reveals the Pure Insanity of the California Gold Rush and Finds Eerie Parallels to the AI Boom: 'Unprepared for What They Unleashed' - Entrepreneur": "2026-12-19",
+    "Opinion | ‘A standout’: The best books of 2026 - The Washington Post": "2026-12-28",
     "Our Top 5 Business Books of the Year - 425 Business": "2026-12-09",
     "Polar gothic, Muriel Spark and an inspirational teacher: Guardian readers’ best books of 2026 - AOL.co.uk": "2026-12-21",
     "Polar gothic, Muriel Spark and an inspirational teacher: Guardian readers’ best books of 2026 - The Guardian": "2026-12-09",
@@ -157,7 +159,9 @@
     "These Are the Best Books of 2026—How Many Have You Read? - Sunset Magazine": "2026-12-26",
     "These are the 15 best books of 2026, ranked - Elko Daily Free Press": "2026-12-27",
     "These are the 15 best books of 2026, ranked - JournalStar.com": "2026-12-27",
+    "These are the 15 best books of 2026, ranked - Tulsa World": "2026-12-28",
     "These are the 15 best books of 2026, ranked - USA Today": "2026-12-12",
+    "These are the 15 best books of 2026, ranked - Wisconsin State Journal": "2026-12-28",
     "These are the 20 best books of 2026, according to Amazon Books editors - New York Post": "2026-12-16",
     "This Is One of Our 10 Best Books of 2026. The First Page Shows You Why. - The New York Times": "2026-12-09",
     "Top 10 business books of 2026 - Fast Company": "2026-12-22",
@@ -171,7 +175,7 @@
   },
   "results": {
     "porchlight-2026-awards": {
-      "at": "2026-12-27",
+      "at": "2026-12-28",
       "fp": "11e5cc493feafab6d22a4954149c9fac3354d057"
     }
   }
