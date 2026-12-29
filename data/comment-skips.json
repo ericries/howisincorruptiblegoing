@@ -12928,5 +12928,41 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7542255679156219904?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7542255679156219904%2C7542529826990096384%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287542529826990096384%2Curn%3Ali%3Aactivity%3A7542255679156219904%29",
     "reason": "generic reply that names no idea from the book",
     "skipped_at": "2026-12-28T19:19:05Z"
+  },
+  {
+    "identifier": "tweet:2137695116127326299",
+    "url": "https://x.com/PaulGusGarcia/status/2137695116127326299",
+    "reason": "links about Anthropic's desktop scanner; no observation about the book",
+    "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "tweet:2137694712677146642",
+    "url": "https://x.com/PaulGusGarcia/status/2137694712677146642",
+    "reason": "uses 'mission-hopeful' to criticise Anthropic and asks Eric to weigh in; the term is unverified as the book's, and this is a dispute about a third party",
+    "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "tweet:2137618960418046382",
+    "url": "https://x.com/onejasonknight/status/2137618960418046382",
+    "reason": "Jason Knight's podcast year recap; Eric's episode is not new",
+    "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "tweet:2137614303985565879",
+    "url": "https://x.com/binaryreality/status/2137614303985565879",
+    "reason": "IMVU anecdote, not the book",
+    "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "tweet:2137600378837598636",
+    "url": "https://x.com/Chloe_XS3/status/2137600378837598636",
+    "reason": "'Exactly. Good add' on a Lean Startup tweet",
+    "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "tweet:2137573787545502151",
+    "url": "https://x.com/emrecancode/status/2137573787545502151",
+    "reason": "about The Lean Startup, not Incorruptible",
+    "skipped_at": "2026-12-29T02:35:34Z"
   }
 ]
