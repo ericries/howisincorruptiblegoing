@@ -88,3 +88,37 @@ def test_a_decline_recorded_under_the_old_actor_still_holds():
     out = gt.triage([TORTUGA], shipped_urls=set(), shipped_names=set(),
                     declined={TORTUGA["reviewKcaId"]: {"reason": "thin", "on": "2026-11-30"}})
     assert out[0].status == "declined"
+
+
+def test_triaging_a_pull_records_that_the_scan_ran(tmp_path, monkeypatch):
+    # 2026-12-29: the 12-28 scan ran and shipped two reviews, but the job never
+    # said to write the watermark, so scan_catchup reported Goodreads as missed.
+    # Triage is the one step every run takes on the archived pull, so it records
+    # the run itself, dated by the pull's own scrape time rather than "now".
+    import scan_state
+    state = tmp_path / "state.json"
+    monkeypatch.setattr(scan_state, "STATE_PATH", state)
+    monkeypatch.setattr(gt, "_shipped", lambda: (set(), set()))
+    monkeypatch.setattr(gt, "load_ledger", lambda: {})
+    ds = tmp_path / "2026-12-28.json"
+    ds.write_text(json.dumps([
+        {"reviewId": "1", "url": "https://www.goodreads.com/review/show/1", "rating": 5, "text": "x",
+         "reviewerName": "A", "reviewer": {"reviewsCount": 1, "followersCount": 0}, "scrapedAt": "2026-12-28T19:03:25Z"},
+        {"reviewId": "2", "url": "https://www.goodreads.com/review/show/2", "rating": 4, "text": "y",
+         "reviewerName": "B", "reviewer": {"reviewsCount": 1, "followersCount": 0}, "scrapedAt": "2026-12-28T19:03:21Z"},
+    ]))
+    assert gt.main([str(ds)]) == 0
+    assert scan_state.read_watermark("goodreads", path=state) == "2026-12-28T19:03:21Z"
+
+
+def test_a_decline_recorded_by_review_number_holds():
+    # 2026-12-29: Amy Wass was declined with `--decline 8962040093`, the number
+    # in her review URL, but triage looked declines up only by the kca:// id,
+    # so the verdict was saved and ignored, and she came back as NEW. The CLI
+    # takes whatever id the person has in hand; both must hold.
+    row = {"reviewId": "8962040093", "reviewKcaId": "kca://review:goodreads/x",
+           "url": "https://www.goodreads.com/review/show/8962040093", "rating": 4, "text": "t",
+           "reviewerName": "Amy Wass", "reviewer": {"reviewsCount": 522, "followersCount": 2}}
+    out = gt.triage([row], shipped_urls=set(), shipped_names=set(),
+                    declined={"8962040093": {"reason": "mixed", "on": "2026-12-28"}})
+    assert out[0].status == "declined"

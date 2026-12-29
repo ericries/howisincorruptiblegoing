@@ -56,6 +56,14 @@ def _parse(row: dict) -> Review:
                   text=str(row.get("text") or ""))
 
 
+def _review_number(raw: dict, url: str) -> str:
+    """The number in /review/show/<n>, which is what a person copies from the page."""
+    n = str(raw.get("reviewId") or "")
+    if not n and "/review/show/" in url:
+        n = url.rsplit("/review/show/", 1)[1].split("?")[0].strip("/")
+    return n
+
+
 def triage(rows: list[dict], *, shipped_urls: set[str], shipped_names: set[str],
            declined: dict[str, dict]) -> list[Review]:
     out: list[Review] = []
@@ -67,8 +75,10 @@ def triage(rows: list[dict], *, shipped_urls: set[str], shipped_names: set[str],
         seen.add(r.review_id)
         if r.url and r.url.rstrip("/") in shipped_urls:
             r.status = "shipped"
-        elif r.review_id in declined:
-            d = declined[r.review_id]
+        elif (key := next((k for k in (r.review_id, _review_number(raw, r.url)) if k and k in declined), None)):
+            # Declines are recorded under whichever id the person had in hand:
+            # the kca:// id or the number in the review URL (2026-12-29).
+            d = declined[key]
             r.status, r.note = "declined", f"{d.get('reason')} ({d.get('on')})"
         elif r.name and r.name.lower() in shipped_names:
             r.note = "reviewer already on the timeline -- read before writing a second entry"
@@ -122,6 +132,13 @@ def main(argv: list[str]) -> int:
     if not a.dataset:
         ap.error("give a dataset, or --decline")
     rows = json.loads(Path(a.dataset).read_text())
+    # Triage is the one step every Goodreads run takes on the archived pull, so
+    # it records the run: on 2026-12-29 a scan that had shipped two reviews was
+    # reported missed because the job never said to write this watermark.
+    scraped = sorted(r["scrapedAt"] for r in rows if isinstance(r, dict) and r.get("scrapedAt"))
+    if scraped:
+        import scan_state
+        scan_state.write_watermark("goodreads", scraped[0], path=scan_state.STATE_PATH)
     urls, names = _shipped()
     out = triage(rows, shipped_urls=urls, shipped_names=names, declined=load_ledger())
     counts = {s: sum(r.status == s for r in out) for s in ("shipped", "declined", "new")}
