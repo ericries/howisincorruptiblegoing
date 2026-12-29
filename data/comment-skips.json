@@ -12964,5 +12964,137 @@
     "url": "https://x.com/emrecancode/status/2137573787545502151",
     "reason": "about The Lean Startup, not Incorruptible",
     "skipped_at": "2026-12-29T02:35:34Z"
+  },
+  {
+    "identifier": "activity:7543616286610739200",
+    "url": "https://www.linkedin.com/posts/activity-7543616286610739200-pIwN",
+    "reason": "shipped as 2026-12-29-arasy-pradana-books-of-the-year",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543572938436861952",
+    "url": "https://www.linkedin.com/posts/viewthomas_books-leadership-cybersecurity-activity-7543572938436861952-u2Ww",
+    "reason": "shipped as 2026-12-29-thomas-mazejian-12-books-2026",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543601863196176385",
+    "url": "https://www.linkedin.com/posts/seedcamp_ive-always-felt-like-entrepreneurship-is-activity-7543601863196176385-1UiT",
+    "reason": "Seedcamp re-promoting the May episode, already 2026-05-29-seedcamp-carlos-espinal",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543713160969777152",
+    "url": "https://www.linkedin.com/posts/thisismosalah_read-more-than-30-books-and-watched-more-activity-7543713160969777152-MdQc",
+    "reason": "shipped as 2026-12-29-mo-salah-business-book-of-the-year",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543435655658532864",
+    "url": "https://www.linkedin.com/posts/rydersigety_georgiatech-techtalksbusiness-pirelli-activity-7543435655658532864-7fAl",
+    "reason": "quotes a line as Eric's ('gravitational waves') that is unverified as the book's; the post is about Georgia Tech events",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543424752342917120",
+    "url": "https://www.linkedin.com/posts/paul-gus-garcia_anthropic-shipped-a-hidden-encrypted-device-activity-7543424752342917120-m6bV",
+    "reason": "criticism of Anthropic; not the book",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543669486965481473",
+    "url": "https://www.linkedin.com/posts/kusihornberger_shared-ownership-is-rarely-shared-equally-activity-7543669486965481473-RRjz",
+    "reason": "shipped as 2026-12-29-kusi-h-favorite-of-20-books",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543405434813198336",
+    "url": "https://www.linkedin.com/posts/ranaharnaga_reading-incorruptible-by-eric-ries-felt-like-activity-7543405434813198336-Pwhd",
+    "reason": "shipped as 2026-12-28-rana-el-zein-cant-recommend-enough",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543553106312282112",
+    "url": "https://www.linkedin.com/posts/bill-kochman-96744336_scriptures-biblestudy-bibleverses-activity-7543553106312282112-6hoj",
+    "reason": "KJV verse list; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "post:7543372886443597824",
+    "url": "https://www.linkedin.com/feed/update/urn:li:groupPost:2237623-7543372885592158208",
+    "reason": "Luke 8; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543669313614966784",
+    "url": "https://www.linkedin.com/posts/jean-michel-d-16b580224_robespierre-et-le-chevalier-activity-7543669313614966784-xbjj",
+    "reason": "Robespierre history post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543382646236557312",
+    "url": "https://www.linkedin.com/posts/kauko-kujala-1ab0a2b5_economy-architectural-perspective-2027-activity-7543382646236557312-TsDz",
+    "reason": "AI-standards post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543560548710477824",
+    "url": "https://www.linkedin.com/posts/martin-joubert-692676131_to-obtain-an-inheritance-incorruptible-and-activity-7543560548710477824-ZIgs",
+    "reason": "1 Peter 1; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543575074881069057",
+    "url": "https://www.linkedin.com/posts/nathaniel-jackson-5b24a357_opportunity-is-now-act-on-gods-promises-activity-7543575074881069057-JCVl",
+    "reason": "religious post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543458739232632833",
+    "url": "https://www.linkedin.com/posts/juan-pablo-soto-mejia_salarioemocional-ebitda-cateringindustrial-activity-7543458739232632833-YauT",
+    "reason": "Chilean mining catering 'salario emocional incorruptible'; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543374279904772099",
+    "url": "https://www.linkedin.com/posts/kauko-kujala-1ab0a2b5_a-europe-that-fails-its-entrepreneurs-fails-activity-7543374279904772099-OP66",
+    "reason": "reply on European startup policy; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543647032494723073",
+    "url": "https://www.linkedin.com/posts/christineberodier2121_raezpression-raezpressionfamiliale-enfants-activity-7543647032494723073-7lme",
+    "reason": "French political post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543410151572283392",
+    "url": "https://www.linkedin.com/posts/david-flan24_appelez-moi-von-clauswitz-von-clauswitz-activity-7543410151572283392-Z7sa",
+    "reason": "French satire post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543678183829676032",
+    "url": "https://www.linkedin.com/posts/vistage-michigan_the-best-leadership-books-of-2026-the-leading-activity-7543678183829676032-eiC_",
+    "reason": "Vistage Michigan sharing Leadership Now's list, already an entry",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543611600600125440",
+    "url": "https://www.linkedin.com/posts/khaled-ahmed-7b06445b_first-rules-allah-activity-7543611600600125440-G1pK",
+    "reason": "religious post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "activity:7543617549276672000",
+    "url": "https://www.linkedin.com/posts/kauko-kujala-1ab0a2b5_2027-economy-architectural-perspective-activity-7543617549276672000-mjEg",
+    "reason": "AI-standards post; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "post:7543373145248800768",
+    "url": "https://www.linkedin.com/feed/update/urn:li:groupPost:2422978-7543373144401797120",
+    "reason": "Luke 8; word collision",
+    "skipped_at": "2026-12-29T17:40:08Z"
   }
 ]

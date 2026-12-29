@@ -531,6 +531,13 @@
     "reason": "one line in a post about Kering, 1 reaction",
     "url": "https://www.linkedin.com/posts/johndodds_ft-exclusive-kering-chief-executive-luca-activity-7539732072702152704-RzXv"
   },
+  "linkedin.com/activity/7539977320900706304": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "DisrupTV Top 25, already an entry (2026-12-18)",
+    "url": "https://www.linkedin.com/posts/rwang0_disruptv-top-25-books-of-2026-what-activity-7539977320900706304-tily"
+  },
   "linkedin.com/activity/7540015612346142720": {
     "decision": "skip",
     "entry_id": null,
@@ -580,12 +587,40 @@
     "reason": "one checkmark in a 112-book year list",
     "url": "https://www.linkedin.com/posts/charis-stengos_amazonbestselling-voraciousreader-voraciousreader-activity-7541043709514031104-HoQ6"
   },
+  "linkedin.com/activity/7543302057311625216": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "Heart of Healthcare's top episodes of 2026; Eric's episode is already an entry (2026-07-20)",
+    "url": "https://www.linkedin.com/posts/halletecco_no-new-episode-of-the-heart-of-healthcare-activity-7543302057311625216-ddES"
+  },
+  "linkedin.com/activity/7543337696912539650": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "a list of ten people to follow for marketing; names Eric, not the book",
+    "url": "https://www.linkedin.com/posts/activity-7543337696912539650-fnhd"
+  },
   "linkedin.com/activity/7543351343919460352": {
     "decision": "skip",
     "entry_id": null,
     "judged": "2026-12-28",
     "reason": "Pamela Gupta on her own book's place in Khwaja Shaik's list; one line on Eric, and Shaik's list is already an entry",
     "url": "https://www.linkedin.com/posts/buildingtrustedaiholistically_khwajastake-ksgems-ceo-activity-7543351343919460352-yYnx"
+  },
+  "linkedin.com/activity/7543379586747662336": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "podcast year recap; Eric's episode is not new",
+    "url": "https://www.linkedin.com/posts/jason-knight_podcast-2026-wrap-up-ive-been-on-activity-7543379586747662336-_h1a"
+  },
+  "linkedin.com/activity/7543409242947538944": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "52 books of 2026; tags Eric among 25 authors but the text never names the book",
+    "url": "https://www.linkedin.com/posts/james-devaney-3553514_52books2026-activity-7543409242947538944-1Wkl"
   },
   "linkedin.com/ugcpost/7518577645052448768": {
     "decision": "skip",
@@ -1034,6 +1069,13 @@
     "judged": "2026-12-22",
     "reason": "clip of Eric's AI Conference talk, already on the timeline",
     "url": "https://www.linkedin.com/posts/theaiconference_what-does-putting-customers-first-look-like-ugcPost-7540882704419155968-irwI"
+  },
+  "linkedin.com/ugcpost/7541666852398186496": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-29",
+    "reason": "promo for the HOW conversation, already two entries",
+    "url": "https://www.linkedin.com/posts/the-how-institute-for-society_howconversations-ugcPost-7541666852398186496-m9Pj"
   },
   "linkedin.com/ugcpost/7541944162062069760": {
     "decision": "ship",
