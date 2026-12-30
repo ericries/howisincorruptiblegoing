@@ -1042,12 +1042,26 @@
     "reason": "Deusto's nine-book holiday catalogue; one descriptive line on the book",
     "url": "https://www.linkedin.com/posts/jaumemanacasals_estasnavidadesregalalecturas-hoyosrecomiendo-ugcPost-7538284396978626561-Ca29"
   },
+  "linkedin.com/ugcpost/7539078441330089984": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-30",
+    "reason": "Innovators Inside quotes of 2026; Eric's episode is already 2026-05-26-alchemistx-innovators-inside",
+    "url": "https://www.linkedin.com/posts/alchemistvc_best-innovators-inside-quotes-of-2026-ugcPost-7539078441330089984-PivF"
+  },
   "linkedin.com/ugcpost/7539395637784670208": {
     "decision": "skip",
     "entry_id": null,
     "judged": "2026-12-19",
     "reason": "thanks for The Eric Ries Show, not the book",
     "url": "https://www.linkedin.com/posts/billgrossidealab_theericriesshow-billgross-entrepreneurship-ugcPost-7539395637784670208-9vYr"
+  },
+  "linkedin.com/ugcpost/7539787566091489280": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-30",
+    "reason": "re-promotes the May episode, already 2026-05-29-seedcamp-carlos-espinal",
+    "url": "https://www.linkedin.com/posts/seedcamp_ive-always-felt-like-entrepreneurship-is-ugcPost-7539787566091489280-Vyte"
   },
   "linkedin.com/ugcpost/7539789006411325440": {
     "decision": "skip",
@@ -1083,5 +1097,26 @@
     "judged": "2026-12-27",
     "reason": "Eric reposted Sara Reed's year-end list, shipped 12-26",
     "url": "https://www.linkedin.com/posts/sarareededd_2026-top-nonfiction-reads-ugcPost-7541944162062069760-qSzs"
+  },
+  "linkedin.com/ugcpost/7543507819971477504": {
+    "decision": "skip",
+    "entry_id": null,
+    "judged": "2026-12-30",
+    "reason": "115 books read in 2026; the post text never names the book",
+    "url": "https://www.linkedin.com/posts/rashmiairan_i-read-and-listened-to-115-books-in-2026-ugcPost-7543507819971477504-IDKF"
+  },
+  "linkedin.com/ugcpost/7543616239688962049": {
+    "decision": "ship",
+    "entry_id": "2026-12-29-arasy-pradana-books-of-the-year",
+    "judged": "2026-12-30",
+    "reason": "shipped as an entry the morning Eric reposted it",
+    "url": "https://www.linkedin.com/posts/ugcPost-7543616239688962049-tAcs"
+  },
+  "linkedin.com/ugcpost/7543713159971291137": {
+    "decision": "ship",
+    "entry_id": "2026-12-29-mo-salah-business-book-of-the-year",
+    "judged": "2026-12-30",
+    "reason": "shipped as an entry the morning Eric reposted it",
+    "url": "https://www.linkedin.com/posts/thisismosalah_read-more-than-30-books-and-watched-more-ugcPost-7543713159971291137-w2CQ"
   }
 }
