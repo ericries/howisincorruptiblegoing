@@ -13096,5 +13096,41 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:groupPost:2422978-7543373144401797120",
     "reason": "Luke 8; word collision",
     "skipped_at": "2026-12-29T17:40:08Z"
+  },
+  {
+    "identifier": "tweet:2138072348867867027",
+    "url": "https://x.com/playermahesh/status/2138072348867867027",
+    "reason": "lists The Lean Startup among a product's sources; not Incorruptible",
+    "skipped_at": "2026-12-30T02:35:40Z"
+  },
+  {
+    "identifier": "tweet:2138047980498505757",
+    "url": "https://x.com/hnkadiro/status/2138047980498505757",
+    "reason": "a joke reply about succession on the Steve Jobs post; no observation about the book",
+    "skipped_at": "2026-12-30T02:35:40Z"
+  },
+  {
+    "identifier": "tweet:2137982981369425984",
+    "url": "https://x.com/PaulGusGarcia/status/2137982981369425984",
+    "reason": "jab at Anthropic using the word; not the book",
+    "skipped_at": "2026-12-30T02:35:40Z"
+  },
+  {
+    "identifier": "tweet:2137912075003318627",
+    "url": "https://x.com/stevensweden4/status/2137912075003318627",
+    "reason": "reply comparing Jobs to Jensen Huang; not the book",
+    "skipped_at": "2026-12-30T02:35:40Z"
+  },
+  {
+    "identifier": "tweet:2137872508170997811",
+    "url": "https://x.com/seedcamp/status/2137872508170997811",
+    "reason": "Seedcamp re-promoting the May episode, already 2026-05-29-seedcamp-carlos-espinal",
+    "skipped_at": "2026-12-30T02:35:40Z"
+  },
+  {
+    "identifier": "tweet:2137753015226388949",
+    "url": "https://x.com/interintellect_/status/2137753015226388949",
+    "reason": "Interintellect clip promo for the April salon, already 2026-04-21-interintellect-anna-gat-salon",
+    "skipped_at": "2026-12-30T02:35:40Z"
   }
 ]
