@@ -76,9 +76,17 @@ def record(job: str, text: str, rolled_at: str, path: Path = LOG) -> dict:
     return entry
 
 
-def check(current: dict[str, str], path: Path = LOG) -> dict:
-    """Compare each job's current file text against its last recorded roll."""
+# Recurring crons die 7 days after creation. The job says to roll every run;
+# a roll older than two days means at least one watchdog skipped it (12-30).
+EXPIRY_DAYS = 7
+OVERDUE_DAYS = 2
+
+
+def check(current: dict[str, str], path: Path = LOG, now: _dt.datetime | None = None) -> dict:
+    """Compare each job's current file text against its last recorded roll,
+    and say when the live cron expires."""
     data = _load(path)
+    now = now or _dt.datetime.now(_dt.timezone.utc)
     out = {}
     for job, text in current.items():
         rolls = data.get(job) or []
@@ -86,16 +94,22 @@ def check(current: dict[str, str], path: Path = LOG) -> dict:
             out[job] = {"status": "never-rolled", "detail": "no roll recorded"}
             continue
         last = rolls[-1]
-        now = digest(text)
-        if now["sha12"] == last["sha12"]:
-            out[job] = {"status": "in-sync", "detail": f"rolled {last['rolled_at']}"}
-        else:
+        rolled = _dt.datetime.fromisoformat(last["rolled_at"].replace("Z", "+00:00"))
+        expires = rolled + _dt.timedelta(days=EXPIRY_DAYS)
+        age = (now - rolled).total_seconds() / 86400
+        when = f"rolled {last['rolled_at']}, expires {expires:%Y-%m-%d %H:%M}Z"
+        if digest(text)["sha12"] != last["sha12"]:
             out[job] = {
                 "status": "file-ahead",
                 "detail": (f"CRONS.md changed since the {last['rolled_at']} roll "
-                           f"({last['bytes']} -> {now['bytes']} bytes); the live "
+                           f"({last['bytes']} -> {digest(text)['bytes']} bytes); the live "
                            f"cron is behind the repo until it is rolled again"),
             }
+        elif age >= OVERDUE_DAYS:
+            out[job] = {"status": "roll-overdue",
+                        "detail": f"{when}; not rolled for {age:.1f} days, and the job says roll every run"}
+        else:
+            out[job] = {"status": "in-sync", "detail": when}
     return out
 
 
@@ -181,9 +195,9 @@ def _main() -> int:
         worst = 0
         for job in JOBS:
             r = rows[job]
-            mark = {"in-sync": "✓", "file-ahead": "!", "never-rolled": "·"}[r["status"]]
+            mark = {"in-sync": "✓", "file-ahead": "!", "never-rolled": "·", "roll-overdue": "!"}[r["status"]]
             print(f" {mark} {job:16s} {r['status']:13s} {r['detail']}")
-            if r["status"] == "file-ahead":
+            if r["status"] in ("file-ahead", "roll-overdue"):
                 worst = 1
         return worst
 

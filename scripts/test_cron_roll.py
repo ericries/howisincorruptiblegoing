@@ -28,6 +28,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import cron_roll as cr  # noqa: E402
 
 
+def _SOON_AFTER(iso):
+    """An hour after a roll: these tests are about content, not age."""
+    import datetime as dt
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")) + dt.timedelta(hours=1)
+
+
 def test_digest_is_stable_and_counts_bytes():
     d1 = cr.digest("hello")
     d2 = cr.digest("hello")
@@ -45,7 +51,7 @@ def test_digest_counts_bytes_not_characters():
 def test_record_then_check_reports_in_sync(tmp_path):
     log = tmp_path / "roll-log.json"
     cr.record("evening-scan", "the prompt text", "2026-11-01T18:00:00Z", path=log)
-    rows = cr.check({"evening-scan": "the prompt text"}, path=log)
+    rows = cr.check({"evening-scan": "the prompt text"}, path=log, now=_SOON_AFTER("2026-11-01T18:00:00Z"))
     assert rows["evening-scan"]["status"] == "in-sync"
 
 
@@ -144,7 +150,7 @@ def test_check_compares_pointers_not_prompts_after_the_conversion(tmp_path):
     p = cr.pointer_text(job)
     cr.record(job, p, "2026-11-16T21:00:00Z", path=log)
 
-    assert cr.check({job: p}, path=log)[job]["status"] == "in-sync"
+    assert cr.check({job: p}, path=log, now=_SOON_AFTER("2026-11-16T21:00:00Z"))[job]["status"] == "in-sync"
     # And the old comparison is what produced the false alarm:
     assert cr.check({job: cr.prompt_text(job)}, path=log)[job]["status"] == "file-ahead"
 
@@ -154,5 +160,23 @@ def test_the_check_cli_reports_every_job_in_sync_right_after_a_pointer_roll(tmp_
     log = tmp_path / "log.json"
     for job in cr.JOBS:
         cr.record(job, cr.pointer_text(job), "2026-11-16T21:00:00Z", path=log)
-    rows = cr.check({j: cr.pointer_text(j) for j in cr.JOBS}, path=log)
+    rows = cr.check({j: cr.pointer_text(j) for j in cr.JOBS}, path=log, now=_SOON_AFTER("2026-11-16T21:00:00Z"))
     assert {r["status"] for r in rows.values()} == {"in-sync"}
+
+
+def test_check_says_when_a_cron_expires_and_flags_a_skipped_roll(tmp_path):
+    # 2026-12-30: three watchdog runs read "✓ in-sync" and skipped the roll,
+    # though the job says to roll every run. "in-sync" means only that the
+    # prompt matches the file; it said nothing about age, so the cohort was
+    # left drifting toward a shared expiry. The check now says when each cron
+    # dies and calls out one not rolled in the last two days.
+    import datetime as dt
+    log = tmp_path / "roll-log.json"
+    cr.record("evening-scan", "p", "2026-12-26T16:53:08Z", path=log)
+    cr.record("sidebar", "p", "2026-12-30T16:50:00Z", path=log)
+    now = dt.datetime(2026, 12, 30, 17, 0, tzinfo=dt.timezone.utc)
+    rows = cr.check({"evening-scan": "p", "sidebar": "p"}, path=log, now=now)
+    assert rows["evening-scan"]["status"] == "roll-overdue"
+    assert "expires 2027-01-02" in rows["evening-scan"]["detail"]
+    assert rows["sidebar"]["status"] == "in-sync"
+    assert "expires 2027-01-06" in rows["sidebar"]["detail"]
