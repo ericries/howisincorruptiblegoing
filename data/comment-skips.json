@@ -13816,5 +13816,29 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543275600254406656?commentUrn=urn%3Ali%3Acomment%3A%28ugcPost%3A7543275600254406656%2C7543620185602039809%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287543620185602039809%2Curn%3Ali%3AugcPost%3A7543275600254406656%29",
     "reason": "comment on Dr. Martin Philipp Allmendinger's post about something other than the book",
     "skipped_at": "2026-12-30T19:19:09Z"
+  },
+  {
+    "identifier": "tweet:2138402942088888605",
+    "url": "https://x.com/TurnaNov/status/2138402942088888605",
+    "reason": "thread about a failed startup and trust; not the book",
+    "skipped_at": "2026-12-31T03:20:36Z"
+  },
+  {
+    "identifier": "tweet:2138360083893682581",
+    "url": "https://x.com/Connie_M_Lund/status/2138360083893682581",
+    "reason": "thread about a failed startup and trust; not the book",
+    "skipped_at": "2026-12-31T03:20:36Z"
+  },
+  {
+    "identifier": "tweet:2138217095217422440",
+    "url": "https://x.com/EdicionesDeusto/status/2138217095217422440",
+    "reason": "Deusto, Eric's Spanish publisher, saying thanks",
+    "skipped_at": "2026-12-31T03:20:36Z"
+  },
+  {
+    "identifier": "tweet:2138209460883489024",
+    "url": "https://x.com/TurnaNov/status/2138209460883489024",
+    "reason": "about The Lean Startup and a failed first startup",
+    "skipped_at": "2026-12-31T03:20:36Z"
   }
 ]
