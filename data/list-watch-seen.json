@@ -79,8 +79,10 @@
     "Amazon releases its Best Books of 2026 list - WGN Radio 720": "2026-12-11",
     "Amazon’s Editors Reveal Their Favorite Books of 2026 - The Daily Beast": "2026-12-15",
     "Asking Two AIs What Are The Best Business Books - NewsBreak: Local News & Alerts": "2026-12-20",
+    "Best Books of 2026 - Black By God": "2026-12-31",
     "Best Books of 2026 and Where to Read Them in L.A. - LAmag": "2026-12-28",
     "Best Books of 2026: TCA Raghavan's Top Picks on History, Foreign Policy, and More - Open Magazine": "2026-12-25",
+    "Best books of 2026: Equality of Permission: The Politics of Feasible Liberalism by Deirdre Nansen McCloskey - Competitive Enterprise Institute": "2026-12-31",
     "Best books of 2026: Were these books on your reading list? - WFTV": "2026-12-09",
     "Best books of 2026: our expert readers share their picks - The Conversation": "2026-12-09",
     "Best books of 2026: the critics’ favourites - The Week": "2026-12-25",
@@ -182,7 +184,7 @@
   },
   "results": {
     "porchlight-2026-awards": {
-      "at": "2026-12-30",
+      "at": "2026-12-31",
       "fp": "11e5cc493feafab6d22a4954149c9fac3354d057"
     }
   }
