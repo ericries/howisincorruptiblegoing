@@ -78,10 +78,12 @@
     "Amazon releases its Best Books of 2026 list - WETM": "2026-12-16",
     "Amazon releases its Best Books of 2026 list - WGN Radio 720": "2026-12-11",
     "Amazon’s Editors Reveal Their Favorite Books of 2026 - The Daily Beast": "2026-12-15",
+    "Ann Patchett's 'Whistler' tops critics' lists of best books of 2026 - NewsBreak: Local News & Alerts": "2027-01-01",
     "Asking Two AIs What Are The Best Business Books - NewsBreak: Local News & Alerts": "2026-12-20",
     "Best Books of 2026 - Black By God": "2026-12-31",
     "Best Books of 2026 and Where to Read Them in L.A. - LAmag": "2026-12-28",
     "Best Books of 2026: TCA Raghavan's Top Picks on History, Foreign Policy, and More - Open Magazine": "2026-12-25",
+    "Best books of 2026 by various authors - Daily Gate City": "2027-01-01",
     "Best books of 2026: Equality of Permission: The Politics of Feasible Liberalism by Deirdre Nansen McCloskey - Competitive Enterprise Institute": "2026-12-31",
     "Best books of 2026: Were these books on your reading list? - WFTV": "2026-12-09",
     "Best books of 2026: our expert readers share their picks - The Conversation": "2026-12-09",
@@ -157,6 +159,7 @@
     "The best books of 2026 - British GQ": "2026-12-27",
     "The best books of 2026 - Cyprus Mail": "2026-12-25",
     "The best books of 2026 according to Multnomah County librarians - NewsBreak: Local News & Alerts": "2026-12-26",
+    "The best books of 2026, according to booksellers, staff, and readers - Boston.com": "2027-01-01",
     "The best books of 2026, according to your local public media nerds - Chicago Sun-Times": "2026-12-21",
     "The best books of 2026, as chosen by The Economist - The Economist": "2026-12-09",
     "The best books of 2026: David Robinson picks his highlights - The Scotsman": "2026-12-19",
@@ -184,7 +187,7 @@
   },
   "results": {
     "porchlight-2026-awards": {
-      "at": "2026-12-31",
+      "at": "2027-01-01",
       "fp": "11e5cc493feafab6d22a4954149c9fac3354d057"
     }
   }
