@@ -13990,5 +13990,65 @@
     "url": "https://www.linkedin.com/posts/benjamin-fadina-67084915_home-26-activity-7544293597697691649-NQ0f",
     "reason": "Numbers 26; word collision",
     "skipped_at": "2026-12-31T17:45:09Z"
+  },
+  {
+    "identifier": "comment:7544477950688047104",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544440169568034816?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7544440169568034816%2C7544477950688047104%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287544477950688047104%2Curn%3Ali%3Aactivity%3A7544440169568034816%29",
+    "reason": "'Congratulations!' on Eric's post; not about the book",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "comment:7544440170436038657",
+    "url": "https://www.linkedin.com/feed/update/urn:li:activity:7544440169568034816?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7544440169568034816%2C7544440170436038657%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287544440170436038657%2Curn%3Ali%3Aactivity%3A7544440169568034816%29",
+    "reason": "Eric's own link",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544534361048690688",
+    "url": "https://www.linkedin.com/posts/patrick-penvose-05372a291_been-seeing-this-post-quite-a-bit-so-i-thought-activity-7544534361048690688-WLLX",
+    "reason": "shipped as 2026-12-31-patrick-penvose-17-books-17-takeaways",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544521493704081408",
+    "url": "https://www.linkedin.com/posts/federicatorgneur_during-the-first-half-of-the-year-while-activity-7544521493704081408-woWV",
+    "reason": "shipped as 2026-12-31-federica-torgneur-five-books-2026",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544466527325044736",
+    "url": "https://www.linkedin.com/posts/c-parthasarathy-52003964_hrleadership-ethicalleadership-corporategovernance-activity-7544466527325044736-6q0L",
+    "reason": "'recently purchased'; not yet read",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544557590198915072",
+    "url": "https://www.linkedin.com/posts/german-durango-0351993b0_el-fin-del-monopolio-del-conocimiento-lleg%C3%B3-activity-7544557590198915072-v9wz",
+    "reason": "Spanish essay on questions; word collision",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544495694145880065",
+    "url": "https://www.linkedin.com/posts/nathaniel-jackson-5b24a357_opportunity-is-now-act-on-gods-promises-activity-7544495694145880065-DL1A",
+    "reason": "religious post; word collision",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544489483539316736",
+    "url": "https://www.linkedin.com/posts/andrewpauldickinson_lowfoam-productions-no-big-deal-independent-activity-7544489483539316736-0zul",
+    "reason": "family year-in-review; 'incorruptible people in charge'; word collision",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544557176338444288",
+    "url": "https://www.linkedin.com/posts/german-durango-0351993b0_the-end-of-the-knowledge-monopoly-ai-has-activity-7544557176338444288-dLu2",
+    "reason": "essay on questions; word collision",
+    "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "activity:7544551290689822720",
+    "url": "https://www.linkedin.com/posts/chaudhry-rajinder-nijjhar-25531a6b_%E0%A8%87%E0%A8%B0%E0%A8%95-%E0%A8%B5%E0%A8%9A-%E0%A8%87%E0%A8%B8-%E0%A8%A5-%E0%A8%86%E0%A8%8F-%E0%A8%B8-%E0%A8%AC%E0%A8%AC-%E0%A8%A8%E0%A8%A8%E0%A8%95-%E0%A8%95%E0%A8%A6-activity-7544551290689822720-ycAw",
+    "reason": "religious post; word collision",
+    "skipped_at": "2027-01-01T00:33:29Z"
   }
 ]
