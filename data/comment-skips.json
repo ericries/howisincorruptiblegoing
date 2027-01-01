@@ -14050,5 +14050,41 @@
     "url": "https://www.linkedin.com/posts/chaudhry-rajinder-nijjhar-25531a6b_%E0%A8%87%E0%A8%B0%E0%A8%95-%E0%A8%B5%E0%A8%9A-%E0%A8%87%E0%A8%B8-%E0%A8%A5-%E0%A8%86%E0%A8%8F-%E0%A8%B8-%E0%A8%AC%E0%A8%AC-%E0%A8%A8%E0%A8%A8%E0%A8%95-%E0%A8%95%E0%A8%A6-activity-7544551290689822720-ycAw",
     "reason": "religious post; word collision",
     "skipped_at": "2027-01-01T00:33:29Z"
+  },
+  {
+    "identifier": "tweet:2138741914358731226",
+    "url": "https://x.com/gentrala/status/2138741914358731226",
+    "reason": "New Year greeting between two users, no book content",
+    "skipped_at": "2027-01-01T02:38:14Z"
+  },
+  {
+    "identifier": "tweet:2138740854609060058",
+    "url": "https://x.com/Fernando5x1/status/2138740854609060058",
+    "reason": "thank-you reply, conversational",
+    "skipped_at": "2027-01-01T02:38:14Z"
+  },
+  {
+    "identifier": "tweet:2138729794833723784",
+    "url": "https://x.com/gentrala/status/2138729794833723784",
+    "reason": "bookstore-availability answer about Entrala's own book, no opinion of Incorruptible",
+    "skipped_at": "2027-01-01T02:38:14Z"
+  },
+  {
+    "identifier": "tweet:2138671409694134596",
+    "url": "https://x.com/ara_que/status/2138671409694134596",
+    "reason": "stock-lookup reply, no opinion of the book",
+    "skipped_at": "2027-01-01T02:38:14Z"
+  },
+  {
+    "identifier": "tweet:2138661459689361490",
+    "url": "https://x.com/Fernando5x1/status/2138661459689361490",
+    "reason": "question about where to buy, not an opinion",
+    "skipped_at": "2027-01-01T02:38:14Z"
+  },
+  {
+    "identifier": "tweet:2138657117569745009",
+    "url": "https://x.com/gentrala/status/2138657117569745009",
+    "reason": "author celebrating his own book shelved beside the Spanish edition; placement photo, not praise of Incorruptible",
+    "skipped_at": "2027-01-01T02:38:14Z"
   }
 ]
