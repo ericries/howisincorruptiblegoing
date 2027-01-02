@@ -14542,5 +14542,11 @@
     "url": "https://www.linkedin.com/feed/update/urn:li:activity:7543424752342917120?commentUrn=urn%3Ali%3Acomment%3A%28activity%3A7543424752342917120%2C7544566905337167872%29&dashCommentUrn=urn%3Ali%3Afsd_comment%3A%287544566905337167872%2Curn%3Ali%3Aactivity%3A7543424752342917120%29",
     "reason": "about AI tools, not the book",
     "skipped_at": "2027-01-01T19:20:24Z"
+  },
+  {
+    "identifier": "tweet:2139105631961243664",
+    "url": "https://x.com/emrecancode/status/2139105631961243664",
+    "reason": "praise for The Lean Startup, not Incorruptible",
+    "skipped_at": "2027-01-02T02:34:35Z"
   }
 ]

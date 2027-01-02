@@ -4,6 +4,7 @@
 Usage:
   python3 scripts/backfill-quote-cards.py                  # all eligible entries
   python3 scripts/backfill-quote-cards.py <entry-id>...    # specific entry IDs
+  python3 scripts/backfill-quote-cards.py --check <file>...  # exit 1 if any still needs a card
 
 Eligible = type in {endorsement, review, media} AND no existing image AND a
 non-empty blockquote AND not an Eric Ries / @ericriesactual self-post.
@@ -37,7 +38,24 @@ def is_eligible(d: dict) -> bool:
         return False
     return True
 
+def check(paths: list[str]) -> int:
+    """Fail on any of these entry files that still needs a card. Renders nothing.
+
+    The pre-commit hook runs this on staged entries. Until 2027-01-01 nothing
+    did, and 55 entries shipped without cards because scans ran the backfill
+    on hand-picked ids rather than bare.
+    """
+    missing = [json.loads(Path(p).read_text())["id"] for p in paths
+               if is_eligible(json.loads(Path(p).read_text()))]
+    for eid in missing:
+        print(f"  ✗ {eid}: needs a quote card")
+    if missing:
+        print("\nRun: python3 scripts/backfill-quote-cards.py   (bare, not with ids)")
+    return 1 if missing else 0
+
 def main() -> int:
+    if sys.argv[1:2] == ["--check"]:
+        return check(sys.argv[2:])
     target_ids = set(sys.argv[1:])
     files = sorted(ENTRIES.glob("*.json"))
     generated, skipped, undrawable = [], 0, []

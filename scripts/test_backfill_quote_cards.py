@@ -54,3 +54,40 @@ def test_setting_the_image_keeps_non_ascii_text_literal(tmp_path, monkeypatch):
     monkeypatch.setattr(bqc.sys, "argv", ["backfill-quote-cards.py"])
     bqc.main()
     assert "ความเชื่อ — it’s" in (entries / "t.json").read_text()
+
+
+# 2027-01-01: 55 face-bearing entries shipped with no card because scans ran the
+# backfill on chosen ids instead of bare, and nothing noticed. --check is the
+# pre-commit gate: given entry files, it fails on any that still need a card.
+def _write(entries, eid, **kw):
+    d = {"id": eid, "type": "endorsement", "image": None, "blockquote": "q",
+         "blockquote_source": "Someone on LinkedIn", **kw}
+    p = entries / f"{eid}.json"
+    p.write_text(json.dumps(d))
+    return p
+
+
+def test_check_fails_on_an_entry_that_still_needs_a_card(tmp_path, monkeypatch, capsys):
+    entries = tmp_path / "entries"; entries.mkdir()
+    p = _write(entries, "needs-card", attribution_image="/images/people/x.jpg")
+    monkeypatch.setattr(bqc.sys, "argv", ["backfill-quote-cards.py", "--check", str(p)])
+    assert bqc.main() == 1
+    assert "needs-card" in capsys.readouterr().out
+
+
+def test_check_passes_when_every_given_entry_has_its_card(tmp_path, monkeypatch):
+    entries = tmp_path / "entries"; entries.mkdir()
+    a = _write(entries, "carded", image="/images/cards/carded.png")
+    b = _write(entries, "eric-self", blockquote_source="Eric Ries on LinkedIn")
+    monkeypatch.setattr(bqc.sys, "argv", ["backfill-quote-cards.py", "--check", str(a), str(b)])
+    assert bqc.main() == 0
+
+
+def test_check_renders_nothing(tmp_path, monkeypatch):
+    entries = tmp_path / "entries"; entries.mkdir()
+    p = _write(entries, "needs-card")
+    called = []
+    monkeypatch.setattr(bqc.subprocess, "run", lambda *a, **k: called.append(a))
+    monkeypatch.setattr(bqc.sys, "argv", ["backfill-quote-cards.py", "--check", str(p)])
+    bqc.main()
+    assert called == [] and json.loads(p.read_text())["image"] is None

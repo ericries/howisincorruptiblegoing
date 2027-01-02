@@ -42,6 +42,10 @@ if [ -n "$CHANGED_ENTRIES" ]; then
     exit 1
   }
 
+  # Every eligible entry gets a quote card at ship time. Run by hand on chosen
+  # ids, the backfill left 55 without one until 2027-01-01.
+  python3 scripts/backfill-quote-cards.py --check $CHANGED_ENTRIES || exit 1
+
   # Offline first: checks the blockquote against the source text the scanner
   # already captured. No network, instant, and it is the ONLY check that works
   # on LinkedIn and X — 62% of entries, which no anonymous fetch can read.
