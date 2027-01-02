@@ -14548,5 +14548,59 @@
     "url": "https://x.com/emrecancode/status/2139105631961243664",
     "reason": "praise for The Lean Startup, not Incorruptible",
     "skipped_at": "2027-01-02T02:34:35Z"
+  },
+  {
+    "identifier": "activity:7544945545606471680",
+    "url": "https://www.linkedin.com/posts/samo-technologies_startups-founders-ai-activity-7544945545606471680-W6-2",
+    "reason": "SAMO Technologies company listicle; no view of its own on the book",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7544859085716930560",
+    "url": "https://www.linkedin.com/posts/ca-sumit-raychura-1b241563_humanflourishing-incorruptible-activity-7544859085716930560-6Xj5",
+    "reason": "shipped as 2027-01-01-sumit-raychura-extraordinary-book",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7544947178633560064",
+    "url": "https://www.linkedin.com/posts/samo-technologies_startups-founders-ai-activity-7544947178633560064-Lpnf",
+    "reason": "SAMO Technologies company listicle (AI books); one-line description, not a reader's view",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7545146739817750528",
+    "url": "https://www.linkedin.com/posts/%D0%B0%D1%80%D1%82%D0%B5%D0%BC-%D0%B1%D0%B0%D1%80%D1%83%D1%82%D1%87%D0%B5%D0%B2-979158145_ohchr-patientzero-cybertorture-activity-7545146739817750528-RH0W",
+    "reason": "Grok 'incorruptible AI'; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7545072935493849090",
+    "url": "https://www.linkedin.com/posts/harold-cameron-9334b3380_todayswordfromtheword-faith-perseverance-activity-7545072935493849090-we4O",
+    "reason": "1 Corinthians 9:24-25 devotional; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7545041323192537088",
+    "url": "https://www.linkedin.com/posts/dr-n-sonia-811276362_sarah-tucker-college-for-womens-its-inspiring-activity-7545041323192537088-MfgT",
+    "reason": "college motto 'Incorruptible Crown'; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "post:7544848902466764801",
+    "url": "https://www.linkedin.com/feed/update/urn:li:groupPost:4407152-7544848901372104704",
+    "reason": "1 Corinthians 15:52 new-year post; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7544843201279467521",
+    "url": "https://www.linkedin.com/posts/ericbalance_do-you-operate-from-the-golden-rule-of-life-activity-7544843201279467521-B-W2",
+    "reason": "Bitcoin 'incorruptible rule set'; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
+  },
+  {
+    "identifier": "activity:7544850962121658368",
+    "url": "https://www.linkedin.com/posts/a-peaches-madden-940627b_thanking-god-for-the-new-things-year-2027-activity-7544850962121658368-JsB2",
+    "reason": "duplicate of the same 1 Corinthians 15:52 post; word collision",
+    "skipped_at": "2027-01-02T17:40:11Z"
   }
 ]
